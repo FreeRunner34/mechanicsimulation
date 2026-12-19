@@ -71,16 +71,41 @@ struct DiagnosisChoice: Identifiable, Hashable, Codable {
 struct DiagnosticCase: Identifiable, Hashable, Codable {
     let id: String
     let difficulty: Difficulty
-    let brand: String?
-    let repairOrder: RepairOrder
+    var brand: String?
+    var repairOrder: RepairOrder
     let tools: [DiagnosticTool]
-    let inspections: [Inspection]
-    let causes: [DiagnosisChoice]
-    let repairs: [DiagnosisChoice]
+    var inspections: [Inspection]
+    var causes: [DiagnosisChoice]
+    var repairs: [DiagnosisChoice]
     let explanation: String
     let rootCause: String
     let correctRepair: String
     let takeaways: [String]
+    var familyID: String? = nil
+    var proVehicle: ProVehicle? = nil
+
+    var rotationID: String { familyID ?? id }
+    var requiresPro: Bool { difficulty.isPro || proVehicle != nil }
+
+    func forSession() -> DiagnosticCase {
+        var copy = self
+        copy.causes.shuffle()
+        copy.repairs.shuffle()
+        copy.inspections.shuffle()
+        return copy
+    }
+
+    func atDealer(_ dealer: FictionalBrand) -> DiagnosticCase {
+        var copy = self
+        let order = repairOrder
+        // The free Apprentice catalog has no native orders at two dealers.
+        let fallback = ProVehicle(year: Int(order.vehicle.prefix(4)) ?? 2020, line: .car,
+                                  trim: id == "apprentice-hybrid-fan" ? "Hybrid" : "LX")
+        copy.brand = dealer.id
+        copy.repairOrder = RepairOrder(vehicle: (proVehicle ?? fallback).name(at: dealer),
+                                       mileage: order.mileage, complaint: order.complaint, notes: order.notes)
+        return copy
+    }
 }
 
 struct ASEChoice: Identifiable, Hashable, Codable {
@@ -112,74 +137,74 @@ enum AppConfig {
     static let termsURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
 }
 
-// MARK: - Expanded native case catalog
-//
-// The original Base44 app had a large generated RO pool. The first native build
-// intentionally started with one representative case per tier, which meant a
-// tier with one case could only repeat that case. This catalog restores enough
-// variety for continuous native play without calling Base44 at runtime.
+// MARK: - Repair order selection
+
+struct RepairGroup: Identifiable {
+    let primary: DiagnosticCase
+    var alternates: [DiagnosticCase] = []
+    var id: String { primary.rotationID }
+}
 
 extension AppData {
-    var playableCases: [DiagnosticCase] {
-        let native = cases + Self.additionalCases(using: tools)
-        let existingIDs = Set(native.map(\.id))
-        return native + ImportedBase44Cases.load().filter { !existingIDs.contains($0.id) }
-    }
-
-    func nextCase(difficulty: Difficulty, dealerBrand: String? = nil, excluding excludedIDs: Set<String> = []) -> DiagnosticCase? {
-        let levelCases = playableCases.filter { $0.difficulty == difficulty }
-        guard !levelCases.isEmpty else { return nil }
-
-        let pool: [DiagnosticCase]
-        if let dealerBrand {
-            let exact = levelCases.filter { $0.brand == dealerBrand }
-            pool = exact.isEmpty ? levelCases.map { Self.trainingVariant($0, brand: dealerBrand) } : exact
-        } else {
-            pool = levelCases
+    /// Filter first so a matching vehicle can represent its family in a search or dealership.
+    func libraryCases(isPro: Bool, dealerBrand: String? = nil, difficulty: Difficulty? = nil,
+                      search: String = "") -> [RepairGroup] {
+        let query = search.trimmingCharacters(in: .whitespacesAndNewlines)
+        let dealer = brands.first { $0.id == dealerBrand }
+        if dealerBrand != nil && dealer == nil { return [] }
+        let needsApprentice = dealer != nil && !playableCases.contains {
+            $0.difficulty == .apprentice && !$0.requiresPro && $0.brand == dealerBrand
         }
 
-        let fresh = pool.filter { !excludedIDs.contains($0.id) }
-        return (fresh.isEmpty ? pool : fresh).randomElement()
-    }
-
-    private static func trainingVariant(_ base: DiagnosticCase, brand: String) -> DiagnosticCase {
-        let model: String
-        switch brand {
-        case "Nisshin Motors": model = "Nisshin Field-X"
-        case "Stellar Motors Corp": model = "SMC Zenith"
-        case "Bayern Werke": model = "Bayern Werke R4"
-        case "Kestrel Automotive": model = "Kestrel Vector"
-        case "Aeon Mobility": model = "Aeon Meridian"
-        default: model = brand
+        var groups = [RepairGroup]()
+        var positions = [String: Int]()
+        for item in playableCases {
+            guard (difficulty == nil || item.difficulty == difficulty), isPro || !item.requiresPro else { continue }
+            var order = item
+            if let dealer, item.brand != dealer.id {
+                // Keep the free Apprentice fallback for dealers with no original case.
+                let fallback = needsApprentice && item.difficulty == .apprentice && !item.requiresPro && item.familyID == nil
+                guard item.proVehicle != nil || fallback else { continue }
+                order = item.atDealer(dealer)
+            }
+            if !query.isEmpty {
+                guard order.repairOrder.vehicle.localizedCaseInsensitiveContains(query)
+                    || order.repairOrder.complaint.localizedCaseInsensitiveContains(query)
+                    || order.brand?.localizedCaseInsensitiveContains(query) == true else { continue }
+            }
+            if let index = positions[order.rotationID] {
+                groups[index].alternates.append(order)
+            } else {
+                positions[order.rotationID] = groups.count
+                groups.append(RepairGroup(primary: order))
+            }
         }
-
-        let yearPrefix = String(base.repairOrder.vehicle.prefix(4))
-        let year = yearPrefix.allSatisfy(\.isNumber) ? yearPrefix : "2021"
-        let slug = brand.lowercased().replacingOccurrences(of: " ", with: "-")
-        let order = RepairOrder(
-            vehicle: "\(year) \(model)",
-            mileage: base.repairOrder.mileage,
-            complaint: base.repairOrder.complaint,
-            notes: base.repairOrder.notes + " Dealer Mode training variant."
-        )
-
-        return DiagnosticCase(
-            id: "\(base.id)-dealer-\(slug)",
-            difficulty: base.difficulty,
-            brand: brand,
-            repairOrder: order,
-            tools: base.tools,
-            inspections: base.inspections,
-            causes: base.causes,
-            repairs: base.repairs,
-            explanation: base.explanation,
-            rootCause: base.rootCause,
-            correctRepair: base.correctRepair,
-            takeaways: base.takeaways
-        )
+        return groups
     }
 
-    private static func additionalCases(using tools: [DiagnosticTool]) -> [DiagnosticCase] {
+    func rotation(isPro: Bool, dealerBrand: String? = nil, difficulty: Difficulty? = nil) -> [DiagnosticCase] {
+        libraryCases(isPro: isPro, dealerBrand: dealerBrand, difficulty: difficulty).map(\.primary)
+    }
+
+    func nextCase(difficulty: Difficulty, isPro: Bool, dealerBrand: String? = nil,
+                  played: [String] = [], lastID: String? = nil) -> DiagnosticCase? {
+        let pool = rotation(isPro: isPro, dealerBrand: dealerBrand, difficulty: difficulty)
+        return Self.draw(from: pool, played: played, lastID: lastID)
+    }
+
+    /// Both career and sequential replays exhaust the selected pool before repeating.
+    static func draw(from pool: [DiagnosticCase], played: [String], lastID: String?) -> DiagnosticCase? {
+        let seen = Set(played)
+        let fresh = pool.filter { !seen.contains($0.rotationID) }
+        if !fresh.isEmpty {
+            let other = fresh.filter { $0.rotationID != lastID }
+            return (other.isEmpty ? fresh : other).randomElement()?.forSession()
+        }
+        let byID = Dictionary(uniqueKeysWithValues: pool.map { ($0.rotationID, $0) })
+        return played.lazy.compactMap { byID[$0] }.first?.forSession()
+    }
+
+    static func additionalCases(using tools: [DiagnosticTool]) -> [DiagnosticCase] {
         func tool(_ id: String) -> DiagnosticTool { tools.first { $0.id == id }! }
         func inspection(_ id: String, _ view: BayView, _ label: String, _ toolID: String, _ productive: Bool, _ finding: String) -> Inspection {
             .init(id: id, view: view, label: label, toolID: toolID, productive: productive, finding: finding)
@@ -311,19 +336,19 @@ extension AppData {
                 difficulty: .apprentice,
                 brand: "Stellar Motors Corp",
                 repairOrder: .init(vehicle: "2020 SMC Titan V8", mileage: 73110, complaint: "After filling the tank, the engine is hard to restart and sometimes stalls at the first stoplight.", notes: "Concern is strongest immediately after refueling."),
-                tools: [tool("scan_tool"), tool("smoke_machine"), tool("multimeter"), tool("test_drive")],
+                tools: [tool("scan_tool"), tool("smoke_machine"), tool("multimeter"), tool("flashlight")],
                 inspections: [
-                    inspection("ap1", .cockpit, "EVAP data", "scan_tool", true, "P0496 EVAP flow during non-purge is current; fuel trims go strongly negative after restart."),
-                    inspection("ap2", .underHood, "Purge valve sealing", "smoke_machine", true, "Smoke passes through the purge valve while it is commanded closed."),
-                    inspection("ap3", .underHood, "Purge solenoid electrical test", "multimeter", false, "Coil resistance and command voltage are within specification."),
-                    inspection("ap4", .exterior, "Post-refuel road test", "test_drive", true, "Rough running occurs immediately after refuel and clears as excess vapor is consumed.")
+                    inspection("ap1", .cockpit, "EVAP data", "scan_tool", true, "P0496 is current. Trims drop to −24% after refueling with purge commanded off."),
+                    inspection("ap2", .underHood, "Isolated purge valve", "smoke_machine", true, "The valve seals completely without a command."),
+                    inspection("ap3", .underHood, "Charging voltage", "multimeter", false, "System voltage is 14.1 V at idle."),
+                    inspection("ap4", .underHood, "Vapor line routing", "flashlight", true, "The tank line runs directly to a manifold tee. A cap covers the inlet of the purge valve.")
                 ],
-                causes: [choice("c1", "Purge valve mechanically stuck open", true), choice("c2", "Fuel pump weak"), choice("c3", "Throttle body failure"), choice("c4", "Crank sensor")],
-                repairs: [choice("r1", "Replace the purge valve and verify commanded sealing", true), choice("r2", "Replace fuel pump"), choice("r3", "Clean injectors"), choice("r4", "Replace throttle body")],
-                explanation: "The valve has proper electrical control but physically leaks when commanded closed, allowing excess tank vapor into the engine after refueling.",
-                rootCause: "EVAP purge valve stuck mechanically open",
-                correctRepair: "Replace purge valve and verify no flow when commanded closed",
-                takeaways: ["Separate electrical control from mechanical sealing.", "Symptom timing after refueling is a major diagnostic clue."]
+                causes: [choice("c1", "Tank vapor line bypasses the purge valve", true), choice("c2", "Purge valve leaking internally"), choice("c3", "Fuel pump output low"), choice("c4", "Restricted vapor vent")],
+                repairs: [choice("r1", "Restore factory vapor hose routing and cap the tee", true), choice("r2", "Replace the purge solenoid and clear codes"), choice("r3", "Install a new fuel supply module"), choice("r4", "Clean the vent and renew its filter")],
+                explanation: "The valve seals, but manifold vacuum pulls vapor through a second path. Refueling increases the vapor load, explaining the rich restart.",
+                rootCause: "Misrouted vapor line bypassing purge control",
+                correctRepair: "Restore the vapor circuit and verify no flow at zero command",
+                takeaways: ["Trace both ends of a hose before condemning its control valve."]
             ),
             .init(
                 id: "apprentice-wheel-speed",
@@ -371,19 +396,19 @@ extension AppData {
                 difficulty: .technician,
                 brand: "Bayern Werke",
                 repairOrder: .init(vehicle: "2018 Bayern Werke X5-Sport", mileage: 68420, complaint: "Power drops sharply during highway passing and the engine lamp appears only under heavy throttle.", notes: "Idle quality is normal."),
-                tools: [tool("scan_tool"), tool("pressure_gauge"), tool("smoke_machine"), tool("test_drive")],
+                tools: [tool("scan_tool"), tool("pressure_gauge"), tool("smoke_machine"), tool("gauge")],
                 inspections: [
-                    inspection("th1", .cockpit, "Freeze-frame data", "scan_tool", true, "P0087 Fuel Rail/System Pressure Too Low sets during high-load demand."),
-                    inspection("th2", .underHood, "Fuel pressure under load", "pressure_gauge", true, "Pressure is acceptable at idle but falls far below commanded pressure as load increases."),
-                    inspection("th3", .underHood, "Intake leak test", "smoke_machine", false, "Induction system holds smoke pressure with no leaks."),
-                    inspection("th4", .exterior, "Loaded road test", "test_drive", true, "Power loss occurs exactly as actual rail pressure separates from commanded pressure.")
+                    inspection("th1", .cockpit, "Pressure history", "scan_tool", true, "P0087 sets when rail pressure falls to 82 bar against a 150 bar command. The pump passes its bench test."),
+                    inspection("th2", .underHood, "Feed pressure", "pressure_gauge", true, "Low-side pressure holds at the specified 5 bar through the event."),
+                    inspection("th3", .underHood, "Intake leak test", "smoke_machine", false, "The induction system holds pressure."),
+                    inspection("th4", .underHood, "Pump drive measurements", "gauge", true, "Cam lift and plunger length meet spec. The follower face is dished 1.6 mm against a 0.1 mm limit.")
                 ],
-                causes: [choice("c1", "High-pressure fuel pump cannot meet demand", true), choice("c2", "Boost leak"), choice("c3", "Transmission slip"), choice("c4", "Coolant sensor")],
-                repairs: [choice("r1", "Replace the failed high-pressure pump and verify commanded/actual pressure", true), choice("r2", "Replace turbocharger"), choice("r3", "Replace transmission"), choice("r4", "Replace MAF")],
-                explanation: "The pressure failure happens under the exact load condition that creates the symptom, while the intake system is sealed.",
-                rootCause: "High-pressure fuel pump volume failure",
-                correctRepair: "Replace the high-pressure fuel pump and verify rail pressure under load",
-                takeaways: ["Test fuel pressure under the condition where the complaint occurs.", "Commanded versus actual data is more useful than a static idle reading."]
+                causes: [choice("c1", "Worn pump follower reduces plunger stroke", true), choice("c2", "Low-side pump losing volume"), choice("c3", "Excessive high-pressure pump leakage"), choice("c4", "Cam drive lobe worn flat")],
+                repairs: [choice("r1", "Renew the follower and verify pump stroke", true), choice("r2", "Replace the in-tank feed module"), choice("r3", "Renew the high-pressure pump assembly"), choice("r4", "Replace the pump drive camshaft")],
+                explanation: "The pump works on a fixture and has adequate supply. Lost travel at its follower limits displacement on the engine when demand rises.",
+                rootCause: "Excessive high-pressure pump follower wear",
+                correctRepair: "Replace the worn drive follower and recheck rail pressure under load",
+                takeaways: ["Measure the drive mechanism as well as the pump it operates."]
             ),
             .init(
                 id: "technician-tcc-shudder",
@@ -486,7 +511,8 @@ extension AppData {
                 explanation: "The transmission data never slips. Engine torque falls because fuel supply cannot sustain long-duration demand, creating a sensation that mimics transmission slip.",
                 rootCause: "Fuel-pump pickup restriction under sustained load",
                 correctRepair: "Repair the fuel-pump module/pickup restriction and validate on a sustained-load road test",
-                takeaways: ["Customer-described 'slip' is a symptom, not a diagnosis.", "Long-duration load can expose volume problems that short tests miss."]
+                takeaways: ["Customer-described 'slip' is a symptom, not a diagnosis.", "Long-duration load can expose volume problems that short tests miss."],
+                familyID: "master-fuel"
             ),
             .init(
                 id: "master-brake-drag",
@@ -556,14 +582,14 @@ extension AppData {
                 tools: [tool("scan_tool"), tool("multimeter"), tool("flashlight")],
                 inspections: [
                     inspection("dc1", .cockpit, "Network scan", "scan_tool", true, "Many modules record brief bus-off/lost-communication faults at the same timestamp."),
-                    inspection("dc2", .cockpit, "CAN resistance seat forward", "multimeter", false, "Network measures the expected ~60 ohms with the seat in its normal position."),
+                    inspection("dc2", .cockpit, "CAN resistance seat forward", "multimeter", false, "The powered-down bus measures 60 Ω with the seat forward."),
                     inspection("dc3", .cockpit, "Under-seat harness", "flashlight", true, "Seat frame pinches a body-network branch when moved fully rearward."),
-                    inspection("dc4", .cockpit, "CAN resistance while moving seat", "multimeter", true, "Resistance abruptly changes and the bus collapses as the harness is pinched."),
+                    inspection("dc4", .cockpit, "CAN resistance with seat rearward", "multimeter", true, "On the powered-down bus the pair reads 1.2 Ω with the seat fully back. Neither conductor is shorted to ground."),
                     inspection("dc5", .cockpit, "Harness isolated", "scan_tool", true, "With the branch repaired and routed correctly, moving the seat no longer creates communication dropouts.")
                 ],
                 causes: [choice("c1", "Seat-frame pinch intermittently shorting the CAN branch", true), choice("c2", "Failed instrument cluster"), choice("c3", "Battery internal fault"), choice("c4", "Gateway software")],
                 repairs: [choice("r1", "Repair/reroute the pinched CAN branch and validate full seat travel", true), choice("r2", "Replace cluster"), choice("r3", "Replace battery"), choice("r4", "Replace gateway module")],
-                explanation: "The network is perfectly normal until a mechanical movement pinches the branch. Dynamic resistance monitoring reproduces the bus collapse.",
+                explanation: "The network is perfectly normal until a mechanical movement pinches the branch. The low resistance between the two lines only at full travel isolates a short across the pair.",
                 rootCause: "Intermittently pinched CAN wiring under passenger seat",
                 correctRepair: "Repair and reroute the CAN branch, then verify network integrity through full seat travel",
                 takeaways: ["Physical movement can be the trigger for a digital network fault.", "A correct 60-ohm static reading does not clear an intermittent CAN problem."]
@@ -586,7 +612,8 @@ extension AppData {
                 explanation: "The common denominator is the shared reference. Engine movement during left turns lets one chafed sensor branch drag down every sensor on that reference.",
                 rootCause: "Chafed A/C pressure-sensor branch shorting shared 5-V reference",
                 correctRepair: "Repair/reroute the chafed reference circuit and validate under drivetrain movement",
-                takeaways: ["Group DTCs by shared circuit rather than by component name.", "Reproduce the mechanical condition that moves the harness."]
+                takeaways: ["Group DTCs by shared circuit rather than by component name.", "Reproduce the mechanical condition that moves the harness."],
+                familyID: "diagnostic-5v"
             )
         ]
     }

@@ -6,6 +6,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A1000000000000000000000F /* Orders in Resources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000F /* Orders */; };
+		A1000000000000000000000E /* ProCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000E /* ProCatalog.swift */; };
 		A10000000000000000000001 /* MasterMechanicApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000001 /* MasterMechanicApp.swift */; };
 		A10000000000000000000002 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000002 /* Models.swift */; };
 		A10000000000000000000003 /* AppData.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000003 /* AppData.swift */; };
@@ -13,12 +15,14 @@
 		A10000000000000000000005 /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000005 /* Views.swift */; };
 		A10000000000000000000006 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000007 /* Assets.xcassets */; };
 		A10000000000000000000007 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000008 /* PrivacyInfo.xcprivacy */; };
-		A10000000000000000000008 /* ImportedBase44Cases.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000A /* ImportedBase44Cases.swift */; };
+		A10000000000000000000008 /* ClassicCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000A /* ClassicCases.swift */; };
 		A1000000000000000000000A /* ExtraASEQuestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000C /* ExtraASEQuestions.swift */; };
 		A20000000000000000000001 /* MasterMechanicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000001 /* MasterMechanicTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		B1000000000000000000000F /* Orders */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Orders; sourceTree = "<group>"; };
+		B1000000000000000000000E /* ProCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProCatalog.swift; sourceTree = "<group>"; };
 		B10000000000000000000001 /* MasterMechanicApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MasterMechanicApp.swift; sourceTree = "<group>"; };
 		B10000000000000000000002 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		B10000000000000000000003 /* AppData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppData.swift; sourceTree = "<group>"; };
@@ -28,7 +32,7 @@
 		B10000000000000000000007 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B10000000000000000000008 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		B10000000000000000000009 /* MasterMechanic.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MasterMechanic.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		B1000000000000000000000A /* ImportedBase44Cases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportedBase44Cases.swift; sourceTree = "<group>"; };
+		B1000000000000000000000A /* ClassicCases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassicCases.swift; sourceTree = "<group>"; };
 		B1000000000000000000000C /* ExtraASEQuestions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtraASEQuestions.swift; sourceTree = "<group>"; };
 		B1000000000000000000000D /* MasterMechanic.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = MasterMechanic.storekit; sourceTree = "<group>"; };
 		B20000000000000000000001 /* MasterMechanicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MasterMechanicTests.swift; sourceTree = "<group>"; };
@@ -76,7 +80,9 @@
 				B10000000000000000000001 /* MasterMechanicApp.swift */,
 				B10000000000000000000002 /* Models.swift */,
 				B10000000000000000000003 /* AppData.swift */,
-				B1000000000000000000000A /* ImportedBase44Cases.swift */,
+				B1000000000000000000000A /* ClassicCases.swift */,
+				B1000000000000000000000F /* Orders */,
+				B1000000000000000000000E /* ProCatalog.swift */,
 				B1000000000000000000000C /* ExtraASEQuestions.swift */,
 				B1000000000000000000000D /* MasterMechanic.storekit */,
 				B10000000000000000000004 /* PurchaseManager.swift */,
@@ -174,6 +180,7 @@
 			files = (
 				A10000000000000000000006 /* Assets.xcassets in Resources */,
 				A10000000000000000000007 /* PrivacyInfo.xcprivacy in Resources */,
+				A1000000000000000000000F /* Orders in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -193,7 +200,8 @@
 				A10000000000000000000001 /* MasterMechanicApp.swift in Sources */,
 				A10000000000000000000002 /* Models.swift in Sources */,
 				A10000000000000000000003 /* AppData.swift in Sources */,
-				A10000000000000000000008 /* ImportedBase44Cases.swift in Sources */,
+				A10000000000000000000008 /* ClassicCases.swift in Sources */,
+				A1000000000000000000000E /* ProCatalog.swift in Sources */,
 				A1000000000000000000000A /* ExtraASEQuestions.swift in Sources */,
 				A10000000000000000000004 /* PurchaseManager.swift in Sources */,
 				A10000000000000000000005 /* Views.swift in Sources */,

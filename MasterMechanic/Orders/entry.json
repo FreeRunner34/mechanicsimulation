@@ -1,0 +1,5602 @@
+[
+  {
+    "id": "low-beam",
+    "vehicle": {
+      "year": 2024,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 27596,
+    "complaint": "Only the right headlight lights the garage wall at night.",
+    "notes": "High beams work on both sides. Halogen lamps fitted.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Left bulb socket",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "A test load across the socket receives 12.5 V."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Bulb comparison",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The left filament has a visible gap. The right is intact."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Headlamp brackets",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both housings are secure."
+      }
+    ],
+    "correct": {
+      "cause": "Open left low-beam filament",
+      "repair": "Install the specified left low-beam bulb"
+    },
+    "alternatives": [
+      {
+        "cause": "Burned left lamp socket",
+        "repair": "Renew the left headlamp socket"
+      },
+      {
+        "cause": "Blown low-beam fuse",
+        "repair": "Replace the faulty low-beam fuse"
+      },
+      {
+        "cause": "Loose lamp ground",
+        "repair": "Restore the left lamp ground"
+      }
+    ],
+    "explanation": "The socket carries a test load. A broken filament cannot conduct even when the supply is good."
+  },
+  {
+    "id": "hazy-lenses",
+    "vehicle": {
+      "year": 2022,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 65508,
+    "complaint": "Both headlights seem weak on dark roads.",
+    "notes": "The bulbs were replaced last month with the specified type.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Lamp voltage",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Both lamps receive 13.9 V while lit, matching system voltage."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Beam and lens check",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Cutoffs are at the target height but diffuse. Both dry lenses have chalky outer surfaces."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Cluster brightness",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The dimmer adjusts smoothly."
+      }
+    ],
+    "correct": {
+      "cause": "Oxidized headlamp lenses",
+      "repair": "Restore both lenses and renew UV protection"
+    },
+    "alternatives": [
+      {
+        "cause": "Low charging output",
+        "repair": "Replace the charging unit"
+      },
+      {
+        "cause": "Misaligned headlamps",
+        "repair": "Set both beams to specification"
+      },
+      {
+        "cause": "Water in the housings",
+        "repair": "Reseal and dry both housings"
+      }
+    ],
+    "explanation": "Full voltage reaches the lamps. Cloudy plastic scatters light even with new bulbs and correct aim."
+  },
+  {
+    "id": "turn-socket",
+    "vehicle": {
+      "year": 2022,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 59400,
+    "complaint": "The right turn arrow flashes twice as fast as usual.",
+    "notes": "A new rear signal bulb made no difference.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Signal walkaround",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The right front flashes rapidly. The dark rear bulb sits on green, pitted contacts."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Socket input",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "An indicator test lamp flashes normally at the socket leads."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Marker light check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both parking lamps work in the first switch position."
+      }
+    ],
+    "correct": {
+      "cause": "Corroded rear turn socket",
+      "repair": "Renew the socket and stop water entry"
+    },
+    "alternatives": [
+      {
+        "cause": "Open front indicator filament",
+        "repair": "Replace the front turn bulb"
+      },
+      {
+        "cause": "Loose rear harness connector",
+        "repair": "Reseat the rear harness plug"
+      },
+      {
+        "cause": "Sticking turn stalk",
+        "repair": "Replace the turn signal switch"
+      }
+    ],
+    "explanation": "The signal reaches the socket but corrosion blocks it at the bulb. Loss of that load triggers the rapid flash."
+  },
+  {
+    "id": "headlamp-aim",
+    "vehicle": {
+      "year": 2015,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 168333,
+    "complaint": "Drivers keep flashing me even with the low beams on.",
+    "notes": "The right lamp assembly was replaced after a parking scrape.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Aim screen measurement",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "On level ground the right cutoff is 85 mm above target. The left is on target."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Lamp installation",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Both bulbs sit flush and the right housing is secure. High beams switch off normally."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Fog lamp indicator",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The fog lamp indicator stays off."
+      }
+    ],
+    "correct": {
+      "cause": "Right beam aimed too high",
+      "repair": "Set the right cutoff to the aim specification"
+    },
+    "alternatives": [
+      {
+        "cause": "Incorrect bulb seating",
+        "repair": "Reseat the right bulb in its holder"
+      },
+      {
+        "cause": "Excess rear cargo weight",
+        "repair": "Redistribute the load and check ride height"
+      },
+      {
+        "cause": "High beam stuck on",
+        "repair": "Repair the high-beam relay circuit"
+      }
+    ],
+    "explanation": "Only one correctly seated low beam is high on the target. A rear load would raise both beams together."
+  },
+  {
+    "id": "wiper-edge",
+    "vehicle": {
+      "year": 2022,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 56224,
+    "complaint": "A wide stripe stays wet right in front of me.",
+    "notes": "It happens on every sweep even with clean glass.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Blade surface",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The driver blade has a 35 mm flap of torn rubber aligned with the stripe."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Arm pressure",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Spring force at the blade mount is within specification across the full sweep."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Washer switch",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both jets spray with each pull."
+      }
+    ],
+    "correct": {
+      "cause": "Split wiping edge",
+      "repair": "Fit a new driver wiper blade"
+    },
+    "alternatives": [
+      {
+        "cause": "Weak arm spring",
+        "repair": "Renew the driver wiper arm"
+      },
+      {
+        "cause": "Loose linkage joint",
+        "repair": "Repair the wiper linkage"
+      },
+      {
+        "cause": "Wax film on glass",
+        "repair": "Remove wax from the windshield"
+      }
+    ],
+    "explanation": "A separated section of rubber leaves a stripe at the same point along the blade. Full travel and normal arm pressure rule out the drive and spring."
+  },
+  {
+    "id": "short-blade",
+    "vehicle": {
+      "year": 2020,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 101982,
+    "complaint": "The top of the passenger side no longer gets wiped.",
+    "notes": "The change started after a quick service visit.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Wet sweep",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The passenger arm starts and ends at its marks. A clean arc ends below the normal wipe line."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Blade dimensions",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The straight passenger arm carries a 400 mm blade where 500 mm is specified."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Reservoir level",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Washer fluid is at the upper mark."
+      }
+    ],
+    "correct": {
+      "cause": "Undersized passenger blade",
+      "repair": "Fit the listed passenger blade length"
+    },
+    "alternatives": [
+      {
+        "cause": "Wiper arm indexed too low",
+        "repair": "Reset the passenger arm position"
+      },
+      {
+        "cause": "Worn linkage bushing",
+        "repair": "Replace the worn linkage joint"
+      },
+      {
+        "cause": "Bent passenger arm",
+        "repair": "Install a straight passenger arm"
+      }
+    ],
+    "explanation": "The arm travels its entire arc. The short blade leaves a band beyond the reach of its outer tip."
+  },
+  {
+    "id": "washer-hose",
+    "vehicle": {
+      "year": 2024,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 16698,
+    "complaint": "Neither front washer sprays anymore.",
+    "notes": "The wipers still move when the stalk is pulled.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Fluid path",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Fluid pours from a free hose beside the empty inlet on the hood tee during a wash cycle."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Pump supply",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "The running pump receives 12.3 V at its connector."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Windshield molding",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The upper molding is fully seated."
+      }
+    ],
+    "correct": {
+      "cause": "Disconnected washer supply hose",
+      "repair": "Reconnect and secure the washer line at the tee"
+    },
+    "alternatives": [
+      {
+        "cause": "Open washer pump motor",
+        "repair": "Replace the washer pump"
+      },
+      {
+        "cause": "Blocked spray nozzles",
+        "repair": "Clean both windshield jets"
+      },
+      {
+        "cause": "Cracked washer bottle",
+        "repair": "Renew the washer reservoir"
+      }
+    ],
+    "explanation": "The pump delivers fluid, but it spills before the tee can divide it between the two jets."
+  },
+  {
+    "id": "washer-jet",
+    "vehicle": {
+      "year": 2020,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 77760,
+    "complaint": "The passenger washer works but nothing hits my side.",
+    "notes": "Both nozzles share one pump and a tee.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Branch pressure",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "Flowing pressure at the driver jet feed matches the working side with the same test adapter."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Nozzle face",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Hardened polish fills the only outlet on the dry driver jet."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Accessory outlet",
+        "toolID": "multimeter",
+        "productive": false,
+        "finding": "The dash outlet supplies 12.4 V."
+      }
+    ],
+    "correct": {
+      "cause": "Debris lodged in driver jet",
+      "repair": "Service the blocked driver washer nozzle"
+    },
+    "alternatives": [
+      {
+        "cause": "Kink in driver hose",
+        "repair": "Reroute the pinched hose"
+      },
+      {
+        "cause": "Weak washer pump",
+        "repair": "Renew the windshield pump"
+      },
+      {
+        "cause": "Loose nozzle bracket",
+        "repair": "Secure and aim the driver jet"
+      }
+    ],
+    "explanation": "Strong delivery at the inlet isolates the restriction to the nozzle. Aiming would help only if fluid could exit."
+  },
+  {
+    "id": "mirror-glass",
+    "vehicle": {
+      "year": 2023,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 47745,
+    "complaint": "The image in my left mirror shakes on rough streets.",
+    "notes": "The right side stays clear.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Mirror movement",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The base, pivot and motor plate stay still while the glass rocks on two broken tabs."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Insert clearance",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The glass lifts 4 mm from the plate against a 0.5 mm limit."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Window controls",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both front panes travel smoothly."
+      }
+    ],
+    "correct": {
+      "cause": "Broken mirror glass retaining clips",
+      "repair": "Fit a new glass insert with intact clips"
+    },
+    "alternatives": [
+      {
+        "cause": "Loose door mounting nuts",
+        "repair": "Secure the mirror base to the door"
+      },
+      {
+        "cause": "Worn folding pivot",
+        "repair": "Renew the outer mirror hinge"
+      },
+      {
+        "cause": "Loose adjustment motor",
+        "repair": "Tighten the motor to the housing"
+      }
+    ],
+    "explanation": "Movement is confined to the glass where it clips onto the carrier. A loose base or hinge would move the whole housing."
+  },
+  {
+    "id": "rear-grid",
+    "vehicle": {
+      "year": 2019,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 106120,
+    "complaint": "A single horizontal band stays fogged on my back window.",
+    "notes": "The rest of the heated glass clears quickly.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Glass surface",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "A scratch crosses one heater line at the height of the fogged band."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Trace voltage",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "The affected line reads 12 V just before the scratch and 0 V just beyond it."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Window seal",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The rear glass perimeter is dry."
+      }
+    ],
+    "correct": {
+      "cause": "Break in one defogger trace",
+      "repair": "Repair the damaged conductor with a grid kit"
+    },
+    "alternatives": [
+      {
+        "cause": "Loose main power tab",
+        "repair": "Reattach the defogger feed tab"
+      },
+      {
+        "cause": "Failed defogger relay",
+        "repair": "Renew the rear defogger relay"
+      },
+      {
+        "cause": "Defective timer switch",
+        "repair": "Replace the defogger timer"
+      }
+    ],
+    "explanation": "Working rows show the common feed is intact. The voltage jumps across a scratch because that individual path is open."
+  },
+  {
+    "id": "tread-puncture",
+    "vehicle": {
+      "year": 2020,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 74940,
+    "complaint": "I have to add air to the left rear tire every few days.",
+    "notes": "The pressure warning clears after each refill.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Cold pressure check",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "The left rear reads 25 psi against a 35 psi placard. The other three read 35 psi."
+      },
+      {
+        "id": "2",
+        "view": "Under Vehicle",
+        "label": "Leak solution check",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Bubbles grow around a small nail in the center tread only. The rim and valve stay clear."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Sensor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "All four tire sensor batteries report normal life."
+      }
+    ],
+    "correct": {
+      "cause": "Nail through the center tread",
+      "repair": "Dismount and inspect for a proper internal puncture repair"
+    },
+    "alternatives": [
+      {
+        "cause": "Leaking valve stem",
+        "repair": "Install a new valve stem"
+      },
+      {
+        "cause": "Corrosion at the bead",
+        "repair": "Clean and reseal the bead seat"
+      },
+      {
+        "cause": "Cracked wheel barrel",
+        "repair": "Replace the damaged rear wheel"
+      }
+    ],
+    "explanation": "The pressure loss is real. Growing bubbles identify a path through the tread, and an internal inspection determines whether repair is safe."
+  },
+  {
+    "id": "valve-core",
+    "vehicle": {
+      "year": 2017,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 71271,
+    "complaint": "My right front tire has been going soft since I topped it up.",
+    "notes": "No impact or recent wheel work reported.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Valve leak check",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Foam grows inside the valve tip with the cap off. The base and bead remain bubble free."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Pressure comparison",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "The right front is 8 psi lower than the other three cold tires."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Tire shoulders",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "There is no unusual shoulder wear."
+      }
+    ],
+    "correct": {
+      "cause": "Leaking tire valve core",
+      "repair": "Renew the core and verify the seal"
+    },
+    "alternatives": [
+      {
+        "cause": "Puncture through the tread",
+        "repair": "Service the tread puncture internally"
+      },
+      {
+        "cause": "Torn rubber stem base",
+        "repair": "Replace the complete valve stem"
+      },
+      {
+        "cause": "Loose pressure sensor seal",
+        "repair": "Reseal the sensor at the rim"
+      }
+    ],
+    "explanation": "Air escapes through the center of the valve, which is sealed by the core. A stem or rim seal leak would bubble at the base."
+  },
+  {
+    "id": "sidewall-bulge",
+    "vehicle": {
+      "year": 2021,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 65890,
+    "complaint": "A lump appeared on a tire after I clipped a curb.",
+    "notes": "Vehicle arrived on a flatbed. No driving test requested.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Outer sidewall",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "An outward blister sits above a fresh curb scuff. The wheel lip is straight."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Inflation check",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "The damaged tire holds the specified 34 psi without overinflation."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Spring seat",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The coil spring sits correctly in its perch."
+      }
+    ],
+    "correct": {
+      "cause": "Impact damage to sidewall cords",
+      "repair": "Replace the tire and inspect the wheel"
+    },
+    "alternatives": [
+      {
+        "cause": "Wheel flange bent outward",
+        "repair": "Replace the damaged wheel"
+      },
+      {
+        "cause": "Excessive inflation pressure",
+        "repair": "Correct the cold tire pressures"
+      },
+      {
+        "cause": "Trapped debris under a wheel cover",
+        "repair": "Clean and refit the wheel cover"
+      }
+    ],
+    "explanation": "A localized outward bubble at normal pressure means the carcass no longer contains pressure evenly. Sidewall structural damage requires tire replacement."
+  },
+  {
+    "id": "tread-depth",
+    "vehicle": {
+      "year": 2022,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 42844,
+    "complaint": "The front tires lose grip in heavy rain.",
+    "notes": "The tires hold air and no warning lamp is on.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Groove depth",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Both fronts measure 1.5 mm across the tread with flush wear bars. The rears measure 5 mm."
+      },
+      {
+        "id": "2",
+        "view": "Under Vehicle",
+        "label": "Cold inflation",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "All four matching, correctly oriented tires are at placard pressure."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Washer controls",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The windshield wash cycle operates normally."
+      }
+    ],
+    "correct": {
+      "cause": "Front tread worn to the wear bars",
+      "repair": "Replace the worn pair and place deeper tread at the rear"
+    },
+    "alternatives": [
+      {
+        "cause": "Excess tire pressure",
+        "repair": "Set pressures to the door placard"
+      },
+      {
+        "cause": "Tire mounted against rotation arrow",
+        "repair": "Correct the directional mounting"
+      },
+      {
+        "cause": "Mismatched front tire sizes",
+        "repair": "Fit the specified matching sizes"
+      }
+    ],
+    "explanation": "Shallow grooves cannot move enough water out of the contact patch. The wear bars confirm the tread has reached its limit."
+  },
+  {
+    "id": "mud-buildup",
+    "vehicle": {
+      "year": 2021,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 75985,
+    "complaint": "The steering wheel started shaking on the highway after a muddy weekend.",
+    "notes": "It was smooth on the trip out.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Inner wheel surfaces",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "A dense clump of dried clay fills one quarter of the left front barrel. Removing it restores balance on the machine."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Runout measurements",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Front rim and tread runout are both within limits, with no hub play."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Steering column trim",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Upper and lower shrouds are tight."
+      }
+    ],
+    "correct": {
+      "cause": "Packed soil inside a front wheel",
+      "repair": "Clean the wheel barrels and recheck balance"
+    },
+    "alternatives": [
+      {
+        "cause": "Bent front wheel rim",
+        "repair": "Replace the bent rim"
+      },
+      {
+        "cause": "Loose front wheel bearing",
+        "repair": "Renew the loose hub bearing"
+      },
+      {
+        "cause": "Separated front tire belt",
+        "repair": "Replace the distorted tire"
+      }
+    ],
+    "explanation": "The wheel and tire run true. A heavy deposit on just one part of a rotating wheel acts like a misplaced balance weight."
+  },
+  {
+    "id": "brake-wear",
+    "vehicle": {
+      "year": 2019,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 76363,
+    "complaint": "There is a high squeal from the front whenever I slow down.",
+    "notes": "No grinding or change in pedal feel reported.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Pad measurement",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Both front sets have 1.8 mm of lining against a 3 mm service limit."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Front brake inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The pad warning tabs have fresh polished tips. Shields are clear of the rotors."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Parking brake lamp",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The indicator turns off when released."
+      }
+    ],
+    "correct": {
+      "cause": "Front pad wear indicators touching the discs",
+      "repair": "Renew the front pads and check rotor condition"
+    },
+    "alternatives": [
+      {
+        "cause": "Bent brake backing plate",
+        "repair": "Restore clearance at the backing plate"
+      },
+      {
+        "cause": "Stone trapped beside rotor",
+        "repair": "Remove the stone from the brake shield"
+      },
+      {
+        "cause": "Glazed friction surfaces",
+        "repair": "Correct the glazed pad surfaces"
+      }
+    ],
+    "explanation": "The squealer tab reaches the rotor as friction material wears away. Matching contact marks and below-limit thickness confirm the source."
+  },
+  {
+    "id": "shield-rub",
+    "vehicle": {
+      "year": 2022,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 60132,
+    "complaint": "There is a thin scraping sound every time a wheel turns.",
+    "notes": "It started after a gravel driveway was graded.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Rotor clearance",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "With the wheel off, rotating the hub by hand produces a scrape at a folded shield lip with fresh rub marks."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Lining thickness",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Pads measure 7 mm with a 3 mm service limit."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Brake warnings",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No hydraulic or ABS warning lights are on."
+      }
+    ],
+    "correct": {
+      "cause": "Bent dust shield rubbing rotor",
+      "repair": "Restore shield clearance and check free rotation"
+    },
+    "alternatives": [
+      {
+        "cause": "Pad wear tab contacting disc",
+        "repair": "Replace the worn brake pads"
+      },
+      {
+        "cause": "Rust ridge at rotor edge",
+        "repair": "Service the affected rotor"
+      },
+      {
+        "cause": "Loose wheel cover scraping rim",
+        "repair": "Refit the loose wheel cover"
+      }
+    ],
+    "explanation": "A matching polished line on the shield and disc locates the contact. The measured lining is well above its replacement limit."
+  },
+  {
+    "id": "cv-boot",
+    "vehicle": {
+      "year": 2016,
+      "line": "utility",
+      "trim": "Sport"
+    },
+    "mileage": 113920,
+    "complaint": "Dark grease is splattered inside the front wheel.",
+    "notes": "No clicking on turns. The wheel was clean at the last wash.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Axle inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Fresh grease emerges through a split in the outer boot fold. The gearbox seal and steering bellows are dry."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Front hub check",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Hub play measures 0.02 mm within limits. Grease forms a ring directly opposite the boot."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Engine oil level",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Oil is midway between the dipstick marks."
+      }
+    ],
+    "correct": {
+      "cause": "Split outer CV joint boot",
+      "repair": "Inspect the joint and fit a new boot with fresh grease"
+    },
+    "alternatives": [
+      {
+        "cause": "Leaking axle seal at gearbox",
+        "repair": "Renew the gearbox output seal"
+      },
+      {
+        "cause": "Wheel bearing seal failure",
+        "repair": "Replace the sealed hub bearing"
+      },
+      {
+        "cause": "Torn steering rack bellows",
+        "repair": "Renew the rack bellows"
+      }
+    ],
+    "explanation": "A spinning joint flings thick grease in a ring centered on the torn boot. A dry, smooth joint inspection still matters before deciding to reuse the joint."
+  },
+  {
+    "id": "shock-leak",
+    "vehicle": {
+      "year": 2015,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 152834,
+    "complaint": "The back keeps bouncing after I cross a speed hump.",
+    "notes": "The rear sits level when parked.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Rear suspension",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Oil runs from the left shock rod seal down the body. Springs and links are intact."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Suspension comparison",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Ride heights match within 3 mm. The left rear rebounds three times after a bounce while the right settles at once."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Front strut towers",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both front mounts are secure."
+      }
+    ],
+    "correct": {
+      "cause": "Rear shock leaking damping oil",
+      "repair": "Renew rear dampers as a pair and check mounts"
+    },
+    "alternatives": [
+      {
+        "cause": "Broken rear coil spring",
+        "repair": "Replace the damaged rear springs"
+      },
+      {
+        "cause": "Low rear tire pressure",
+        "repair": "Restore the specified tire pressures"
+      },
+      {
+        "cause": "Loose stabilizer link",
+        "repair": "Replace the loose end link"
+      }
+    ],
+    "explanation": "The spring holds ride height, while the damper slows suspension motion. A wet trail from the rod seal explains the extra rebounds."
+  },
+  {
+    "id": "liner-contact",
+    "vehicle": {
+      "year": 2023,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 41277,
+    "complaint": "I hear a plastic brushing sound when I turn into a parking spot.",
+    "notes": "A low parking curb caught the front bumper last week.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Wheel arch",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Two retainers are gone. Fresh tire marks cross the loose flap and the tire matches the placard."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Clearance check",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Ride height is in range. Holding the flap in place restores 22 mm clearance at full lock."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Column cover",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The steering wheel turns clear of the column trim."
+      }
+    ],
+    "correct": {
+      "cause": "Missing wheel liner fasteners",
+      "repair": "Secure the liner with the correct retainers"
+    },
+    "alternatives": [
+      {
+        "cause": "Oversized front tires",
+        "repair": "Fit the listed front tire size"
+      },
+      {
+        "cause": "Sagged front spring",
+        "repair": "Renew the front coil springs"
+      },
+      {
+        "cause": "Loose lower bumper lip",
+        "repair": "Refasten the lower spoiler"
+      }
+    ],
+    "explanation": "The matching scuffs lie exactly where the unsupported liner folds inward. Normal ride height and tire size leave sufficient space once the liner is secured."
+  },
+  {
+    "id": "door-seal",
+    "vehicle": {
+      "year": 2019,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 93674,
+    "complaint": "A whistle near my left ear gets louder with speed.",
+    "notes": "The noise began after a door trim repair.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Seal contact test",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "A thin test strip pulls free only at the upper rear corner of the closed driver door."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Frame inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The seal lip is folded inward there. The window seats fully and adjacent trim fits flush."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Cowl clips",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The panel below the windshield is secure."
+      }
+    ],
+    "correct": {
+      "cause": "Folded upper door weatherstrip",
+      "repair": "Reseat the rolled door seal along its channel"
+    },
+    "alternatives": [
+      {
+        "cause": "Cracked mirror housing",
+        "repair": "Renew the outside mirror cover"
+      },
+      {
+        "cause": "Loose windshield molding",
+        "repair": "Secure the windshield edge trim"
+      },
+      {
+        "cause": "Window stopping short",
+        "repair": "Adjust the window upper travel stop"
+      }
+    ],
+    "explanation": "A local loss of seal compression leaves a path for moving air. The closing glass and surrounding trim remain in position."
+  },
+  {
+    "id": "door-drains",
+    "vehicle": {
+      "year": 2021,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 71055,
+    "complaint": "Something sloshes inside the passenger door on every turn.",
+    "notes": "The sound is strongest after a heavy rain.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Lower door seam",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Wax plugs the slots at the door bottom. Lifting one plug releases a stream of water."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Sound location",
+        "toolID": "stethoscope",
+        "productive": true,
+        "finding": "Moving the open passenger door concentrates the slosh inside its lower skin."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Passenger carpet",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The carpet under the mat is dry."
+      }
+    ],
+    "correct": {
+      "cause": "Door drain slots blocked by road wax",
+      "repair": "Clear the door drains and verify water exits"
+    },
+    "alternatives": [
+      {
+        "cause": "Clogged air conditioner drain",
+        "repair": "Clear the evaporator drain"
+      },
+      {
+        "cause": "Water trapped in rocker panel",
+        "repair": "Open the rocker drain holes"
+      },
+      {
+        "cause": "Low engine coolant",
+        "repair": "Refill and bleed the cooling system"
+      }
+    ],
+    "explanation": "Some rain enters the door shell past the glass. The blocked outlets trapped it until clearing the slots released the water."
+  },
+  {
+    "id": "roof-drain",
+    "vehicle": {
+      "year": 2023,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 25896,
+    "complaint": "The front corner of the headliner gets wet in rain.",
+    "notes": "A sliding glass roof is fitted. The roof panel closes fully.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Roof channel",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "A mat of leaves covers the left front tray outlet. A small water test drains normally after lifting the debris."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Roof panel fit",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The closed glass sits flush within specification above the damp left corner."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Floor plugs",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The floor plugs are seated."
+      }
+    ],
+    "correct": {
+      "cause": "Leaves blocking a front roof drain inlet",
+      "repair": "Clear the roof tray inlet and check drain flow"
+    },
+    "alternatives": [
+      {
+        "cause": "Gap in windshield adhesive",
+        "repair": "Reseal the windshield perimeter"
+      },
+      {
+        "cause": "Separated roof drain hose",
+        "repair": "Reconnect the drain tube at the tray"
+      },
+      {
+        "cause": "Damaged roof antenna seal",
+        "repair": "Renew the antenna base gasket"
+      }
+    ],
+    "explanation": "Water backs up before entering the tube. Flow to the outlet resumes once the debris is lifted, confirming the tube is connected."
+  },
+  {
+    "id": "trunk-gasket",
+    "vehicle": {
+      "year": 2015,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 116028,
+    "complaint": "There is water under the cargo floor after a wash.",
+    "notes": "The headliner and rear seat stay dry.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Rear lamp fit",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "A tear crosses the lamp foam gasket. The perimeter weatherstrip and glass seam are intact."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Lamp flange check",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "A 1 mm feeler enters the gap at the tear. A gentle water test first wets the inner flange there."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Underside splash covers",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "All lower covers are present."
+      }
+    ],
+    "correct": {
+      "cause": "Torn rear lamp housing gasket",
+      "repair": "Replace the rear lamp body seal and retest"
+    },
+    "alternatives": [
+      {
+        "cause": "Split cargo opening seal",
+        "repair": "Renew the cargo opening weatherstrip"
+      },
+      {
+        "cause": "Loose spare well plug",
+        "repair": "Install a new floor plug"
+      },
+      {
+        "cause": "Open rear glass seam",
+        "repair": "Reseal the rear glass"
+      }
+    ],
+    "explanation": "The first wet spot is above the cargo floor at the lamp opening. A damaged gasket there lets water track down into the well."
+  },
+  {
+    "id": "hood-rattle",
+    "vehicle": {
+      "year": 2020,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 93612,
+    "complaint": "The front edge of the hood chatters on rough pavement.",
+    "notes": "The hood closes and releases normally.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Corner clearance",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The closed right corner moves down 5 mm. The left has less than 1 mm of play."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Hood hardware",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The right stop sits below its witness mark and misses the hood pad. Both latch stages and the hinges hold firmly."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Release lever",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The cabin handle returns freely."
+      }
+    ],
+    "correct": {
+      "cause": "Hood stop threaded too low",
+      "repair": "Adjust the rubber stops and verify latch engagement"
+    },
+    "alternatives": [
+      {
+        "cause": "Loose headlamp mounting tab",
+        "repair": "Secure the headlamp housing"
+      },
+      {
+        "cause": "Worn hood hinge pins",
+        "repair": "Replace the hinge assemblies"
+      },
+      {
+        "cause": "Loose grille fasteners",
+        "repair": "Renew the grille retainers"
+      }
+    ],
+    "explanation": "The latch secures the center while rubber stops support the corners. The unsupported corner can flutter against its seat."
+  },
+  {
+    "id": "door-check",
+    "vehicle": {
+      "year": 2015,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 162184,
+    "complaint": "My driver door swings shut when I try to leave it halfway open.",
+    "notes": "Both front doors are tested on level ground.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Door travel",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The passenger door clicks into two positions. The driver check has worn flat at both detents."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Door lift check",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Free play measures 0.3 mm at the door edge, below the 1 mm limit."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Door warning",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The door-open lamp works normally."
+      }
+    ],
+    "correct": {
+      "cause": "Worn door check strap detents",
+      "repair": "Replace the driver door check assembly"
+    },
+    "alternatives": [
+      {
+        "cause": "Loose lower door hinge",
+        "repair": "Secure and align the lower hinge"
+      },
+      {
+        "cause": "Door striker set too far inward",
+        "repair": "Adjust the striker depth"
+      },
+      {
+        "cause": "Compressed door gasket",
+        "repair": "Renew the outer weatherstrip"
+      }
+    ],
+    "explanation": "The check strap holds a partly open door. With the body level and hinge play normal, smooth worn detents explain the missing stops."
+  },
+  {
+    "id": "plate-rattle",
+    "vehicle": {
+      "year": 2022,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 42544,
+    "complaint": "The rear of the car buzzes when I play music with heavy bass.",
+    "notes": "The sound started after receiving new plates.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Parked sound check",
+        "toolID": "stethoscope",
+        "productive": true,
+        "finding": "The strongest vibration comes from the plate bracket during a bass tone. Light pressure on the plate stops it."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Fastener check",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The lower holes are empty and the back of the plate has two shiny contact spots."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Audio balance",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The balance and fader are centered."
+      }
+    ],
+    "correct": {
+      "cause": "Loose license plate lower edge",
+      "repair": "Fit the missing plate retainers and isolators"
+    },
+    "alternatives": [
+      {
+        "cause": "Torn rear speaker cone",
+        "repair": "Replace the rear speaker"
+      },
+      {
+        "cause": "Loose rear shelf trim",
+        "repair": "Refit the shelf panel clips"
+      },
+      {
+        "cause": "Worn cargo lid stops",
+        "repair": "Adjust the rear lid cushions"
+      }
+    ],
+    "explanation": "Damping just the plate stops the buzz while the same bass note continues. Missing lower hardware allows the plate to strike the body."
+  },
+  {
+    "id": "window-channel",
+    "vehicle": {
+      "year": 2020,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 85998,
+    "complaint": "My front passenger window squeals during the last few inches of travel.",
+    "notes": "The glass is unbroken and reaches the top.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Glass edge",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Dust and hard grit are packed into the upper felt beside fresh vertical streaks."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Noise location",
+        "toolID": "stethoscope",
+        "productive": true,
+        "finding": "Noise peaks at the upper channel and disappears after a small test section is cleaned."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Door trim",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The inner pull handle sits tight against the door card."
+      }
+    ],
+    "correct": {
+      "cause": "Grit embedded in window run felt",
+      "repair": "Clean the glass and service the felt channel"
+    },
+    "alternatives": [
+      {
+        "cause": "Loose regulator mounting",
+        "repair": "Tighten the window regulator bolts"
+      },
+      {
+        "cause": "Bent window frame",
+        "repair": "Correct the upper door frame alignment"
+      },
+      {
+        "cause": "Loose inside handle trim",
+        "repair": "Refasten the interior pull handle"
+      }
+    ],
+    "explanation": "The sound follows the glass only as it crosses the gritty section. Removing that grit eliminates the squeal without changing the drive."
+  },
+  {
+    "id": "undertray",
+    "vehicle": {
+      "year": 2024,
+      "line": "utility",
+      "trim": "Sport"
+    },
+    "mileage": 17230,
+    "complaint": "A wide flap under the nose drums in the wind.",
+    "notes": "It began on the way home from an oil change.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Bottom panel inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The oil access hatch hangs from its hinge with empty clip holes and polished edges."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Panel movement",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The hatch edge travels 30 mm against the tray while neighboring trim moves less than 1 mm."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Upper engine cover",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "All cover grommets are seated."
+      }
+    ],
+    "correct": {
+      "cause": "Lower service hatch left unsecured",
+      "repair": "Fit the missing hatch clips and secure the tray"
+    },
+    "alternatives": [
+      {
+        "cause": "Bent exhaust heat shield",
+        "repair": "Restore the exhaust shield clearance"
+      },
+      {
+        "cause": "Loose front wheel arch liner",
+        "repair": "Secure the arch liner edges"
+      },
+      {
+        "cause": "Separated bumper lip",
+        "repair": "Refit the lower bumper trim"
+      }
+    ],
+    "explanation": "The service hatch is the only panel with enough free movement to strike the tray. The wear pattern follows its loose edge."
+  },
+  {
+    "id": "door-handle",
+    "vehicle": {
+      "year": 2021,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 48885,
+    "complaint": "The outside handle lifts without opening the door.",
+    "notes": "The inside handle still opens the unlocked door cleanly.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Inside door linkage",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Inspection behind the trim shows the outer rod hanging beside a snapped plastic keeper. The inside linkage releases the latch."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Handle travel",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The external pivot moves its lever through the specified 12 mm with no rod movement."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Door gaps",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The door is aligned evenly in the opening."
+      }
+    ],
+    "correct": {
+      "cause": "Outer handle rod retaining clip broken",
+      "repair": "Renew the clip and reconnect the outer handle rod"
+    },
+    "alternatives": [
+      {
+        "cause": "Jammed latch pawl",
+        "repair": "Renew the door latch"
+      },
+      {
+        "cause": "Broken outside handle pivot",
+        "repair": "Replace the exterior handle"
+      },
+      {
+        "cause": "Binding lock cylinder",
+        "repair": "Service the lock cylinder"
+      }
+    ],
+    "explanation": "The load disappears between the intact pivot and the latch. The loose rod cannot pull the latch lever until its retainer holds it in place."
+  },
+  {
+    "id": "cabin-filter",
+    "vehicle": {
+      "year": 2024,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 25186,
+    "complaint": "The fan sounds loud on high, but barely any air comes out.",
+    "notes": "Airflow is weak at every outlet in fresh air and recirculation.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Cabin air housing",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Dust fills the filter pleats. Airflow returns with a clean test filter fitted."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Fan speed data",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Actual speed follows the selected steps all the way to high."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Windshield base",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both cowl water drains are open."
+      }
+    ],
+    "correct": {
+      "cause": "Cabin filter packed with dust",
+      "repair": "Install a new cabin filter in the marked direction"
+    },
+    "alternatives": [
+      {
+        "cause": "Stalled blower motor",
+        "repair": "Replace the blower motor"
+      },
+      {
+        "cause": "Mode door stuck on defrost",
+        "repair": "Repair the mode door linkage"
+      },
+      {
+        "cause": "Blocked cowl intake",
+        "repair": "Clear the outside intake grille"
+      }
+    ],
+    "explanation": "Normal fan speed and an open inlet leave the clogged filter as the restriction. Airflow returns as soon as a clean filter takes its place."
+  },
+  {
+    "id": "evaporator-drain",
+    "vehicle": {
+      "year": 2019,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 89502,
+    "complaint": "Clear water drips near my passenger's shoes after using the air conditioner.",
+    "notes": "The leak occurs on dry days with the roof closed.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Outlet temperature",
+        "toolID": "infrared",
+        "productive": true,
+        "finding": "Center vent air reaches 7 °C. Clear water appears under the HVAC case only during cooling."
+      },
+      {
+        "id": "2",
+        "view": "Under Vehicle",
+        "label": "Drain outlet",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "A mud plug fills the condensate outlet. A stream of water drains after the plug is removed."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Roof channels",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The roof channels contain no debris."
+      }
+    ],
+    "correct": {
+      "cause": "Clogged evaporator drain outlet",
+      "repair": "Clear the drain and dry the carpet"
+    },
+    "alternatives": [
+      {
+        "cause": "Leaking heater core",
+        "repair": "Renew the heater core"
+      },
+      {
+        "cause": "Plugged windshield cowl",
+        "repair": "Clean the windshield plenum"
+      },
+      {
+        "cause": "Loose door water shield",
+        "repair": "Reseal the passenger door shield"
+      }
+    ],
+    "explanation": "A cold evaporator collects moisture from cabin air. Trapped water spills into the footwell when the drain cannot empty."
+  },
+  {
+    "id": "blower-leaves",
+    "vehicle": {
+      "year": 2018,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 62272,
+    "complaint": "A rapid ticking behind the glove box speeds up when I turn up the air.",
+    "notes": "It happens while parked with either heat or cooling selected.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Sound check",
+        "toolID": "stethoscope",
+        "productive": true,
+        "finding": "Tick frequency follows blower speed exactly and drops to zero with the fan off."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Blower inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "With power isolated a dry leaf protrudes from the fan vanes. The wheel turns quietly by hand once clear."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Fresh air inlet",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No standing water is present under the cowl."
+      }
+    ],
+    "correct": {
+      "cause": "Leaf caught in the blower wheel",
+      "repair": "Remove debris and refit the blower inlet screen"
+    },
+    "alternatives": [
+      {
+        "cause": "Worn blend door gears",
+        "repair": "Install a new temperature actuator"
+      },
+      {
+        "cause": "Loose glove box hinge",
+        "repair": "Secure the glove box hinge"
+      },
+      {
+        "cause": "Damaged blower bearings",
+        "repair": "Replace the blower motor"
+      }
+    ],
+    "explanation": "A leaf brushes the housing on each revolution. The quiet, smooth wheel after removal rules out a bearing fault."
+  },
+  {
+    "id": "fob-cell",
+    "vehicle": {
+      "year": 2016,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 114800,
+    "complaint": "I have to stand next to the car for my remote to work.",
+    "notes": "The spare remote works across the driveway.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Remote cell under load",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "The main 3 V cell falls to 1.7 V on a button press. The spare holds 3.0 V."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Remote comparison",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Both lock and unlock work at close range. Only the spare operates them from 12 meters."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Interior switches",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The door locks operate normally from the master switch."
+      }
+    ],
+    "correct": {
+      "cause": "Weak coin cell in the main remote",
+      "repair": "Fit a fresh specified remote battery"
+    },
+    "alternatives": [
+      {
+        "cause": "Damaged vehicle receiver",
+        "repair": "Replace the remote receiver"
+      },
+      {
+        "cause": "Lost transmitter pairing",
+        "repair": "Pair the remote to the vehicle"
+      },
+      {
+        "cause": "Sticking lock button",
+        "repair": "Replace the key button pad"
+      }
+    ],
+    "explanation": "The spare tests the same receiver at normal range. Voltage collapse under load explains the short range on all buttons of the primary key."
+  },
+  {
+    "id": "outlet-obstruction",
+    "vehicle": {
+      "year": 2018,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 78024,
+    "complaint": "My tire inflator plug will not stay in the dashboard socket.",
+    "notes": "The same plug works in the rear socket.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Socket bore",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "A hard plastic ring from an old adapter sits halfway down the front socket. The side contacts are straight."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Outlet feed",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "The front connector sustains 12.4 V under a test load."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Battery voltage",
+        "toolID": "multimeter",
+        "productive": false,
+        "finding": "Resting battery voltage is 12.6 V."
+      }
+    ],
+    "correct": {
+      "cause": "Broken plastic adapter collar inside socket",
+      "repair": "Remove the lodged collar with power isolated"
+    },
+    "alternatives": [
+      {
+        "cause": "Open accessory outlet fuse",
+        "repair": "Renew the accessory outlet fuse"
+      },
+      {
+        "cause": "Undersized inflator plug",
+        "repair": "Replace the inflator plug"
+      },
+      {
+        "cause": "Spread socket side contacts",
+        "repair": "Replace the loose outlet body"
+      }
+    ],
+    "explanation": "The plug bottoms out early against the leftover collar. A normal supply and a snug fit in the rear isolate the issue to the front opening."
+  },
+  {
+    "id": "belt-return",
+    "vehicle": {
+      "year": 2018,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 131624,
+    "complaint": "The passenger belt hangs out when I unbuckle.",
+    "notes": "There is no crash history. The belt fabric looks intact.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Upper guide",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "A half twist folds the belt at the shoulder guide. The belt retracts fully when the fold is straightened."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Webbing width",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Measured flat at the open passenger door, the undamaged belt fits the guide slot with specified clearance."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Door trim",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "There are no marks on the door edge."
+      }
+    ],
+    "correct": {
+      "cause": "Twisted webbing at the upper guide",
+      "repair": "Correct belt routing and verify retraction and locking"
+    },
+    "alternatives": [
+      {
+        "cause": "Weak retractor spring",
+        "repair": "Replace the passenger retractor assembly"
+      },
+      {
+        "cause": "Damaged latch plate",
+        "repair": "Renew the belt latch plate assembly"
+      },
+      {
+        "cause": "Loose buckle anchor",
+        "repair": "Restore the buckle mounting"
+      }
+    ],
+    "explanation": "The twist doubles the material at the guide and adds drag. Smooth full retraction with the webbing laid flat confirms the source."
+  },
+  {
+    "id": "seat-track",
+    "vehicle": {
+      "year": 2020,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 79794,
+    "complaint": "The manual driver seat stops halfway when I slide it back.",
+    "notes": "The lever still releases both rails. Vehicle remains parked.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Track inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "A coin stands on edge across the left track where the slider stops. The track is straight."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Rail travel",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Both pawls lift fully. Travel returns from 110 mm to the specified 210 mm with the coin removed."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Seat mounting area",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The door sill trim is undamaged."
+      }
+    ],
+    "correct": {
+      "cause": "Coin trapped in the seat rail",
+      "repair": "Remove the coin and verify full travel and locking"
+    },
+    "alternatives": [
+      {
+        "cause": "Bent seat runner",
+        "repair": "Install a straight seat rail"
+      },
+      {
+        "cause": "Disconnected release cable",
+        "repair": "Reconnect the track release cable"
+      },
+      {
+        "cause": "Broken lever pivot",
+        "repair": "Renew the seat adjuster lever"
+      }
+    ],
+    "explanation": "The release moves normally. A solid obstacle at the repeatable stopping point explains why travel ends early even with both catches clear."
+  },
+  {
+    "id": "glove-damper",
+    "vehicle": {
+      "year": 2023,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 43962,
+    "complaint": "The glove box drops onto my knees the moment I open it.",
+    "notes": "The latch still holds it closed over bumps.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Side cover inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The damper arm hangs beside an intact mounting post. Both hinges and stops are sound."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Opening travel",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The door reaches its specified travel. Refitting the arm restores smooth, controlled movement."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Passenger entry area",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Door check positions hold correctly."
+      }
+    ],
+    "correct": {
+      "cause": "Detached glove box damper arm",
+      "repair": "Clip the damper arm back onto its post"
+    },
+    "alternatives": [
+      {
+        "cause": "Cracked lower hinge",
+        "repair": "Replace the glove box hinges"
+      },
+      {
+        "cause": "Worn upper latch",
+        "repair": "Fit a new compartment latch"
+      },
+      {
+        "cause": "Broken travel limiter",
+        "repair": "Renew the door stop straps"
+      }
+    ],
+    "explanation": "The hinge supports the door and the stops limit travel. The detached damper can no longer slow the door as it swings down."
+  },
+  {
+    "id": "radio-mast",
+    "vehicle": {
+      "year": 2023,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 22617,
+    "complaint": "I can only hear the strongest local FM station.",
+    "notes": "Reception changed after a brush car wash. Phone audio is clear.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Roof antenna",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The threaded mast socket is bare. The base is seated with clean threads."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Tuner signal data",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "The same distant station jumps from weak to strong on the signal meter with a test mast fitted."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Audio preferences",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Bass and treble settings are near center."
+      }
+    ],
+    "correct": {
+      "cause": "Missing screw-in radio antenna mast",
+      "repair": "Install the correct antenna mast and verify reception"
+    },
+    "alternatives": [
+      {
+        "cause": "Open antenna cable",
+        "repair": "Renew the aerial lead"
+      },
+      {
+        "cause": "Failed radio tuner",
+        "repair": "Replace the receiver unit"
+      },
+      {
+        "cause": "Dirty volume control",
+        "repair": "Service the radio control knob"
+      }
+    ],
+    "explanation": "A missing aerial shortens the receiving element. The same radio and cable receive distant stations once the mast is restored."
+  },
+  {
+    "id": "visor-hinge",
+    "vehicle": {
+      "year": 2016,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 151430,
+    "complaint": "My sun visor keeps dropping into view.",
+    "notes": "The car is parked until the visor can be secured.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Visor movement",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The pivot sleeve opens at a crack as the visor drops. Both brackets and the clip stay fixed."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Hinge holding force",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "A spring gauge at the outer edge reads 0.3 N before movement against a 2 N minimum."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Windshield trim",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The top windshield molding sits flush."
+      }
+    ],
+    "correct": {
+      "cause": "Cracked visor friction hinge",
+      "repair": "Replace the damaged visor assembly"
+    },
+    "alternatives": [
+      {
+        "cause": "Loose mounting screws",
+        "repair": "Secure the visor mounting bracket"
+      },
+      {
+        "cause": "Broken inboard retainer",
+        "repair": "Renew the visor retaining clip"
+      },
+      {
+        "cause": "Sagging headliner",
+        "repair": "Refit the headliner backing"
+      }
+    ],
+    "explanation": "The bracket stays fixed and the clip holds the free end. A cracked hinge cannot supply enough friction to keep the visor folded up."
+  },
+  {
+    "id": "drain-washer",
+    "vehicle": {
+      "year": 2017,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 145152,
+    "complaint": "A few drops of fresh oil appear after every trip.",
+    "notes": "The oil service was done yesterday. Oil is still in range.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Cleaned pan inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Fresh oil forms only beneath the drain plug head. The specified crush washer is missing and the filter is dry."
+      },
+      {
+        "id": "2",
+        "view": "Under Vehicle",
+        "label": "Plug seat and thread check",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The undamaged threads gauge correctly and the sealing face measures flat."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Coolant bottle",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The coolant remains at the cold fill line."
+      }
+    ],
+    "correct": {
+      "cause": "Missing drain plug sealing washer",
+      "repair": "Install a new specified washer and torque the plug"
+    },
+    "alternatives": [
+      {
+        "cause": "Damaged oil filter seal",
+        "repair": "Renew the oil filter and gasket"
+      },
+      {
+        "cause": "Oil pan joint leaking",
+        "repair": "Reseal the oil pan flange"
+      },
+      {
+        "cause": "Rear crankshaft seal leak",
+        "repair": "Replace the rear crankshaft seal"
+      }
+    ],
+    "explanation": "The first fresh drop forms under the plug head. Intact threads and a flat seat leave the missing crush washer as the leak path."
+  },
+  {
+    "id": "air-cleaner",
+    "vehicle": {
+      "year": 2017,
+      "line": "utility",
+      "trim": "Sport"
+    },
+    "mileage": 104211,
+    "complaint": "The car feels short of breath when I accelerate uphill.",
+    "notes": "It spends most weekends on dusty farm roads.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Filter pressure drop",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "At the specified test speed the drop across the element is 5.8 kPa against a 2 kPa limit. A clean element reads 0.6 kPa."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Intake path",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Dust cakes the filter pleats. The upstream snorkel and outlet hose are clear and firm."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Pedal clearance",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The floor mat is properly clipped down."
+      }
+    ],
+    "correct": {
+      "cause": "Dust-loaded engine air filter",
+      "repair": "Fit a clean air element and seal the airbox"
+    },
+    "alternatives": [
+      {
+        "cause": "Restricted fuel filter",
+        "repair": "Renew the fuel filter"
+      },
+      {
+        "cause": "Weak throttle actuator",
+        "repair": "Replace the throttle actuator"
+      },
+      {
+        "cause": "Collapsed air inlet hose",
+        "repair": "Install a new inlet duct"
+      }
+    ],
+    "explanation": "The large pressure loss occurs across the filter itself. It disappears with a clean element, proving the intake restriction."
+  },
+  {
+    "id": "coolant-hose",
+    "vehicle": {
+      "year": 2019,
+      "line": "utility",
+      "trim": "Sport"
+    },
+    "mileage": 66913,
+    "complaint": "There is a sweet smell after parking and a little puddle near the nose.",
+    "notes": "The vehicle arrived cold. The temperature warning never came on.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Cold cooling system",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "Pressure falls from 100 to 84 kPa in a minute at the specified test setting."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "First wet spot",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "A fine split in the upper hose bend weeps. Both clamp areas, tanks and reservoir stay dry."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Heater carpet check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both front footwells are dry."
+      }
+    ],
+    "correct": {
+      "cause": "Split upper radiator hose",
+      "repair": "Replace the hose and restore coolant level per procedure"
+    },
+    "alternatives": [
+      {
+        "cause": "Leaking radiator end tank",
+        "repair": "Renew the radiator assembly"
+      },
+      {
+        "cause": "Loose hose clamp",
+        "repair": "Fit a new end clamp"
+      },
+      {
+        "cause": "Cracked overflow reservoir",
+        "repair": "Replace the expansion bottle"
+      }
+    ],
+    "explanation": "Coolant beads through a crack midway along the hose during a cold pressure test. The dry joints rule out a simple clamp leak."
+  },
+  {
+    "id": "belt-ribs",
+    "vehicle": {
+      "year": 2016,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 94120,
+    "complaint": "Something chirps under the hood when I start the car.",
+    "notes": "The belt has never been changed. Service is overdue.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Stationary belt check",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Three ribs are missing short sections along one stretch of the dry belt. The tensioner pulley turns smoothly with the belt removed."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Pulley alignment",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "With the engine off the pulley faces align within the specified 0.4 mm tolerance."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Charge warning lamp",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The bulb check completes normally."
+      }
+    ],
+    "correct": {
+      "cause": "Missing sections of accessory belt ribs",
+      "repair": "Replace the damaged belt and verify tracking"
+    },
+    "alternatives": [
+      {
+        "cause": "Rough tensioner pulley",
+        "repair": "Renew the belt tensioner"
+      },
+      {
+        "cause": "Misaligned alternator pulley",
+        "repair": "Correct alternator pulley alignment"
+      },
+      {
+        "cause": "Oil dripping onto the drive",
+        "repair": "Reseal the front engine cover"
+      }
+    ],
+    "explanation": "Missing chunks disrupt pulley contact every time the belt comes around. Dry, aligned pulleys and a smooth tensioner support a belt-only repair."
+  },
+  {
+    "id": "exhaust-hanger",
+    "vehicle": {
+      "year": 2022,
+      "line": "utility",
+      "trim": "Sport"
+    },
+    "mileage": 67004,
+    "complaint": "There is a low thump under the cargo floor when I pull into the driveway.",
+    "notes": "It sounds like something heavy moving in back.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Cold exhaust support",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "One rubber support is torn through. Matching polished spots appear on the muffler and floor above it."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Tailpipe movement",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "With the exhaust cold the outlet lifts 40 mm instead of the allowed 10 mm and reproduces the thump."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Rear seat catches",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both seatbacks are locked upright."
+      }
+    ],
+    "correct": {
+      "cause": "Torn rear muffler hanger",
+      "repair": "Fit a new rubber exhaust hanger and check clearance"
+    },
+    "alternatives": [
+      {
+        "cause": "Loose spare wheel hold-down",
+        "repair": "Secure the spare wheel"
+      },
+      {
+        "cause": "Broken rear shock mount",
+        "repair": "Renew the upper shock mount"
+      },
+      {
+        "cause": "Cracked exhaust flange",
+        "repair": "Replace the damaged exhaust flange"
+      }
+    ],
+    "explanation": "The failed support lets the muffler swing up against the body. Matching contact marks and the reproduced thump identify the impact point."
+  },
+  {
+    "id": "muffler-hole",
+    "vehicle": {
+      "year": 2017,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 73368,
+    "complaint": "The car has developed a deep roar near the back.",
+    "notes": "No engine power loss reported. Exhaust is cool for inspection.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Muffler shell",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Flaking rust surrounds a ragged opening and black soot trail on the side of the rear silencer."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Low-pressure exhaust leak check",
+        "toolID": "smoke_machine",
+        "productive": true,
+        "finding": "With the engine off smoke exits only at the rust spot. Joints and pipe connections stay sealed."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Engine cover",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The sound insulation is clipped in place."
+      }
+    ],
+    "correct": {
+      "cause": "Rust perforation in rear muffler",
+      "repair": "Replace the perforated muffler and verify sealing"
+    },
+    "alternatives": [
+      {
+        "cause": "Leaking tailpipe clamp",
+        "repair": "Reseal the rear pipe coupling"
+      },
+      {
+        "cause": "Cracked exhaust manifold",
+        "repair": "Renew the exhaust manifold"
+      },
+      {
+        "cause": "Split flex joint",
+        "repair": "Replace the front flex pipe"
+      }
+    ],
+    "explanation": "Smoke emerges from an irregular rust hole surrounded by soot. The sealed connections exclude the adjoining pipes as the source."
+  },
+  {
+    "id": "oil-cap",
+    "vehicle": {
+      "year": 2024,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 30186,
+    "complaint": "I smell hot oil and found spots under the hood after topping up.",
+    "notes": "Vehicle brought in before further use. No low oil light reported.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Top of engine",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The filler neck is open. A fan of oil spots extends from it while the cover seam and dipstick base are dry."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Filler neck check",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The undamaged neck matches the specified cap diameter. A test cap seats and locks fully."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Sump inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The pan has no impact marks."
+      }
+    ],
+    "correct": {
+      "cause": "Oil filler cap left off",
+      "repair": "Fit the correct cap, clean spilled oil and verify level"
+    },
+    "alternatives": [
+      {
+        "cause": "Valve cover gasket seepage",
+        "repair": "Renew the valve cover gasket"
+      },
+      {
+        "cause": "Loose dipstick tube seal",
+        "repair": "Fit a new tube seal"
+      },
+      {
+        "cause": "Split breather hose",
+        "repair": "Replace the breather hose"
+      }
+    ],
+    "explanation": "Oil radiates from the open filler onto the hood. Dry surrounding joints rule out lower leaks traveling upward."
+  },
+  {
+    "id": "spark-gap",
+    "vehicle": {
+      "year": 2015,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 186681,
+    "complaint": "The engine stumbles a little going uphill and fuel use has crept up.",
+    "notes": "All four spark plugs are well past the scheduled replacement interval.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Misfire counters",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Scattered misfires are recorded on all four cylinders under load. Fuel correction remains near zero."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Plug inspection",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "All tips are dry and rounded. Gaps measure 1.6 to 1.7 mm against a 1.0 mm specification."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Exhaust outlet",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The tailpipe opening is clear."
+      }
+    ],
+    "correct": {
+      "cause": "Eroded spark plug electrodes",
+      "repair": "Install a set of plugs at the specified gap"
+    },
+    "alternatives": [
+      {
+        "cause": "Single failed ignition coil",
+        "repair": "Replace the faulty ignition coil"
+      },
+      {
+        "cause": "Leaking valve stem seals",
+        "repair": "Renew the valve stem seals"
+      },
+      {
+        "cause": "Sticking fuel injector",
+        "repair": "Service the affected injector"
+      }
+    ],
+    "explanation": "Uniformly worn plugs need more voltage to fire under load. Random misses across all cylinders fit the excessive gaps better than one faulty coil or injector."
+  },
+  {
+    "id": "diesel-water",
+    "vehicle": {
+      "year": 2021,
+      "line": "utility",
+      "trim": "Turbo Diesel"
+    },
+    "mileage": 78560,
+    "complaint": "A water warning appeared soon after I filled the tank.",
+    "notes": "The driver stopped immediately. This model has a clear separator bowl.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Fuel separator bowl",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "A clear lower layer reaches above the water mark beneath the amber diesel. A service sample separates the same way."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Water signal",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "The signal changes from wet to dry with a clean fuel sample and the warning clears."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Fuel level gauge",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The gauge shows a full tank."
+      }
+    ],
+    "correct": {
+      "cause": "Water collected in the diesel separator",
+      "repair": "Service the separator and check the fuel supply for water"
+    },
+    "alternatives": [
+      {
+        "cause": "Defective water sensor",
+        "repair": "Renew the separator sensor"
+      },
+      {
+        "cause": "Plugged air filter",
+        "repair": "Replace the engine air filter"
+      },
+      {
+        "cause": "Faulty dashboard lamp driver",
+        "repair": "Repair the cluster warning circuit"
+      }
+    ],
+    "explanation": "Visible separation above the sensor confirms actual water contamination. The message clears when clean fuel replaces the contaminated sample."
+  },
+  {
+    "id": "charge-door",
+    "vehicle": {
+      "year": 2021,
+      "line": "electric",
+      "trim": "EV"
+    },
+    "mileage": 41860,
+    "complaint": "The charging flap will not close flush after I unplug.",
+    "notes": "Both charging and driving work normally.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Charge recess",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "With the car unplugged, the rubber tether lies across the lower edge next to its empty guide. The seal is seated."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Flap gap",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The flap stands 6 mm proud. With the tether clipped back it latches flush within 1 mm."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Charge schedule",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No scheduled departure is set."
+      }
+    ],
+    "correct": {
+      "cause": "Loose charge cap tether caught in flap",
+      "repair": "Refit the tether in its guide and verify flap closure"
+    },
+    "alternatives": [
+      {
+        "cause": "Broken flap latch",
+        "repair": "Replace the charge door latch"
+      },
+      {
+        "cause": "Bent door hinge",
+        "repair": "Fit a straight charge flap hinge"
+      },
+      {
+        "cause": "Displaced perimeter gasket",
+        "repair": "Seat the flap seal correctly"
+      }
+    ],
+    "explanation": "The tether creates a physical stop before the latch engages. Correct closure with the tether back in its guide confirms the hinge and latch are sound."
+  },
+  {
+    "id": "wiper-spline",
+    "vehicle": {
+      "year": 2022,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 46916,
+    "complaint": "My passenger wiper stayed at the bottom after a heavy snowfall.",
+    "notes": "The driver side still sweeps at both speeds.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Arm mounting surfaces",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The nut was tight. With power isolated the arm bore is smooth inside and the spindle teeth are sharp."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Cowl grille",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The drain openings are clear."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Travel comparison",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "A recorded sweep shows 74 degrees of spindle travel against 75 specified, with no arm movement."
+      }
+    ],
+    "correct": {
+      "cause": "Splines stripped inside the passenger wiper arm",
+      "repair": "Fit and index a new passenger arm"
+    },
+    "alternatives": [
+      {
+        "cause": "Broken wiper linkage socket",
+        "repair": "Renew the drive linkage"
+      },
+      {
+        "cause": "Passenger spindle seized",
+        "repair": "Replace the spindle bearing assembly"
+      },
+      {
+        "cause": "Loose arm retaining nut",
+        "repair": "Tighten the nut to specification"
+      }
+    ],
+    "explanation": "The spindle turns through its full stroke, so the motor and linkage deliver motion. Stripped teeth let the arm slip even with the nut tight."
+  },
+  {
+    "id": "washer-grommet",
+    "vehicle": {
+      "year": 2017,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 119862,
+    "complaint": "After I fill the washer bottle it drains overnight.",
+    "notes": "The loss stops just above the bottom even when the washers stay off.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Rear wash command",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The rear wash switch springs back normally."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Reservoir fill check",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Drops form where the pump enters the bottle. The tank seams, hose and pump casing stay dry."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Seal fit",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The removed rubber ring is stiff. Its bore is 1 mm wider than the pump inlet instead of a snug fit."
+      }
+    ],
+    "correct": {
+      "cause": "Hardened washer pump grommet",
+      "repair": "Renew the pump inlet grommet and refill"
+    },
+    "alternatives": [
+      {
+        "cause": "Split reservoir wall",
+        "repair": "Install a new fluid reservoir"
+      },
+      {
+        "cause": "Loose discharge line",
+        "repair": "Secure the outlet hose to the pump"
+      },
+      {
+        "cause": "Cracked pump body",
+        "repair": "Replace the washer pump"
+      }
+    ],
+    "explanation": "The leak begins at the annular seal under the weight of the fluid alone. The dry pump body and hose distinguish the seal from a pressure-side leak."
+  },
+  {
+    "id": "washer-freeze",
+    "vehicle": {
+      "year": 2023,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 35913,
+    "complaint": "Both washer jets quit when I leave the car outside overnight.",
+    "notes": "They worked when I left a heated parking garage. Outside temperature is −9 °C.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Cold reservoir",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Slush surrounds the pump inlet. The refill jug in the vehicle is rated only to 0 °C."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Warm bay comparison",
+        "toolID": "infrared",
+        "productive": true,
+        "finding": "Both fronts spray evenly after the lines and bottle warm to 12 °C."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Intermittent wipe",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The delay selector changes wiping intervals."
+      }
+    ],
+    "correct": {
+      "cause": "Summer washer fluid frozen in the lines",
+      "repair": "Thaw the system and exchange for rated winter wash"
+    },
+    "alternatives": [
+      {
+        "cause": "Defective washer motor",
+        "repair": "Replace the washer pump"
+      },
+      {
+        "cause": "Plugged nozzle screens",
+        "repair": "Clean the jet inlet screens"
+      },
+      {
+        "cause": "Failed washer switch",
+        "repair": "Replace the stalk switch"
+      }
+    ],
+    "explanation": "The fluid turns to slush at the observed temperature. Normal flow after warming without any parts changes confirms a freeze, so the lines also need winter fluid."
+  },
+  {
+    "id": "arm-spring",
+    "vehicle": {
+      "year": 2020,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 69144,
+    "complaint": "My new driver wiper leaves a wide patch of untouched glass.",
+    "notes": "The shop confirmed the blade length and adapter fit.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Blade contact force",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "At the service mark force is 3 N against a minimum of 9 N. After freeing the lift pivot it reaches 11 N."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Washer pattern",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The fluid covers both sides evenly."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Arm articulation",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "With the wipers disabled, white corrosion binds the hinge midway. The rubber lip is supple and the spindle is tight."
+      }
+    ],
+    "correct": {
+      "cause": "Corrosion binding the wiper arm lift hinge",
+      "repair": "Free and lubricate the pivot per service instructions"
+    },
+    "alternatives": [
+      {
+        "cause": "Hardened blade rubber",
+        "repair": "Install a fresh blade insert"
+      },
+      {
+        "cause": "Loose arm spindle",
+        "repair": "Renew the spindle and bushing"
+      },
+      {
+        "cause": "Weak return spring",
+        "repair": "Replace the spring-loaded arm"
+      }
+    ],
+    "explanation": "The stiff hinge holds the blade away from the glass. Freeing the joint restores full pressure with the original spring and blade."
+  },
+  {
+    "id": "windshield-star",
+    "vehicle": {
+      "year": 2019,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 77875,
+    "complaint": "A small spot on the windshield has turned into a long bright line.",
+    "notes": "The line grew after a cold night. Forward camera fitted behind the glass.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Outer glass surface",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "A stone crater has branches inside the outer glass layer. There is no film or wiper arc."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Damage template",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The longest branch runs 240 mm to the edge. The repair chart excludes all edge cracks."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Washer plumbing",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The supply tubing is clipped into place."
+      }
+    ],
+    "correct": {
+      "cause": "Impact fracture reaching the windshield edge",
+      "repair": "Replace the windshield and calibrate the camera"
+    },
+    "alternatives": [
+      {
+        "cause": "Scratch from a bare wiper blade",
+        "repair": "Polish the shallow outer scratch"
+      },
+      {
+        "cause": "Cracked aftermarket film",
+        "repair": "Replace the damaged window film"
+      },
+      {
+        "cause": "Small repairable stone chip",
+        "repair": "Fill the isolated chip with repair resin"
+      }
+    ],
+    "explanation": "An impact crater with a crack reaching the edge falls outside this model's resin repair limits. Camera alignment must be checked after the bonded glass is changed."
+  },
+  {
+    "id": "lamp-cap",
+    "vehicle": {
+      "year": 2023,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 22362,
+    "complaint": "Water beads inside my headlight after every rainy drive.",
+    "notes": "The lamp was dry before a recent bulb change.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Lighting switch",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Auto and manual controls both light the lamps."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Lamp backs",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "One circular bulb access port is uncovered. The opposite lamp has a rubber cap and both vents are clear."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Housing leak report",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "With the correct test cap and vents isolated per procedure, the housing holds its specified low test pressure."
+      }
+    ],
+    "correct": {
+      "cause": "Rear headlamp service cap missing",
+      "repair": "Dry the housing and install its sealing cover"
+    },
+    "alternatives": [
+      {
+        "cause": "Cracked front lens",
+        "repair": "Replace the damaged headlamp lens"
+      },
+      {
+        "cause": "Split housing seam",
+        "repair": "Reseal the lens to the housing"
+      },
+      {
+        "cause": "Blocked lamp vent",
+        "repair": "Service the headlamp breather"
+      }
+    ],
+    "explanation": "A missing access cover leaves a large opening into the housing. The matched cover restores the specified seal while the original vent remains functional."
+  },
+  {
+    "id": "brake-lens",
+    "vehicle": {
+      "year": 2024,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 26720,
+    "complaint": "The light behind me shines white from one corner every time I brake.",
+    "notes": "This car has clear bulbs behind red sealed lamp lenses.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Lamp feeds",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "With brakes applied in Park, stop feed reads 12.5 V and reverse feed reads 0 V."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Light pattern",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The correct bulb sits squarely behind a triangular hole in the red lens. White light exits exactly through the hole."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Brake pedal trim",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The pedal pad is properly attached."
+      }
+    ],
+    "correct": {
+      "cause": "Section broken out of the red stop lamp lens",
+      "repair": "Replace the damaged rear combination lamp"
+    },
+    "alternatives": [
+      {
+        "cause": "Incorrect stop bulb wattage",
+        "repair": "Install the correct wattage bulb"
+      },
+      {
+        "cause": "Reverse lamps coming on with braking",
+        "repair": "Repair the reverse circuit cross-feed"
+      },
+      {
+        "cause": "Loose bulb carrier",
+        "repair": "Refit the bulb carrier in its guides"
+      }
+    ],
+    "explanation": "Only the stop filament receives power. Clear light escapes where the red filter is missing, so an electrical repair would leave the color fault unchanged."
+  },
+  {
+    "id": "marker-bulb",
+    "vehicle": {
+      "year": 2015,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 170016,
+    "complaint": "My right turn signal now flashes white while the other one flashes amber.",
+    "notes": "The lamp was serviced last week. Both front lenses are clear.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Bulb comparison",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The chart lists amber WY21W. The left bulb matches while the right is marked clear W21W."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Hazard telltale",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The instrument arrows flash together on hazards."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Lamp voltage",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Min-max readings on hazards show both lights switching between 0 and 12.4 V across their sockets."
+      }
+    ],
+    "correct": {
+      "cause": "Clear bulb fitted in the amber indicator position",
+      "repair": "Install the specified amber indicator bulb"
+    },
+    "alternatives": [
+      {
+        "cause": "Cracked amber lens insert",
+        "repair": "Renew the turn signal housing"
+      },
+      {
+        "cause": "Poor signal ground",
+        "repair": "Restore the front lamp ground"
+      },
+      {
+        "cause": "Incorrect daytime lamp coding",
+        "repair": "Restore the original daytime lamp setting"
+      }
+    ],
+    "explanation": "Both signals get the same supply and use identical clear lenses. The amber coating on the specified bulb produces the required color."
+  },
+  {
+    "id": "fog-bracket",
+    "vehicle": {
+      "year": 2020,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 45780,
+    "complaint": "One fog beam bounces up and down over every small bump.",
+    "notes": "The bumper touched a low curb last month.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Fog switch indicator",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The green lamp follows switch position."
+      },
+      {
+        "id": "2",
+        "view": "Under Vehicle",
+        "label": "Bumper opening",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "One ear of the separate mounting bracket has split through the bolt hole. The bulb stays seated."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Housing movement",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The lamp rocks 8 mm at its edge while the surrounding bumper moves less than 1 mm."
+      }
+    ],
+    "correct": {
+      "cause": "Fractured bolt-on fog lamp bracket",
+      "repair": "Renew the lamp support and set fog beam aim"
+    },
+    "alternatives": [
+      {
+        "cause": "Faulty leveling motor",
+        "repair": "Replace the lamp leveling drive"
+      },
+      {
+        "cause": "Loose bulb retaining spring",
+        "repair": "Reseat the bulb and retaining clip"
+      },
+      {
+        "cause": "Loose bumper side guide",
+        "repair": "Refit the bumper side retainer"
+      }
+    ],
+    "explanation": "The entire lamp pivots relative to a stable bumper at the cracked support. A bulb retainer would allow movement only inside the lamp."
+  },
+  {
+    "id": "camera-film",
+    "vehicle": {
+      "year": 2022,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 57088,
+    "complaint": "The reversing picture looks blue and blurry since a new camera was installed.",
+    "notes": "Guidelines are crisp and the rest of the display looks normal.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Lens surface",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The glass is dry beneath a blue tab marked PEEL AFTER INSTALLATION."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Parked camera output test",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "A reference chart is unreadable through the blue layer and sharp with the tab lifted. Guidelines stay clear."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Auxiliary battery mounting",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No movement is visible at the battery tray."
+      }
+    ],
+    "correct": {
+      "cause": "Protective shipping film left on camera window",
+      "repair": "Remove the protective film and verify rear view"
+    },
+    "alternatives": [
+      {
+        "cause": "Water inside the camera",
+        "repair": "Replace the sealed camera unit"
+      },
+      {
+        "cause": "Damaged display panel",
+        "repair": "Install a new center display"
+      },
+      {
+        "cause": "Video cable interference",
+        "repair": "Renew the shielded video lead"
+      }
+    ],
+    "explanation": "Clear graphics place the blur before the display. The image sharpens when the tinted shipping layer leaves the optical path, confirming the obstruction."
+  },
+  {
+    "id": "roof-strip",
+    "vehicle": {
+      "year": 2021,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 43655,
+    "complaint": "The roof whistles loudly with the windows shut on faster roads.",
+    "notes": "It started when a bike carrier was removed from the factory crossbars.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Wind noise comparison",
+        "toolID": "test_drive",
+        "productive": true,
+        "finding": "At the same speed the whistle vanishes with a fitted test strip in the front bar."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Window travel",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "All windows stop at their upper limits."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Rack profile",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The front bar has an open track between its end caps. The rear bar has a continuous rubber insert."
+      }
+    ],
+    "correct": {
+      "cause": "Open crossbar accessory channel",
+      "repair": "Restore the rubber crossbar filler strip"
+    },
+    "alternatives": [
+      {
+        "cause": "Roof panel misaligned",
+        "repair": "Set the sunroof panel height"
+      },
+      {
+        "cause": "Damaged upper door seal",
+        "repair": "Renew the door weatherstrip"
+      },
+      {
+        "cause": "Loose windshield molding",
+        "repair": "Secure the windshield trim"
+      }
+    ],
+    "explanation": "The empty slot creates a sharp edge across the airflow. Closing just that slot removes the noise without altering the glass or seals."
+  },
+  {
+    "id": "antenna-seal",
+    "vehicle": {
+      "year": 2019,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 49882,
+    "complaint": "Water drips from the rear reading lamp during rain.",
+    "notes": "Interior stays dry with the car parked under cover.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Inner roof water trace",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "A localized water test at the antenna wets the mast stud first. The rail mounts and glass remain dry."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Roof fitting check",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "A 0.8 mm feeler enters under a folded portion of the base rubber where continuous contact is required."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Rear drip rails",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both rain gutters are unobstructed."
+      }
+    ],
+    "correct": {
+      "cause": "Crushed antenna base seal",
+      "repair": "Renew the roof antenna gasket and leak-test"
+    },
+    "alternatives": [
+      {
+        "cause": "Leaking rear glass bond",
+        "repair": "Reseal the rear window"
+      },
+      {
+        "cause": "Leaking roof rail fastener",
+        "repair": "Reseal the rack anchor"
+      },
+      {
+        "cause": "Split roof seam sealer",
+        "repair": "Repair the rear roof seam"
+      }
+    ],
+    "explanation": "Water first follows the antenna stud through the roof. The visible gap explains the route into the lamp recess above the headliner."
+  },
+  {
+    "id": "door-membrane",
+    "vehicle": {
+      "year": 2016,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 164840,
+    "complaint": "After rain the carpet beside the passenger door is soaked.",
+    "notes": "The door speaker was changed recently. Water flows from the bottom drains.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Mirror cover",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The mirror cap fits flush."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Inner door water test",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Water crosses a loose edge in the sheet below the speaker opening and runs onto the sill. The perimeter seal stays dry."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Door drain flow",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "A measured rinse exits the lower slots immediately. A small fraction escapes at the unsealed membrane."
+      }
+    ],
+    "correct": {
+      "cause": "Door water barrier peeled from its lower edge",
+      "repair": "Reseal the inner moisture barrier with specified butyl"
+    },
+    "alternatives": [
+      {
+        "cause": "Door drain holes plugged",
+        "repair": "Clean the door shell drains"
+      },
+      {
+        "cause": "Roof gutter overflow",
+        "repair": "Clear the roof channels"
+      },
+      {
+        "cause": "Torn body weatherstrip",
+        "repair": "Install a new door perimeter seal"
+      }
+    ],
+    "explanation": "Some water normally passes the outer window strip. The inner membrane must guide it back into the shell, and a gap here lets it run behind the trim instead."
+  },
+  {
+    "id": "hinge-pin",
+    "vehicle": {
+      "year": 2022,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 42796,
+    "complaint": "I have to lift the driver's door to close it.",
+    "notes": "There is no crash damage. The other doors fit normally.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Open door lift",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Free play at the lower pin is 2.2 mm against a 0.3 mm limit with no movement at the mounting bolts."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Hinge faces",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The lower bronze bush has split and the pin rocks in the opening. The door check moves freely."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Lock controls",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Power locking and unlocking both work."
+      }
+    ],
+    "correct": {
+      "cause": "Worn lower door hinge pin bushings",
+      "repair": "Fit the hinge pin and bushing kit and realign"
+    },
+    "alternatives": [
+      {
+        "cause": "Loose striker screws",
+        "repair": "Secure the latch striker"
+      },
+      {
+        "cause": "Door check link binding",
+        "repair": "Renew the check link"
+      },
+      {
+        "cause": "Swollen perimeter gasket",
+        "repair": "Renew the door opening seal"
+      }
+    ],
+    "explanation": "The door sags before the latch reaches its striker. Vertical motion inside the fixed hinge leaves identifies the worn pivot."
+  },
+  {
+    "id": "door-striker",
+    "vehicle": {
+      "year": 2021,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 44005,
+    "complaint": "My rear door closes only with a hard shove and sits too far inward.",
+    "notes": "A body shop removed the latch loop during paint work.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Door edge inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The striker sits inward of its original paint outline. The latch cycles freely and the gasket is straight."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Window switch",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The glass rises and lowers smoothly."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Panel and loop measurements",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The latched door sits 4 mm too deep. The loop is 4 mm inboard of the body datum with normal hinge play."
+      }
+    ],
+    "correct": {
+      "cause": "Latch striker set too far inboard",
+      "repair": "Align the striker and torque its bolts to specification"
+    },
+    "alternatives": [
+      {
+        "cause": "Loose hinge bushings",
+        "repair": "Fit new hinge pins and bushes"
+      },
+      {
+        "cause": "Jammed latch pawl",
+        "repair": "Replace the latch mechanism"
+      },
+      {
+        "cause": "Twisted rubber door seal",
+        "repair": "Refit the opening gasket"
+      }
+    ],
+    "explanation": "The straight door sits deeper than its neighbors only after latching. The inboard offset makes the latch compress the seal too far before it catches."
+  },
+  {
+    "id": "lift-support",
+    "vehicle": {
+      "year": 2015,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 159830,
+    "complaint": "The rear hatch sinks as soon as I let go.",
+    "notes": "Manual liftgate. The technician secured it on a support before inspection.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Cargo light",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The lamp turns on with the hatch open."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Strut test report",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "At room temperature the supports produce 135 and 155 N each against a 400 N rating."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Liftgate hardware",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Both gas rods show oil trails. The ball studs are secure, the hinges move easily and only factory trim is fitted."
+      }
+    ],
+    "correct": {
+      "cause": "Loss of pressure in liftgate support struts",
+      "repair": "Replace both gas supports with the listed force rating"
+    },
+    "alternatives": [
+      {
+        "cause": "Binding upper hinge",
+        "repair": "Renew the hinge assembly"
+      },
+      {
+        "cause": "Loose lower ball stud",
+        "repair": "Secure the lift support mounting stud"
+      },
+      {
+        "cause": "Overweight trim panel",
+        "repair": "Install the original light trim panel"
+      }
+    ],
+    "explanation": "The original trim and free hinges impose the intended load. Neither support can provide its rated force, so the hatch cannot stay raised."
+  },
+  {
+    "id": "cargo-latch",
+    "vehicle": {
+      "year": 2019,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 58702,
+    "complaint": "The trunk lid bounces open even when I press it shut.",
+    "notes": "The interior trunk trim was replaced after a spill. Vehicle remains parked.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Trunk lid trim",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The emergency handle cable is pinched under a trim clip. The lever returns and the latch holds once the cable is free."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Release play",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Before freeing it the lever had zero free play. Afterward it meets the 3 mm requirement."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Dash switch",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The remote release button springs back fully."
+      }
+    ],
+    "correct": {
+      "cause": "Interior emergency release cable trapped under trim",
+      "repair": "Restore the release cable routing and test both releases"
+    },
+    "alternatives": [
+      {
+        "cause": "Broken latch return spring",
+        "repair": "Replace the trunk latch"
+      },
+      {
+        "cause": "Bent striker loop",
+        "repair": "Replace and align the trunk striker"
+      },
+      {
+        "cause": "Rubber stops set too high",
+        "repair": "Adjust the trunk bump stops"
+      }
+    ],
+    "explanation": "The taut cable holds the release lever open. Free movement and normal latching with slack restored show the latch itself can reset."
+  },
+  {
+    "id": "hood-release",
+    "vehicle": {
+      "year": 2019,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 55734,
+    "complaint": "I have to pull the hood lever right to the carpet before anything happens.",
+    "notes": "The hood is open for service. Secondary catch works normally.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Handle movement",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The handle makes its full 34 mm pull but uses 18 mm taking up slack. Maximum free travel is 4 mm."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Hood corner gaps",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The fender gaps match on both sides."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Latch and cable inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Both sheath ends are seated. The inner wire exceeds its length limit and the lubricated latch moves freely."
+      }
+    ],
+    "correct": {
+      "cause": "Stretched primary hood release cable",
+      "repair": "Replace the release cable and verify both hood catches"
+    },
+    "alternatives": [
+      {
+        "cause": "Broken interior lever pivot",
+        "repair": "Renew the cabin release handle"
+      },
+      {
+        "cause": "Seized latch pivot",
+        "repair": "Service the primary latch mechanism"
+      },
+      {
+        "cause": "Hood striker misaligned",
+        "repair": "Align the hood latch striker"
+      }
+    ],
+    "explanation": "The handle gives full travel and the latch releases easily by hand. Excess cable slack consumes most of the stroke before the latch starts to move."
+  },
+  {
+    "id": "fuel-popper",
+    "vehicle": {
+      "year": 2020,
+      "line": "utility",
+      "trim": "Sport"
+    },
+    "mileage": 96414,
+    "complaint": "I hear the fuel flap unlock but it stays flush with the fender.",
+    "notes": "Manual flap with a powered lock. Refueling is otherwise normal.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Lock command test",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "The flap switch registers and the lock pin retracts fully on every command."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Filler recess",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The hinge swings freely, the tether is clear and a snapped spring leg lies below its empty slot."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Fuel display",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The gauge reads just under half full."
+      }
+    ],
+    "correct": {
+      "cause": "Broken fuel flap ejector spring",
+      "repair": "Install a new flap spring and verify opening"
+    },
+    "alternatives": [
+      {
+        "cause": "Stuck locking pin",
+        "repair": "Replace the fuel flap actuator"
+      },
+      {
+        "cause": "Fuel cap tether trapped",
+        "repair": "Refit the filler cap tether"
+      },
+      {
+        "cause": "Bent filler door hinge",
+        "repair": "Renew the hinge bracket"
+      }
+    ],
+    "explanation": "Unlocking withdraws the pin, but a separate spring pushes the door out for a finger grip. Its broken leg leaves the freely moving flap shut."
+  },
+  {
+    "id": "mirror-base",
+    "vehicle": {
+      "year": 2018,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 72184,
+    "complaint": "The entire passenger mirror moves when I shut the door.",
+    "notes": "The glass adjuster still works in all directions.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Mirror selector",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The switch holds both selected positions."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Mirror deflection",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The base lifts 3 mm off the door when loaded. Glass and hinge have no play relative to the base."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Inner corner trim",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Two nuts sit clear of the mounting surface. The studs and sheet metal are intact."
+      }
+    ],
+    "correct": {
+      "cause": "Loose mirror mounting nuts inside the door",
+      "repair": "Secure the mirror base to the specified torque"
+    },
+    "alternatives": [
+      {
+        "cause": "Failed glass mounting clips",
+        "repair": "Renew the mirror glass carrier"
+      },
+      {
+        "cause": "Worn folding detent",
+        "repair": "Replace the folding hinge"
+      },
+      {
+        "cause": "Loose motor screws",
+        "repair": "Secure the glass drive unit"
+      }
+    ],
+    "explanation": "Movement begins at the joint between the door and the mirror base. Every part outboard of that joint moves together, which excludes the folding and glass mechanisms."
+  },
+  {
+    "id": "window-clamp",
+    "vehicle": {
+      "year": 2015,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 84128,
+    "complaint": "The rear window drops crookedly and leaves one corner sticking up.",
+    "notes": "The glass was replaced last week. Motor sounds normal.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Behind door trim",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The rear clamp is loose and its rubber pad lies below the glass. Both tracks are straight."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Outside handle",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The handle returns normally."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Pane and shoe marks",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The lift shoes remain level. The pane sits 14 mm above its seating mark at the rear."
+      }
+    ],
+    "correct": {
+      "cause": "Glass slipped from the rear regulator clamp",
+      "repair": "Seat and secure the glass in both lift clamps"
+    },
+    "alternatives": [
+      {
+        "cause": "Broken regulator drive cable",
+        "repair": "Renew the regulator cable assembly"
+      },
+      {
+        "cause": "Distorted rear guide",
+        "repair": "Replace the glass guide channel"
+      },
+      {
+        "cause": "Window limits erased",
+        "repair": "Initialize the window stop positions"
+      }
+    ],
+    "explanation": "Both lift shoes travel together. Only the pane moves relative to one shoe, so the attachment rather than the drive has slipped."
+  },
+  {
+    "id": "weather-belt",
+    "vehicle": {
+      "year": 2017,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 152280,
+    "complaint": "The outside face of my side glass stays wet after I lower and raise it.",
+    "notes": "The window travels smoothly and sits level.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Door top edge",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The outer rubber strip is rigid and curves away from the pane across its center."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Contact check",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "A 2 mm feeler passes between the lip and glass in the unwiped area. Pane position matches the door datum."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Window commands",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The lockout switch lights when pressed."
+      }
+    ],
+    "correct": {
+      "cause": "Hardened outer belt molding curled away from glass",
+      "repair": "Renew the outer window wiping strip"
+    },
+    "alternatives": [
+      {
+        "cause": "Weak window motor",
+        "repair": "Install a new drive motor"
+      },
+      {
+        "cause": "Misaligned pane",
+        "repair": "Adjust the window regulator clamps"
+      },
+      {
+        "cause": "Loose upper frame trim",
+        "repair": "Reseat the frame molding"
+      }
+    ],
+    "explanation": "The outer lip should wipe water from the moving pane. Its curled edge matches the wet strip while the glass follows the correct path."
+  },
+  {
+    "id": "roof-screen",
+    "vehicle": {
+      "year": 2018,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 60408,
+    "complaint": "Air pounds inside the car whenever I open the sunroof.",
+    "notes": "The panel slides to its full opening without a warning.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Interior shade",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The shade slides to both stops."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Front edge of roof opening",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "With the panel open and power isolated, both arms move freely. One return spring has fractured and the mesh is intact."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Opening dimensions",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Glass travel is correct. The screen stands just 5 mm above the roof instead of 38 mm."
+      }
+    ],
+    "correct": {
+      "cause": "Broken spring on the roof wind deflector",
+      "repair": "Fit the deflector spring kit and check deployment"
+    },
+    "alternatives": [
+      {
+        "cause": "Panel stopping short",
+        "repair": "Relearn the roof travel limits"
+      },
+      {
+        "cause": "Detached roof lining",
+        "repair": "Refit the headliner fasteners"
+      },
+      {
+        "cause": "Torn wind screen mesh",
+        "repair": "Replace the mesh insert"
+      }
+    ],
+    "explanation": "The front deflector must rise above the opening to redirect air. A snapped spring keeps an otherwise intact screen flat."
+  },
+  {
+    "id": "body-plug",
+    "vehicle": {
+      "year": 2022,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 60492,
+    "complaint": "The rear footwell gets wet on flooded streets but stays dry in parked rain.",
+    "notes": "The carpet was removed during recent floor repairs.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Floor pan survey",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "A clean circular factory hole is open under the wet area. Its opposite number has a rubber plug."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Door glass",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both rear windows close fully."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Low-pressure floor leak test",
+        "toolID": "smoke_machine",
+        "productive": true,
+        "finding": "Smoke from the footwell escapes only at the bare floor opening. Door and roof seams stay sealed."
+      }
+    ],
+    "correct": {
+      "cause": "Missing rear floor pan blanking plug",
+      "repair": "Install the specified body plug and dry the floor"
+    },
+    "alternatives": [
+      {
+        "cause": "Leaking rear door seal",
+        "repair": "Replace the rear door gasket"
+      },
+      {
+        "cause": "Blocked roof drain",
+        "repair": "Clear the sliding roof drain"
+      },
+      {
+        "cause": "Rust perforation in the floor",
+        "repair": "Repair and seal the corroded floor"
+      }
+    ],
+    "explanation": "Road spray enters from below through the open stamped hole. A clean circular edge and an intact opposite plug identify a missing closure rather than rust damage."
+  },
+  {
+    "id": "cowl-drain",
+    "vehicle": {
+      "year": 2020,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 72222,
+    "complaint": "Water pours from below the dash after a storm even before I start the car.",
+    "notes": "The vehicle is parked under trees. The windshield is original.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Plenum water depth",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Standing rainwater reaches 12 mm above the intake lip. It drains completely after lifting leaf mats off both outlets."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Inside intake path",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Fresh water tracks from the outside air opening. A repeat rinse with the drains clear leaves it dry."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Roof rack anchors",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No fasteners are loose."
+      }
+    ],
+    "correct": {
+      "cause": "Leaves blocking the cowl plenum drains",
+      "repair": "Clear both plenum outlets and dry the fresh air intake"
+    },
+    "alternatives": [
+      {
+        "cause": "Air conditioner drain blocked",
+        "repair": "Clear the evaporator drain"
+      },
+      {
+        "cause": "Windshield adhesive gap",
+        "repair": "Reseal the windshield"
+      },
+      {
+        "cause": "Leaking heater core",
+        "repair": "Replace the heater core"
+      }
+    ],
+    "explanation": "The water level in the cowl rises above the fresh air opening. Removing the blockage restores drainage and prevents rainwater from entering the cabin."
+  },
+  {
+    "id": "seatback-latch",
+    "vehicle": {
+      "year": 2019,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 86583,
+    "complaint": "The split rear seat will not lock upright after I folded it flat.",
+    "notes": "The red latch flag remains visible. No passengers are seated in back.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Rear door opening",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The door check holds its detents."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Folding seat hardware",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The unmarked center belt crosses the latch throat beside an empty routing loop. The flag disappears with the belt in the loop."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Latch engagement",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "With the guide in use the hook captures the specified 8 mm and holds under the service pull check."
+      }
+    ],
+    "correct": {
+      "cause": "Center belt caught between seat latch and striker",
+      "repair": "Route the belt through its guide and verify seat locking"
+    },
+    "alternatives": [
+      {
+        "cause": "Broken latch spring",
+        "repair": "Replace the rear seat latch"
+      },
+      {
+        "cause": "Bent seat striker",
+        "repair": "Align a replacement striker"
+      },
+      {
+        "cause": "Stretched folding cable",
+        "repair": "Renew the seat release cable"
+      }
+    ],
+    "explanation": "The webbing occupies the space the hook needs to capture the striker. Full engagement returns once the undamaged belt follows its guide."
+  },
+  {
+    "id": "seat-cable",
+    "vehicle": {
+      "year": 2023,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 30561,
+    "complaint": "The manual passenger seat will not recline even though the handle swings up.",
+    "notes": "The seat moves forward and backward correctly.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Release linkage travel",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Handle end pulls 16 mm as specified. The recliner end moves 0 mm."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Door trim clearance",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The armrest clears the backrest."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Side trim opening",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The cable strands have parted at the ferrule. The hinge releases and relocks normally at its local lever."
+      }
+    ],
+    "correct": {
+      "cause": "Parted recliner release cable",
+      "repair": "Fit a new recliner cable and check backrest retention"
+    },
+    "alternatives": [
+      {
+        "cause": "Broken handle pivot",
+        "repair": "Replace the seat lever assembly"
+      },
+      {
+        "cause": "Seized recliner hinge",
+        "repair": "Renew the seatback hinge"
+      },
+      {
+        "cause": "Blocked seat slide",
+        "repair": "Clear the fore-aft rail"
+      }
+    ],
+    "explanation": "The lever pulls its half of the cable while the far end stays still. The hinge moves and locks when operated at the mechanism, locating the break between them."
+  },
+  {
+    "id": "belt-fray",
+    "vehicle": {
+      "year": 2021,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 57625,
+    "complaint": "The driver's belt edge catches against my shirt.",
+    "notes": "The belt was previously shut in the door. Vehicle remains parked.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Belt surface",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Several woven strands are cut through near the door pinch mark. The guide is smooth and routing is flat."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Damage measurement",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "At the open door the cut extends 4 mm into the belt. The service chart allows no severed strands."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Buckle input",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The latch signal changes when buckled."
+      }
+    ],
+    "correct": {
+      "cause": "Cut load-bearing yarns in driver belt webbing",
+      "repair": "Replace the complete approved driver belt assembly"
+    },
+    "alternatives": [
+      {
+        "cause": "Dirt on the belt face",
+        "repair": "Clean the webbing per the care label"
+      },
+      {
+        "cause": "Burr on the upper guide",
+        "repair": "Renew the shoulder guide"
+      },
+      {
+        "cause": "Twisted belt at the anchor",
+        "repair": "Correct lower anchor routing"
+      }
+    ],
+    "explanation": "Cut fibers reduce the webbing's load capacity even if the buckle works. The maker requires assembly replacement for any severed yarns."
+  },
+  {
+    "id": "headrest",
+    "vehicle": {
+      "year": 2023,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 34287,
+    "complaint": "My head restraint slips down even after I hear it click.",
+    "notes": "Manual notched posts. The problem affects the front passenger seat.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Head restraint posts",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Spacing and notch depths match the service drawing. Neither post is bent."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Seat access",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The seat clears the door pillar."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Guide inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The button returns but the fractured pawl tip stays outside the guide bore at every locking position."
+      }
+    ],
+    "correct": {
+      "cause": "Broken locking pawl in the head restraint guide",
+      "repair": "Replace the locking guide sleeve and check every stop"
+    },
+    "alternatives": [
+      {
+        "cause": "Wrong post spacing",
+        "repair": "Install the listed head restraint"
+      },
+      {
+        "cause": "Worn notches on post",
+        "repair": "Replace the notched post assembly"
+      },
+      {
+        "cause": "Loose seatback frame",
+        "repair": "Repair the seat frame mounting"
+      }
+    ],
+    "explanation": "The post spacing and grooves meet specification. The missing pawl tip can no longer engage a groove to hold the selected height."
+  },
+  {
+    "id": "pedal-mat",
+    "vehicle": {
+      "year": 2019,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 88543,
+    "complaint": "The floor covering creeps up under my pedals.",
+    "notes": "This started after a carpet repair. Vehicle parked for a clearance inspection.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Driver footwell",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "One correctly numbered mat is fitted. Its eyelets line up with two empty anchor holes in the flat carpet."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Pedal sweep clearance",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "With the engine off the mat shifts 70 mm into the pedal arc. Securing it at the factory points leaves specified clearance."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Door sill plate",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The plate fits tightly against its clips."
+      }
+    ],
+    "correct": {
+      "cause": "Driver mat anchor clips missing",
+      "repair": "Fit the proper mat anchors and verify full pedal clearance"
+    },
+    "alternatives": [
+      {
+        "cause": "Oversized floor mat",
+        "repair": "Install the correct molded mat"
+      },
+      {
+        "cause": "Loose pedal cover",
+        "repair": "Secure the pedal pad"
+      },
+      {
+        "cause": "Misaligned carpet backing",
+        "repair": "Reseat the molded floor carpet"
+      }
+    ],
+    "explanation": "The correct mat fits the footwell but slides forward without anchors. Restoring positive retention keeps it outside the pedal travel area."
+  },
+  {
+    "id": "oil-overfill",
+    "vehicle": {
+      "year": 2016,
+      "line": "utility",
+      "trim": "Sport"
+    },
+    "mileage": 148200,
+    "complaint": "I got an oil level warning as soon as I picked up the car from service.",
+    "notes": "The engine is off. This model has a dipstick and a high-level warning.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Sump exterior",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The drain plug and oil pan seam are dry."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Oil level check",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "On level ground after the listed drain-back time the correct dipstick reads 13 mm above MAX."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Service record",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The invoice lists 5.8 L dispensed into a 4.8 L system. The display reads OIL LEVEL HIGH."
+      }
+    ],
+    "correct": {
+      "cause": "Engine overfilled during the oil change",
+      "repair": "Set oil to the specified level and verify the reading"
+    },
+    "alternatives": [
+      {
+        "cause": "Failed electronic level sensor",
+        "repair": "Replace the sump level sender"
+      },
+      {
+        "cause": "Incorrect dipstick length",
+        "repair": "Install the specified dipstick"
+      },
+      {
+        "cause": "Service interval not reset",
+        "repair": "Reset the maintenance counter"
+      }
+    ],
+    "explanation": "The manual reading agrees with the warning. The invoice documents the excess quantity on the first fill, ruling out an electronic reminder problem."
+  },
+  {
+    "id": "filter-gasket",
+    "vehicle": {
+      "year": 2020,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 69882,
+    "complaint": "Fresh oil poured out just after my oil change.",
+    "notes": "The engine was shut down immediately and the car towed in.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Filter mounting area",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Two rubber rings come away with the spin-on filter. The highest wet point is between them. The can and drain plug are intact."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Coolant bottle",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No oil film floats on the coolant."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Adapter face",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The cleaned sealing land is flat within 0.03 mm and the mounting thread gauges correctly."
+      }
+    ],
+    "correct": {
+      "cause": "Old filter gasket trapped under the new one",
+      "repair": "Remove both seals, install a fresh filter and restore oil level"
+    },
+    "alternatives": [
+      {
+        "cause": "Loose oil drain plug",
+        "repair": "Fit the drain plug with a new washer"
+      },
+      {
+        "cause": "Split filter canister",
+        "repair": "Replace the ruptured filter cartridge"
+      },
+      {
+        "cause": "Warped filter adapter face",
+        "repair": "Replace the filter adapter"
+      }
+    ],
+    "explanation": "Two soft rings slide against each other instead of sealing a single gasket against metal. The oil trail starts at the doubled joint on a flat mounting face."
+  },
+  {
+    "id": "valve-seep",
+    "vehicle": {
+      "year": 2018,
+      "line": "utility",
+      "trim": "Sport"
+    },
+    "mileage": 136928,
+    "complaint": "There is a burnt oil smell at stops and a little smoke from under the hood.",
+    "notes": "Vehicle arrived cold for a leak check. The oil level is in range.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Upper engine inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "An oil trail begins where a stiff, flattened rubber seal meets the cylinder head and runs onto the exhaust shield. The filler is dry."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Cover flatness",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Maximum flange gap is 0.04 mm against a 0.15 mm limit. No cracks are present."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Exhaust joints",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The lower exhaust clamps are secure."
+      }
+    ],
+    "correct": {
+      "cause": "Hardened valve cover perimeter gasket",
+      "repair": "Renew the valve cover gasket and clean the oil residue"
+    },
+    "alternatives": [
+      {
+        "cause": "Loose oil filler cap",
+        "repair": "Install a sealing filler cap"
+      },
+      {
+        "cause": "Leaking oil pan seam",
+        "repair": "Reseal the oil pan"
+      },
+      {
+        "cause": "Warped valve cover",
+        "repair": "Replace the distorted valve cover"
+      }
+    ],
+    "explanation": "The highest fresh oil lies at a flattened seal above the exhaust shield. A flat, uncracked cover can be reused with a new gasket."
+  },
+  {
+    "id": "coolant-mix",
+    "vehicle": {
+      "year": 2016,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 99910,
+    "complaint": "I kept adding water during summer and want to know if the car is safe for winter.",
+    "notes": "The original leak has been repaired. This area reaches −25 °C.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Coolant sample",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "A calibrated coolant tester indicates protection only to −8 °C. The service target is −35 °C."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Temperature gauge",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The needle rests on cold after an overnight soak."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Cold pressure test",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "The cooling circuit holds rated test pressure and the cap releases within its marked range."
+      }
+    ],
+    "correct": {
+      "cause": "Coolant diluted below required freeze protection",
+      "repair": "Exchange the coolant for the specified blend and retest"
+    },
+    "alternatives": [
+      {
+        "cause": "Weak pressure cap",
+        "repair": "Fit the rated cooling system cap"
+      },
+      {
+        "cause": "External cooling leak",
+        "repair": "Repair the leaking cooling connection"
+      },
+      {
+        "cause": "Inaccurate temperature display",
+        "repair": "Install a new coolant sender"
+      }
+    ],
+    "explanation": "The sample will freeze well above local winter temperatures. Pressure retention is normal and cannot restore the missing antifreeze concentration."
+  },
+  {
+    "id": "radiator-seam",
+    "vehicle": {
+      "year": 2016,
+      "line": "utility",
+      "trim": "Sport"
+    },
+    "mileage": 138130,
+    "complaint": "I see pink drops behind the grille each morning.",
+    "notes": "The car is cold. A small amount of coolant has been lost over a week.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Passenger footwell",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The carpet below the heater is dry."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Cold system pressure",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "At the specified 95 kPa test pressure the gauge loses 12 kPa in two minutes."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Grille opening",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Fresh droplets form along a crack across the tank below the hose neck. Hose joints, reservoir and pump stay dry."
+      }
+    ],
+    "correct": {
+      "cause": "Cracked plastic radiator end tank",
+      "repair": "Replace the radiator and refill and bleed the circuit"
+    },
+    "alternatives": [
+      {
+        "cause": "Loose upper hose clamp",
+        "repair": "Renew the radiator hose clamp"
+      },
+      {
+        "cause": "Leaking coolant pump seal",
+        "repair": "Replace the water pump"
+      },
+      {
+        "cause": "Split expansion vessel",
+        "repair": "Replace the coolant bottle"
+      }
+    ],
+    "explanation": "Cooling pressure opens the fracture in the tank wall. The dry adjacent joints rule out coolant running down from a hose or the reservoir."
+  },
+  {
+    "id": "fan-shroud",
+    "vehicle": {
+      "year": 2017,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 139419,
+    "complaint": "I hear rapid plastic tapping when the cooling fan starts.",
+    "notes": "The noise appeared after the radiator was replaced. Fan power isolated for inspection.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Cooling fan surround",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "One shroud corner is out of its guide with an empty clip hole and a shiny circular rub mark. The radiator is secure."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Air conditioning panel",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The fan speed selector lights normally."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Fan clearance",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "With power isolated every blade touches at that corner. All clear by 8 mm with the shroud seated and hub play is normal."
+      }
+    ],
+    "correct": {
+      "cause": "Fan shroud displaced by a missing mounting clip",
+      "repair": "Seat and secure the shroud with the specified clip"
+    },
+    "alternatives": [
+      {
+        "cause": "Bent cooling fan blade",
+        "repair": "Install a new cooling fan blade"
+      },
+      {
+        "cause": "Fan motor bearing wear",
+        "repair": "Replace the fan motor"
+      },
+      {
+        "cause": "Loose radiator mounts",
+        "repair": "Renew the radiator support cushions"
+      }
+    ],
+    "explanation": "A loose corner moves the shroud into the path of every blade. Correct clearance returns at the original locating point without changing the fan."
+  },
+  {
+    "id": "air-box",
+    "vehicle": {
+      "year": 2016,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 129030,
+    "complaint": "There is a loud hollow roar under acceleration but the car still pulls well.",
+    "notes": "The engine air filter was changed yesterday.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Air cleaner assembly",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Both rear tabs rest on top of their slots. The filter matches the listed part and the intake tube is intact."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Cover gap",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The rear gap measures 7 mm. With both tabs seated the lid lies flush around the full perimeter."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Filter reminder",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The maintenance reminder has been reset."
+      }
+    ],
+    "correct": {
+      "cause": "Air cleaner lid tabs outside their locating slots",
+      "repair": "Seat the airbox tabs and secure the cover evenly"
+    },
+    "alternatives": [
+      {
+        "cause": "Wrong filter thickness",
+        "repair": "Fit the correct panel filter"
+      },
+      {
+        "cause": "Cracked intake duct",
+        "repair": "Replace the intake duct"
+      },
+      {
+        "cause": "Loose exhaust joint",
+        "repair": "Renew the leaking exhaust gasket"
+      }
+    ],
+    "explanation": "The open lid allows intake pulses to escape the silencer and risks bypassing the filter. Correct seating closes the gap around the original element."
+  },
+  {
+    "id": "cover-buzz",
+    "vehicle": {
+      "year": 2019,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 111349,
+    "complaint": "A buzzing starts near the top of the engine at idle.",
+    "notes": "The engine runs smoothly and the sound began after plug service.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Tachometer",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No idle speed warning is displayed."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Noise comparison",
+        "toolID": "stethoscope",
+        "productive": true,
+        "finding": "A remote pickup records the strongest buzz at the front cover stud. A repeat idle check after safe cover removal is quiet."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Cover underside",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "One socket lacks the rubber insert fitted to the other three. Plastic around it has fresh circular marks."
+      }
+    ],
+    "correct": {
+      "cause": "Missing rubber engine cover isolator",
+      "repair": "Fit the missing grommet and seat the acoustic cover"
+    },
+    "alternatives": [
+      {
+        "cause": "Loose exhaust manifold shield",
+        "repair": "Secure the exhaust shield"
+      },
+      {
+        "cause": "Worn accessory belt tensioner",
+        "repair": "Install a new tensioner"
+      },
+      {
+        "cause": "Air cleaner lid vibrating",
+        "repair": "Refit the airbox latches"
+      }
+    ],
+    "explanation": "The cover vibrates directly against the mounting stud without its rubber cushion. The noise disappears with only the cover removed."
+  },
+  {
+    "id": "battery-retainer",
+    "vehicle": {
+      "year": 2017,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 67464,
+    "complaint": "Something heavy shifts under the hood when I make a turn.",
+    "notes": "A replacement 12 V battery was installed this morning. Car parked for inspection.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Battery tray inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The hold-down bolt hole is empty and the clamp is missing. Scuff marks cross the tray beneath the case."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Instrument check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The charge warning lamp lights at key-on."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Mounting dimensions",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The case matches the listed group size. The tray is fixed while the case has shifted 16 mm from its locator."
+      }
+    ],
+    "correct": {
+      "cause": "Missing battery hold-down clamp",
+      "repair": "Fit the specified battery clamp and verify cable clearance"
+    },
+    "alternatives": [
+      {
+        "cause": "Battery case too small",
+        "repair": "Install the correct battery group size"
+      },
+      {
+        "cause": "Loose tray mounting bolts",
+        "repair": "Torque the battery tray bolts"
+      },
+      {
+        "cause": "Detached air cleaner mount",
+        "repair": "Renew the airbox mounting foot"
+      }
+    ],
+    "explanation": "The tray is tight and the battery dimensions are correct. The absent clamp leaves the battery free to slide and strain its cables."
+  },
+  {
+    "id": "vacuum-elbow",
+    "vehicle": {
+      "year": 2016,
+      "line": "utility",
+      "trim": "Sport"
+    },
+    "mileage": 166030,
+    "complaint": "The brake pedal became hard and I heard a loud hiss under the hood.",
+    "notes": "Vehicle towed for stationary checks. Conventional vacuum brake assistance fitted.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Vacuum supply check",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "Source vacuum reaches 19 inHg. Only 3 inHg reaches the booster through the line. The isolated booster holds 19 inHg."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Supply hose",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "A lengthwise split opens at the formed elbow. The check valve passes its one-way test."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Brake warning lamp",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The hydraulic warning lamp completes its bulb check."
+      }
+    ],
+    "correct": {
+      "cause": "Split rubber elbow in the booster vacuum line",
+      "repair": "Renew the booster supply elbow and verify assisted braking"
+    },
+    "alternatives": [
+      {
+        "cause": "Leaking brake booster diaphragm",
+        "repair": "Replace the brake booster"
+      },
+      {
+        "cause": "Blocked booster check valve",
+        "repair": "Fit a new nonreturn valve"
+      },
+      {
+        "cause": "Low engine vacuum",
+        "repair": "Correct the engine vacuum supply"
+      }
+    ],
+    "explanation": "Vacuum is available and the booster can hold it. The elbow leaks between those points, leaving little assistance at the pedal."
+  },
+  {
+    "id": "engine-mount",
+    "vehicle": {
+      "year": 2020,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 63486,
+    "complaint": "There is one heavy knock when I shift between forward and reverse.",
+    "notes": "The shop confirmed the noise is high in the engine bay.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Mount deflection check",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "With the engine off and supported, the upper link sleeve shifts 12 mm against a 3 mm limit. Lower mounts test normally."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Selector trim",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The gear lever clears the console."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Upper bracket",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The rubber is torn through around the inner sleeve. Matching impact marks appear on the sleeve and stop."
+      }
+    ],
+    "correct": {
+      "cause": "Torn upper engine torque mount bushing",
+      "repair": "Renew the upper torque mount and check fasteners"
+    },
+    "alternatives": [
+      {
+        "cause": "Cracked exhaust bracket",
+        "repair": "Replace the cracked exhaust support"
+      },
+      {
+        "cause": "Loose battery tray",
+        "repair": "Secure the battery tray"
+      },
+      {
+        "cause": "Broken lower gearbox mount",
+        "repair": "Renew the lower transmission mount"
+      }
+    ],
+    "explanation": "The separated center sleeve lets the engine roll until metal contacts the upper bracket. The contact marks coincide with the location of excessive movement."
+  },
+  {
+    "id": "exhaust-shield",
+    "vehicle": {
+      "year": 2024,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 21448,
+    "complaint": "I hear a tinny vibration under my seat just above idle.",
+    "notes": "The noise stops once the engine speeds up.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Cold underbody inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Two shield holes have torn wider than the retaining washers. The exhaust hangers and flange bolts are secure."
+      },
+      {
+        "id": "2",
+        "view": "Under Vehicle",
+        "label": "Cold tap comparison",
+        "toolID": "stethoscope",
+        "productive": true,
+        "finding": "The loose sheet rings against the tunnel when tapped, matching the reported sound. The converter and muffler are quiet."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Seat rails",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both rails lock in place."
+      }
+    ],
+    "correct": {
+      "cause": "Exhaust tunnel heat shield torn around its mounting holes",
+      "repair": "Renew the shield and secure it with the correct retainers"
+    },
+    "alternatives": [
+      {
+        "cause": "Broken muffler hanger",
+        "repair": "Install a new exhaust hanger"
+      },
+      {
+        "cause": "Loose pipe flange",
+        "repair": "Tighten the exhaust flange fasteners"
+      },
+      {
+        "cause": "Damaged catalyst core",
+        "repair": "Renew the catalytic converter"
+      }
+    ],
+    "explanation": "The bolts stay tight while the sheet moves around them. The cold tap test reproduces the same metallic sound at the torn mounting holes."
+  },
+  {
+    "id": "dip-tube",
+    "vehicle": {
+      "year": 2016,
+      "line": "utility",
+      "trim": "Sport"
+    },
+    "mileage": 148810,
+    "complaint": "I find a fresh drop of oil under the front of the engine after each drive.",
+    "notes": "The dipstick handle was recently replaced. The oil level remains in range.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Oil reminder",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The next oil service is due in 3,000 miles."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Oil trail",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The guide tube is dry above its socket. Fresh oil starts at the socket and runs down to the otherwise dry sump joint."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Tube fit",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The straight, uncracked tube end measures within tolerance. Its removed O-ring has a cut across the full sealing width."
+      }
+    ],
+    "correct": {
+      "cause": "Cut O-ring at the dipstick tube base",
+      "repair": "Renew the guide tube seal and secure the tube"
+    },
+    "alternatives": [
+      {
+        "cause": "Oil pan seam leak",
+        "repair": "Reseal the sump flange"
+      },
+      {
+        "cause": "Cracked oil dipstick tube",
+        "repair": "Replace the guide tube"
+      },
+      {
+        "cause": "Valve cover oil leak",
+        "repair": "Replace the valve cover gasket"
+      }
+    ],
+    "explanation": "Oil starts where the guide enters the block. An undamaged tube and a nick through the sealing ring identify the leak path above the pan."
+  },
+  {
+    "id": "winter-split",
+    "vehicle": {
+      "year": 2024,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 22228,
+    "complaint": "My spare set of winter tires has deep lines between the tread blocks.",
+    "notes": "The set has seen little use and is off the vehicle for its seasonal inspection.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Groove inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Random branching splits open onto visible cord fibers on all four tires. The date codes are eleven years old."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Depth and shape",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Grooves measure 7 mm throughout. All four casings retain their round profile."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Pressure placard",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The winter size appears on the approved list."
+      }
+    ],
+    "correct": {
+      "cause": "Age cracking reaching tire casing cords",
+      "repair": "Retire the deteriorated set and install sound winter tires"
+    },
+    "alternatives": [
+      {
+        "cause": "Wear down to the tread indicators",
+        "repair": "Replace the worn pair on one axle"
+      },
+      {
+        "cause": "Temporary flat spots from storage",
+        "repair": "Service the storage flat spots"
+      },
+      {
+        "cause": "Surface mold lines from production",
+        "repair": "Return the tires to seasonal service"
+      }
+    ],
+    "explanation": "Deep fissures expose the supporting fibers even though the grooves have plenty of depth. Low mileage cannot prevent rubber from aging in storage."
+  },
+  {
+    "id": "spare-hoist",
+    "vehicle": {
+      "year": 2021,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 51925,
+    "complaint": "There is a solid knock below the cargo floor on slow bumps.",
+    "notes": "A compact spare sits in an interior well. The tool tray is clipped in.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Spare well check",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The spare knocks against the well when rocked. The screw spins in place while the jack and lid remain secure."
+      },
+      {
+        "id": "2",
+        "view": "Under Vehicle",
+        "label": "Lower body inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The outer well has no dents."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Thread and lift check",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The screw threads are flattened, the floor insert passes its thread gauge and the spare lifts 10 mm."
+      }
+    ],
+    "correct": {
+      "cause": "Stripped spare wheel hold-down screw",
+      "repair": "Fit the correct retainer and secure the spare wheel"
+    },
+    "alternatives": [
+      {
+        "cause": "Loose jack mounting strap",
+        "repair": "Replace the jack strap"
+      },
+      {
+        "cause": "Damaged rear shock bushing",
+        "repair": "Renew the shock bushing"
+      },
+      {
+        "cause": "Loose cargo floor hinges",
+        "repair": "Secure the floor hinge screws"
+      }
+    ],
+    "explanation": "The retaining screw spins without clamping the wheel. The measured lift lets the spare strike its well and duplicate the noise."
+  },
+  {
+    "id": "lug-seat",
+    "vehicle": {
+      "year": 2021,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 70075,
+    "complaint": "The wheel nuts keep coming loose after I changed wheels.",
+    "notes": "Vehicle arrived on a flatbed. Replacement wheels have spherical lug seats.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Pressure warning history",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No low-pressure event appears."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Hardware profile",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "The seat gauge identifies a spherical wheel recess and a 60-degree cone on each nut. Pitch and depth meet specification."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Wheel contact surfaces",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "A thin polished ring circles each recess. The wheel and hub mating faces are clean and flat."
+      }
+    ],
+    "correct": {
+      "cause": "Conical nuts used on ball-seat wheels",
+      "repair": "Inspect wheel and stud damage and fit specified ball-seat hardware"
+    },
+    "alternatives": [
+      {
+        "cause": "Incorrect thread pitch",
+        "repair": "Replace nuts with the correct thread pitch"
+      },
+      {
+        "cause": "Studs bottoming in closed nuts",
+        "repair": "Install specified deeper wheel nuts"
+      },
+      {
+        "cause": "Rust between wheel and hub",
+        "repair": "Clean the hub mounting faces"
+      }
+    ],
+    "explanation": "A cone touches a rounded seat along a narrow ring and cannot provide the intended clamping contact. Thread fit and internal depth check out."
+  },
+  {
+    "id": "bead-leak",
+    "vehicle": {
+      "year": 2024,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 24186,
+    "complaint": "One tire loses a few pounds every week even after a new valve was installed.",
+    "notes": "No puncture was found in the tread. Alloy wheel fitted.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Leak solution test",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Bubbles form only along an inner rim arc. Dismounting reveals powdery corrosion there with no crack or torn bead."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Pressure display units",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The dashboard is set to psi."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Rim assessment",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "At the marked arc the cleaned metal profile and runout meet reuse limits. The oxide ridge had stood 0.6 mm proud."
+      }
+    ],
+    "correct": {
+      "cause": "Oxide buildup along the wheel bead seat",
+      "repair": "Restore the serviceable bead seat and reseal the tire"
+    },
+    "alternatives": [
+      {
+        "cause": "Leaking valve insert",
+        "repair": "Install a new valve core"
+      },
+      {
+        "cause": "Crack in the wheel barrel",
+        "repair": "Replace the cracked alloy wheel"
+      },
+      {
+        "cause": "Torn tire bead rubber",
+        "repair": "Fit an undamaged tire"
+      }
+    ],
+    "explanation": "Air escapes exactly where surface corrosion lifts the bead. The intact tire and sound rim surface beneath the oxide allow a bead seat service."
+  },
+  {
+    "id": "tire-direction",
+    "vehicle": {
+      "year": 2015,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 129580,
+    "complaint": "Wet-road grip changed right after the shop rotated my tires.",
+    "notes": "All four tires are directional and the same size.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Tire sidewall check",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Both rear arrows point backward at the top of the wheel. Front arrows point forward. All four tires match with 6 mm of tread."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Cold inflation",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "All pressures match the placard within 1 psi."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Traction controls",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The traction control indicator completes its normal check."
+      }
+    ],
+    "correct": {
+      "cause": "Rear directional tires rotating backward",
+      "repair": "Exchange the matching rear assemblies side to side and verify arrows"
+    },
+    "alternatives": [
+      {
+        "cause": "Front tires below wet tread limit",
+        "repair": "Renew the front tire pair"
+      },
+      {
+        "cause": "Unequal rear tire pressures",
+        "repair": "Set rear cold pressures to placard"
+      },
+      {
+        "cause": "Mismatched rear tread designs",
+        "repair": "Install a matched rear tire pair"
+      }
+    ],
+    "explanation": "The rear tread channels now run opposite their intended flow direction. Trading the identical rear assemblies restores forward rotation on both sides."
+  },
+  {
+    "id": "wheel-cap",
+    "vehicle": {
+      "year": 2023,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 51183,
+    "complaint": "There is a light plastic click once per wheel turn.",
+    "notes": "A decorative full wheel cover is fitted on each steel wheel.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Raised wheel sound check",
+        "toolID": "stethoscope",
+        "productive": true,
+        "finding": "Hand rotation produces a click at the rim. The same wheel is silent with the trim removed."
+      },
+      {
+        "id": "2",
+        "view": "Under Vehicle",
+        "label": "Suspension links",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No link is bent."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Cover underside",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The spring ring is snapped at a tab with a fresh impact mark on the wheel. Tread and liner are clear."
+      }
+    ],
+    "correct": {
+      "cause": "Broken wheel cover retaining ring",
+      "repair": "Replace the damaged wheel cover and check retention"
+    },
+    "alternatives": [
+      {
+        "cause": "Stone wedged in tread",
+        "repair": "Clear the lodged stone"
+      },
+      {
+        "cause": "Loose brake pad clip",
+        "repair": "Renew the pad support hardware"
+      },
+      {
+        "cause": "Tire rubbing the wheel liner",
+        "repair": "Refit the inner fender liner"
+      }
+    ],
+    "explanation": "Only the decorative cover changes between the two spin checks. The loose ring end clicks against the wheel as gravity shifts the cover."
+  },
+  {
+    "id": "drum-leak",
+    "vehicle": {
+      "year": 2017,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 79002,
+    "complaint": "The brake warning came on and I see wet streaks down one rear wheel.",
+    "notes": "Vehicle towed in. Rear drums fitted. Brake fluid is below MIN.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Drum inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Brake fluid pools beneath the wheel cylinder boot and runs down the shoes. Axle flange, hose and union are dry."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Lining inspection",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Fluid has soaked through both friction surfaces. The drum diameter remains within its service limit."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Parking brake control",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The hand lever returns fully to its stop."
+      }
+    ],
+    "correct": {
+      "cause": "Leaking rear wheel cylinder cup seal",
+      "repair": "Renew the wheel cylinder and contaminated axle linings, bleed and test"
+    },
+    "alternatives": [
+      {
+        "cause": "Axle oil seal leak",
+        "repair": "Service the axle shaft seal and rear shoes"
+      },
+      {
+        "cause": "Loose brake line union",
+        "repair": "Renew the line fitting and bleed the circuit"
+      },
+      {
+        "cause": "Leaking rear brake hose",
+        "repair": "Replace the rear hose and bleed the brakes"
+      }
+    ],
+    "explanation": "Brake fluid starts inside the cylinder dust boot above the shoes. The dry axle center and brake line fittings rule out adjacent leak sources."
+  }
+]

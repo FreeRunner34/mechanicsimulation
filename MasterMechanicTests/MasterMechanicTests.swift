@@ -3,8 +3,8 @@ import StoreKitTest
 @testable import MasterMechanic
 
 final class MasterMechanicTests: XCTestCase {
-    func testImportedRepairOrderCountIsEighty() {
-        XCTAssertEqual(ImportedBase44Cases.importedCount, 80)
+    func testOriginalRepairOrdersArePreserved() {
+        XCTAssertEqual(ClassicCases.count, 80)
     }
 
     func testPlayableCaseIDsAreUnique() {
@@ -15,7 +15,7 @@ final class MasterMechanicTests: XCTestCase {
     func testEveryDifficultyHasPlayableCases() {
         for difficulty in Difficulty.allCases {
             let count = AppData.shared.playableCases.filter { $0.difficulty == difficulty }.count
-            XCTAssertGreaterThan(count, 0, "No playable cases for \(difficulty.rawValue)")
+            XCTAssertGreaterThanOrEqual(count, 100, "No playable cases for \(difficulty.rawValue)")
         }
     }
 
@@ -39,10 +39,137 @@ final class MasterMechanicTests: XCTestCase {
             let pool = AppData.shared.playableCases.filter { $0.difficulty == difficulty }
             guard pool.count > 1, let first = pool.first else { continue }
             for _ in 0..<25 {
-                let next = AppData.shared.nextCase(difficulty: difficulty, excluding: [first.id])
+                let next = AppData.shared.nextCase(difficulty: difficulty, isPro: true, lastID: first.rotationID)
                 XCTAssertNotEqual(next?.id, first.id)
             }
         }
+    }
+
+    func testProOrdersHaveDistinctPlayableEvidence() {
+        let orders = AppData.shared.playableCases.filter { $0.proVehicle != nil }
+        XCTAssertEqual(Set(orders.map(\.rootCause)).count, orders.count)
+        XCTAssertEqual(Set(orders.map(\.correctRepair)).count, orders.count)
+        XCTAssertEqual(Set(orders.map(\.repairOrder.complaint)).count, orders.count)
+        for item in orders {
+            let launched = item.forSession()
+            XCTAssertEqual(Set(launched.causes.map(\.text)).count, 4, item.id)
+            XCTAssertEqual(Set(launched.repairs.map(\.text)).count, 4, item.id)
+            XCTAssertEqual(launched.causes.first(where: \.correct)?.text, item.rootCause)
+            XCTAssertEqual(launched.repairs.first(where: \.correct)?.text, item.correctRepair)
+            XCTAssertFalse(item.explanation.isEmpty)
+            XCTAssertEqual(Set(item.inspections.map(\.id)).count, item.inspections.count)
+            XCTAssertGreaterThanOrEqual(Set(item.inspections.map(\.view)).count, 2)
+            XCTAssertGreaterThanOrEqual(item.tools.count, 2)
+            let minimum = item.difficulty == .diagnostic ? 4 : (item.difficulty.isPro ? 3 : 2)
+            XCTAssertGreaterThanOrEqual(item.inspections.filter(\.productive).count, minimum, item.id)
+            XCTAssertTrue(item.inspections.contains { !$0.productive })
+        }
+    }
+
+    func testEveryProLevelAndDealerHasTheFullPack() {
+        let data = AppData.shared
+        let mixed = data.rotation(isPro: true)
+        for difficulty in Difficulty.allCases {
+            let pack = mixed.filter { $0.difficulty == difficulty && $0.proVehicle != nil }
+            XCTAssertGreaterThanOrEqual(pack.count, 100, difficulty.rawValue)
+            XCTAssertEqual(Set(pack.compactMap(\.brand)), Set(data.brands.map(\.id)))
+            for dealer in data.brands {
+                let orders = data.rotation(isPro: true, dealerBrand: dealer.id).filter { $0.difficulty == difficulty }
+                XCTAssertTrue(orders.allSatisfy { $0.brand == dealer.id })
+                let localized = orders.filter { $0.proVehicle != nil }
+                XCTAssertEqual(Set(localized.map(\.id)), Set(pack.map(\.id)))
+                XCTAssertTrue(localized.allSatisfy { $0.repairOrder.vehicle.contains(dealer.shortName) })
+            }
+        }
+    }
+
+    func testLibraryGroupsRepeatedRepairsWithoutHidingVehicleSearchResults() throws {
+        let data = AppData.shared
+        let groups = data.libraryCases(isPro: true)
+        let all = groups.flatMap { [$0.primary] + $0.alternates }
+        XCTAssertEqual(Set(all.map(\.id)), Set(data.playableCases.map(\.id)))
+        XCTAssertEqual(Set(groups.map(\.id)).count, groups.count)
+        XCTAssertEqual(Set(groups.map { $0.primary.correctRepair.lowercased() }).count, groups.count)
+        XCTAssertEqual(Set(groups.map { $0.primary.rootCause.lowercased() }).count, groups.count)
+        let example = try XCTUnwrap(groups.first { $0.alternates.count > 2 }?.alternates.last)
+        let search = data.libraryCases(isPro: true, difficulty: example.difficulty, search: example.repairOrder.complaint)
+        let match = try XCTUnwrap(search.first { $0.id == example.rotationID })
+        XCTAssertTrue(([match.primary] + match.alternates).contains { $0.id == example.id })
+    }
+
+    func testDrawPrefersLastUnfinishedOrderToAnyRepeat() throws {
+        let pool = AppData.shared.rotation(isPro: true, difficulty: .senior)
+        let unfinished = try XCTUnwrap(pool.last)
+        let prior = pool.dropLast().map(\.rotationID)
+        XCTAssertEqual(AppData.draw(from: pool, played: prior, lastID: unfinished.rotationID)?.id, unfinished.id)
+        XCTAssertNil(AppData.draw(from: [], played: prior, lastID: nil))
+    }
+
+    func testFreeRotationAndLibraryStayFree() {
+        let data = AppData.shared
+        let freeGroups = data.libraryCases(isPro: false)
+        XCTAssertEqual(freeGroups.count, 28)
+        XCTAssertEqual(freeGroups.reduce(0) { $0 + 1 + $1.alternates.count }, 87)
+        for brand in [nil] + data.brands.map({ Optional($0.id) }) {
+            let free = data.libraryCases(isPro: false, dealerBrand: brand).flatMap { [$0.primary] + $0.alternates }
+            XCTAssertEqual(Set(free.map(\.difficulty)), [.entry, .apprentice])
+            XCTAssertTrue(free.allSatisfy { !$0.requiresPro && $0.proVehicle == nil })
+            for level in Difficulty.allCases {
+                let next = data.nextCase(difficulty: level, isPro: false, dealerBrand: brand)
+                if level.isPro {
+                    XCTAssertNil(next)
+                } else {
+                    XCTAssertEqual(next?.requiresPro, false)
+                    if let brand { XCTAssertEqual(next?.brand, brand) }
+                }
+            }
+        }
+    }
+
+    func testCareerExhaustsEveryFamilyBeforeRepeating() throws {
+        let data = AppData.shared
+        for brand in [nil] + data.brands.map({ Optional($0.id) }) {
+            let catalog = data.rotation(isPro: true, dealerBrand: brand)
+            for level in Difficulty.allCases {
+                var played: [String] = []
+                for _ in catalog.filter({ $0.difficulty == level }) {
+                    let item = try XCTUnwrap(data.nextCase(difficulty: level, isPro: true, dealerBrand: brand,
+                                                         played: played, lastID: played.last))
+                    XCTAssertFalse(played.contains(item.rotationID))
+                    played.append(item.rotationID)
+                }
+                XCTAssertEqual(data.nextCase(difficulty: level, isPro: true, dealerBrand: brand,
+                                             played: played, lastID: played.last)?.rotationID, played.first)
+            }
+        }
+    }
+
+    @MainActor
+    func testHistoryMigrationAndRetention() throws {
+        let suite = UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let original = try XCTUnwrap(ClassicCases.load().first)
+        let oldID = original.id.replacingOccurrences(of: "classic-", with: "source-")
+        let previous = CaseHistoryEntry(id: UUID(), caseID: oldID, vehicle: original.repairOrder.vehicle,
+                                        difficulty: original.difficulty, brand: original.brand, score: 78,
+                                        xp: 585, solved: true, tests: 2, wastedTests: 1, replay: false, date: Date())
+        defaults.set(try JSONEncoder().encode([previous]), forKey: "progress.history")
+        let progress = ProgressStore(defaults: defaults)
+        XCTAssertEqual(progress.history.first?.caseID, original.id)
+        XCTAssertEqual(progress.played, [original.rotationID])
+        let item = try XCTUnwrap(AppData.shared.playableCases.first { $0.proVehicle != nil })
+        for _ in 0..<250 {
+            progress.record(case: item, score: 95, solved: true, tests: 2, wastedTests: 0, replay: true)
+        }
+        let restored = ProgressStore(defaults: defaults)
+        XCTAssertEqual(restored.history.count, 250)
+        XCTAssertEqual(restored.bestScore(for: original.id), 78)
+        XCTAssertEqual(restored.attempts(for: item.id), 250)
+        XCTAssertEqual(restored.played, [original.rotationID])
+        restored.reset()
+        XCTAssertTrue(restored.played.isEmpty)
+        XCTAssertNil(restored.bestScore(for: item.id))
     }
 
     func testTrainingBankHasAtLeastSixtyQuestionsPerArea() {
@@ -71,7 +198,7 @@ final class MasterMechanicTests: XCTestCase {
     func testDealerModeAlwaysReturnsSelectedBrand() {
         for brand in AppData.shared.brands {
             for difficulty in Difficulty.allCases {
-                let next = AppData.shared.nextCase(difficulty: difficulty, dealerBrand: brand.id)
+                let next = AppData.shared.nextCase(difficulty: difficulty, isPro: true, dealerBrand: brand.id)
                 XCTAssertEqual(next?.brand, brand.id, "Dealer Mode failed for \(brand.id) / \(difficulty.rawValue)")
             }
         }

@@ -59,7 +59,7 @@ struct DashboardView: View {
                 }.buttonStyle(.plain)
                 if !purchases.isPro {
                     NavigationLink { ProView() } label: {
-                        HStack { Image(systemName:"crown.fill").foregroundStyle(accent); VStack(alignment:.leading) { Text("MasterMechanic Pro").font(.headline).foregroundStyle(.white); Text("Unlock advanced diagnostic levels").font(.caption).foregroundStyle(.secondary) }; Spacer(); Image(systemName:"chevron.right") }
+                        HStack { Image(systemName:"crown.fill").foregroundStyle(accent); VStack(alignment:.leading) { Text("MasterMechanic Pro").font(.headline).foregroundStyle(.white); Text("Unlock 600 new repair orders").font(.caption).foregroundStyle(.secondary) }; Spacer(); Image(systemName:"chevron.right") }
                             .padding(16).background(panel).clipShape(RoundedRectangle(cornerRadius:18))
                     }.buttonStyle(.plain)
                 }
@@ -81,7 +81,7 @@ struct SimulatorView: View {
         ScrollView {
             VStack(alignment:.leading,spacing:12) {
                 Text("Pick a difficulty").font(.title.bold())
-                Text("Entry Level and Apprentice are free. Pro unlocks the full diagnostic ladder.").foregroundStyle(.secondary).padding(.bottom,4)
+                Text(purchases.isPro ? "Pro • 100 additional repairs at every level. Unplayed faults come first." : "Start free with Entry Level and Apprentice. Pro adds 100 repairs at each level and unlocks four advanced levels.").foregroundStyle(.secondary).padding(.bottom,4)
 
                 VStack(alignment:.leading,spacing:10) {
                     SectionHeader("DEALER MODE", selectedDealerBrand == nil ? "MIXED BRAND" : "LOCKED TO BRAND")
@@ -93,15 +93,16 @@ struct SimulatorView: View {
                             }
                         }
                     }
-                    Text(selectedDealerBrand == nil ? "Rotate through every fictional manufacturer." : "Repair orders stay with this manufacturer; a training variant is created if a tier has no exact-brand case.")
+                    Text(selectedDealerBrand == nil ? "Rotate through every fictional manufacturer." : "Stay with one manufacturer. Progress follows the repair across dealers.")
                         .font(.caption).foregroundStyle(.secondary)
                 }.card()
 
+                let catalog = data.rotation(isPro: true, dealerBrand: selectedDealerBrand)
+                let played = Set(progress.played)
                 ForEach(Difficulty.allCases) { level in
-                    let levelCases = data.playableCases.filter { $0.difficulty == level }
-                    let exactBrandCases = selectedDealerBrand.map { brand in levelCases.filter { $0.brand == brand } } ?? levelCases
-                    let displayedCount = exactBrandCases.isEmpty ? levelCases.count : exactBrandCases.count
                     let locked = level.isPro && !purchases.isPro
+                    let levelCases = catalog.filter { $0.difficulty == level && (locked || purchases.isPro || !$0.requiresPro) }
+                    let closed = levelCases.filter { played.contains($0.rotationID) }.count
                     Button {
                         if !locked { beginCase(level) }
                     } label: {
@@ -111,7 +112,7 @@ struct SimulatorView: View {
                                 Text(level.rawValue).font(.headline).foregroundStyle(.white)
                                 Text(description(level)).font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.leading)
                                 if !levelCases.isEmpty {
-                                    Text("\(displayedCount) repair orders in rotation").font(.caption2).foregroundStyle(accent.opacity(0.8))
+                                    Text(locked ? "\(levelCases.count) repairs with Pro" : "\(closed) of \(levelCases.count) repairs closed").font(.caption2).foregroundStyle(accent.opacity(0.8))
                                 }
                             }
                             Spacer(); Text(locked ? "PRO":"OPEN").font(.caption2.bold()).foregroundStyle(locked ? accent:Color.secondary)
@@ -133,7 +134,7 @@ struct SimulatorView: View {
             NavigationStack {
                 CaseSessionView(diagnosticCase:value, onNext: {
                     pendingNextDifficulty = value.difficulty
-                    lastLaunchedCaseID = value.id
+                    lastLaunchedCaseID = value.rotationID
                     selectedCase = nil
                 })
             }
@@ -141,22 +142,9 @@ struct SimulatorView: View {
     }
 
     private func beginCase(_ level: Difficulty) {
-        let pool = data.playableCases.filter { $0.difficulty == level }
-        guard !pool.isEmpty else { return }
-
-        var excluded = Set<String>()
-        if let lastLaunchedCaseID { excluded.insert(lastLaunchedCaseID) }
-
-        let recentLimit = max(1, min(4, pool.count - 1))
-        let recentIDs = progress.history
-            .filter { $0.difficulty == level }
-            .prefix(recentLimit)
-            .map(\.caseID)
-        excluded.formUnion(recentIDs)
-
-        let next = data.nextCase(difficulty: level, dealerBrand: selectedDealerBrand, excluding: excluded) ?? pool.randomElement()
-        selectedCase = next
-        lastLaunchedCaseID = next?.id
+        selectedCase = data.nextCase(difficulty: level, isPro: purchases.isPro, dealerBrand: selectedDealerBrand,
+                                     played: progress.played, lastID: lastLaunchedCaseID)
+        lastLaunchedCaseID = selectedCase?.rotationID
     }
 
     private func description(_ d:Difficulty)->String { switch d { case .entry:"Single-system faults and obvious evidence."; case .apprentice:"Scan data and basic electrical proof."; case .technician:"Multi-symptom system diagnosis."; case .senior:"Intermittent network and circuit faults."; case .master:"Symptoms that imitate another system."; case .diagnostic:"Shared circuits and dynamic proof tests." } }
@@ -209,8 +197,13 @@ struct CaseSessionView: View {
             }.padding()
         }.background(Color.black.ignoresSafeArea()).navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement:.topBarLeading){Button("Exit"){dismiss()}.foregroundStyle(.secondary)}; ToolbarItem(placement:.topBarTrailing){Button{showRO=true}label:{Image(systemName:"doc.text.fill")}.tint(accent)} }
+            .onAppear {
+                if !diagnosticCase.inspections.contains(where: { $0.view == bay }) {
+                    bay = diagnosticCase.inspections.first?.view ?? .underHood
+                }
+            }
             .sheet(isPresented:$showRO){RepairOrderView(order:diagnosticCase.repairOrder)}
-            .fullScreenCover(item:$result){ value in ResultView(result:value,diagnosticCase:diagnosticCase,next:onNext){dismiss()} }
+            .fullScreenCover(item:$result){ value in ResultView(result:value,diagnosticCase:diagnosticCase,revealed:revealed,isReplay:isReplay,next:onNext){dismiss()} }
     }
     private func run(_ item:Inspection){ guard toolID == item.toolID else{return}; _ = revealed.insert(item.id); UIImpactFeedbackGenerator(style:.light).impactOccurred() }
     private func submit() {
@@ -232,24 +225,47 @@ struct CaseSessionView: View {
     }
     private var selectedToolName:String { diagnosticCase.tools.first{$0.id==toolID}?.name.uppercased() ?? "SELECT A TOOL" }
     private func toolName(_ id:String)->String{diagnosticCase.tools.first{$0.id==id}?.name ?? id}
-    private func short(_ v:BayView)->String{switch v{case .underHood:"HOOD";case .underCar:"LIFT";case .cockpit:"CAB";case .exterior:"ROAD"}}
+    private func short(_ v:BayView)->String{switch v{case .underHood:"HOOD";case .underCar:"LIFT";case .cockpit:"CAB";case .exterior:"EXT"}}
 }
 
 struct CaseResult:Identifiable{let id=UUID();let score:Int;let solved:Bool;let correctCause:Bool;let correctRepair:Bool;let tests:Int;let wastedTests:Int;let xp:Int}
 struct ResultView: View {
     let result:CaseResult
     let diagnosticCase:DiagnosticCase
+    let revealed: Set<String>
+    let isReplay: Bool
     let next:()->Void
     let done:()->Void
     var body: some View { ZStack { Color.black.ignoresSafeArea(); ScrollView { VStack(spacing:18) {
         ZStack { Circle().stroke(outline,lineWidth:12); Circle().trim(from:0,to:Double(result.score)/100).stroke(accent,style:StrokeStyle(lineWidth:12,lineCap:.round)).rotationEffect(.degrees(-90)); Text("\(result.score)").font(.system(size:52,weight:.black,design:.rounded)) }.frame(width:170,height:170).padding(.top,22)
         Text(result.solved ? "COMEBACK AVOIDED":"CUSTOMER CAME BACK").font(.title2.weight(.black)).foregroundStyle(result.solved ? accent:.red)
-        Text(result.xp > 0 ? "+\(result.xp) XP" : "Replay — no career XP").font(.headline).foregroundStyle(result.xp > 0 ? accent : Color.secondary)
+        Text(isReplay ? "Replay — no career XP" : "+\(result.xp) XP").font(.headline).foregroundStyle(result.xp > 0 ? accent : Color.secondary)
         VStack(alignment:.leading,spacing:12){ResultLine(label:"Root cause",value:diagnosticCase.rootCause,pass:result.correctCause);ResultLine(label:"Repair",value:diagnosticCase.correctRepair,pass:result.correctRepair);ResultLine(label:"Tests",value:"\(result.tests) (\(result.wastedTests) non-productive)",pass:nil)}.card()
         VStack(alignment:.leading,spacing:9){SectionHeader("WHY","DIAGNOSTIC LOGIC");Text(diagnosticCase.explanation).foregroundStyle(.white.opacity(0.8));ForEach(diagnosticCase.takeaways,id:\.self){Label($0,systemImage:"checkmark.circle.fill").font(.subheadline).foregroundStyle(.secondary)}}.card()
+        if diagnosticCase.proVehicle != nil {
+            evidenceReview
+        }
         Button("Next repair order",action:next).buttonStyle(PrimaryButtonStyle())
         Button("Return to garage",action:done).font(.headline).foregroundStyle(.secondary).padding(.vertical,8)
     }.padding() } } }
+
+    private var evidenceReview: some View {
+        let evidence = diagnosticCase.inspections.filter(\.productive)
+        let missed = evidence.filter { !revealed.contains($0.id) }.count
+        return DisclosureGroup(missed == 0 ? "Review the evidence" : "Review evidence • \(missed) missed") {
+            ForEach(evidence) { test in
+                VStack(alignment: .leading, spacing: 5) {
+                    let ran = revealed.contains(test.id)
+                    Label(test.label, systemImage: ran ? "checkmark.circle.fill" : "circle.dashed")
+                        .font(.subheadline.bold()).foregroundStyle(ran ? Color.white : accent)
+                    let tool = diagnosticCase.tools.first { $0.id == test.toolID }
+                    Text("\(test.view.rawValue) · \(tool?.name ?? test.toolID)")
+                        .font(.caption).foregroundStyle(.secondary)
+                    Text(test.finding).font(.subheadline)
+                }.frame(maxWidth: .infinity, alignment: .leading).padding(.top, 10)
+            }
+        }.tint(accent).card()
+    }
 }
 
 struct RepairOrderView:View{
@@ -335,6 +351,9 @@ struct QuizView: View {
 }
 
 struct LibraryView: View {
+    @EnvironmentObject var purchases: PurchaseManager
+    @State private var dealerBrand: String?
+    @State private var replayed: [String] = []
     @EnvironmentObject var progress: ProgressStore
     @State private var difficultyFilter: Difficulty?
     @State private var query = ""
@@ -342,25 +361,66 @@ struct LibraryView: View {
     @State private var pendingNextDifficulty: Difficulty?
     private let data = AppData.shared
 
-    private var filteredCases: [DiagnosticCase] {
-        data.playableCases.filter { item in
-            let difficultyMatches = difficultyFilter == nil || item.difficulty == difficultyFilter
-            let search = query.trimmingCharacters(in: .whitespacesAndNewlines)
-            let searchMatches = search.isEmpty || item.repairOrder.vehicle.localizedCaseInsensitiveContains(search) || item.repairOrder.complaint.localizedCaseInsensitiveContains(search) || (item.brand?.localizedCaseInsensitiveContains(search) ?? false)
-            return difficultyMatches && searchMatches
-        }
-        .sorted { lhs, rhs in
-            let li = Difficulty.allCases.firstIndex { $0.rawValue == lhs.difficulty.rawValue } ?? 0
-            let ri = Difficulty.allCases.firstIndex { $0.rawValue == rhs.difficulty.rawValue } ?? 0
-            return li == ri ? lhs.repairOrder.vehicle < rhs.repairOrder.vehicle : li < ri
-        }
+    private var filteredGroups: [RepairGroup] {
+        data.libraryCases(isPro: purchases.isPro, dealerBrand: dealerBrand, difficulty: difficultyFilter, search: query)
+            .sorted { lhs, rhs in
+                let left = lhs.primary
+                let right = rhs.primary
+                if left.difficulty == right.difficulty {
+                    return left.repairOrder.vehicle < right.repairOrder.vehicle
+                }
+                let levels = Difficulty.allCases
+                return (levels.firstIndex(of: left.difficulty) ?? 0) < (levels.firstIndex(of: right.difficulty) ?? 0)
+            }
+    }
+
+    private func launch(_ item: DiagnosticCase) {
+        replayed = []
+        selectedCase = item.forSession()
+    }
+
+    private func libraryCard(_ group: RepairGroup) -> some View {
+        let item = group.primary
+        let versions = [item] + group.alternates
+        let attempts = versions.reduce(0) { $0 + progress.attempts(for: $1.id) }
+        let best = versions.compactMap { progress.bestScore(for: $0.id) }.max()
+        return VStack(alignment: .leading, spacing: 10) {
+            Button { launch(item) } label: {
+                VStack(alignment: .leading, spacing: 7) {
+                    HStack {
+                        Text(item.repairOrder.vehicle).font(.headline).foregroundStyle(.white)
+                        Spacer()
+                        Text(item.difficulty.shortLabel).font(.caption2.bold()).foregroundStyle(accent)
+                    }
+                    Text(item.repairOrder.complaint).font(.subheadline).foregroundStyle(.secondary).lineLimit(3)
+                    HStack(spacing: 12) {
+                        if let brand = item.brand { Label(brand, systemImage: "building.2.fill") }
+                        Label(attempts == 0 ? "New" : "\(attempts) attempts", systemImage: "arrow.counterclockwise")
+                        if let best { Label("Best \(best)", systemImage: "star.fill") }
+                    }.font(.caption2).foregroundStyle(.secondary)
+                }.multilineTextAlignment(.leading).contentShape(Rectangle())
+            }.buttonStyle(.plain)
+            if !group.alternates.isEmpty {
+                Menu {
+                    ForEach(group.alternates) { other in
+                        Button { launch(other) } label: {
+                            Text(other.repairOrder.vehicle)
+                            Text(other.repairOrder.complaint)
+                        }
+                    }
+                } label: {
+                    Label("Other examples of this repair (\(group.alternates.count))", systemImage: "car.2")
+                        .font(.caption).foregroundStyle(accent)
+                }
+            }
+        }.padding(14).background(panel).clipShape(RoundedRectangle(cornerRadius: 16))
     }
 
     var body: some View {
         ScrollView {
             LazyVStack(alignment:.leading,spacing:11) {
                 Text("Repair Order Library").font(.title.bold())
-                Text("Review the native case catalog and replay any RO. Replays record a best score but do not award career XP.").font(.subheadline).foregroundStyle(.secondary)
+                Text("Replays save your best score without changing career XP or rotation.").font(.subheadline).foregroundStyle(.secondary)
                 ScrollView(.horizontal,showsIndicators:false) {
                     HStack(spacing:8) {
                         Button { difficultyFilter = nil } label: { FilterChip(title:"All", selected:difficultyFilter == nil) }.buttonStyle(.plain)
@@ -369,25 +429,19 @@ struct LibraryView: View {
                         }
                     }
                 }
-                Text("\(filteredCases.count) repair orders").font(.caption.bold()).foregroundStyle(accent).padding(.top,4)
-                ForEach(filteredCases) { item in
-                    Button { selectedCase = item } label: {
-                        VStack(alignment:.leading,spacing:7) {
-                            HStack {
-                                Text(item.repairOrder.vehicle).font(.headline).foregroundStyle(.white)
-                                Spacer()
-                                Text(item.difficulty.shortLabel).font(.caption2.bold()).foregroundStyle(accent)
-                            }
-                            Text(item.repairOrder.complaint).font(.subheadline).foregroundStyle(.secondary).lineLimit(2)
-                            HStack(spacing:12) {
-                                if let brand = item.brand { Label(brand,systemImage:"building.2.fill") }
-                                let attempts = progress.attempts(for:item.id)
-                                Label(attempts == 0 ? "New" : "\(attempts) attempts",systemImage:"arrow.counterclockwise")
-                                if let best = progress.bestScore(for:item.id) { Label("Best \(best)",systemImage:"star.fill") }
-                            }.font(.caption2).foregroundStyle(.secondary)
-                        }.padding(14).background(panel).clipShape(RoundedRectangle(cornerRadius:16))
-                    }.buttonStyle(.plain)
+                let orders = filteredGroups
+                HStack {
+                    Text("\(orders.count) unique repairs").font(.caption.bold()).foregroundStyle(accent)
+                    Spacer()
+                    Picker("Dealer", selection: $dealerBrand) {
+                        Text("Mixed").tag(nil as String?)
+                        ForEach(data.brands) { brand in Text(brand.shortName).tag(Optional(brand.id)) }
+                    }.pickerStyle(.menu).tint(accent)
                 }
+                if !purchases.isPro {
+                    NavigationLink("Unlock the full Pro library") { ProView() }.foregroundStyle(accent)
+                }
+                ForEach(orders) { group in libraryCard(group) }
             }.padding()
         }
         .background(Color.black.ignoresSafeArea())
@@ -398,11 +452,15 @@ struct LibraryView: View {
             guard let difficulty = pendingNextDifficulty else { return }
             pendingNextDifficulty = nil
             DispatchQueue.main.asyncAfter(deadline:.now()+0.15) {
-                selectedCase = data.nextCase(difficulty:difficulty,excluding:Set(progress.history.prefix(4).map(\.caseID)))
+                let matches = data.libraryCases(isPro: purchases.isPro, dealerBrand: dealerBrand,
+                                                difficulty: difficulty, search: query)
+                selectedCase = AppData.draw(from: matches.map(\.primary), played: replayed, lastID: replayed.last)
             }
         }) { value in
             NavigationStack {
                 CaseSessionView(diagnosticCase:value,isReplay:true,onNext:{
+                    replayed.removeAll { $0 == value.rotationID }
+                    replayed.append(value.rotationID)
                     pendingNextDifficulty = value.difficulty
                     selectedCase = nil
                 })
@@ -494,10 +552,10 @@ struct ProfileView:View{
 
 struct ProView:View{
     @EnvironmentObject var purchases:PurchaseManager
-    var body:some View{ScrollView{VStack(spacing:18){Image(systemName:"crown.fill").font(.system(size:62)).foregroundStyle(accent).padding(.top,20);Text("MasterMechanic Pro").font(.largeTitle.bold());Text("Unlock Technician through Diagnostic Specialist cases permanently.").foregroundStyle(.secondary).multilineTextAlignment(.center);VStack(alignment:.leading,spacing:10){Label("All six diagnostic levels",systemImage:"checkmark.circle.fill");Label("Intermittent, electrical and network faults",systemImage:"checkmark.circle.fill");Label("Future Pro case packs included with this unlock",systemImage:"checkmark.circle.fill")}.card();Group{if let product=purchases.product{Text("\(product.displayPrice) one-time").font(.title2.bold())}else if purchases.isLoadingProduct{ProgressView("Loading App Store price…")}else{Text("App Store price unavailable").font(.headline).foregroundStyle(.secondary)}};Text("One-time purchase billed through Apple. No recurring charge. Restore it on supported devices using the same Apple ID.").font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center);Button(purchases.isPro ? "Pro is unlocked":(purchases.product == nil ? "Pro unavailable":"Unlock Pro")){Task{await purchases.buyPro()}}.buttonStyle(PrimaryButtonStyle()).disabled(purchases.isPro || purchases.product == nil);Button("Restore purchases"){Task{await purchases.restore()}}.foregroundStyle(accent);HStack(spacing:18){NavigationLink("Privacy policy"){PrivacyView()};Link("Support",destination:AppConfig.supportURL);Link("Terms of Use",destination:AppConfig.termsURL)}.font(.footnote)}.padding()}.background(Color.black.ignoresSafeArea()).navigationTitle("Pro").navigationBarTitleDisplayMode(.inline)}
+    var body:some View{ScrollView{VStack(spacing:18){Image(systemName:"crown.fill").font(.system(size:62)).foregroundStyle(accent).padding(.top,20);Text("MasterMechanic Pro").font(.largeTitle.bold());Text("Get 600 new repair orders across all six levels with one purchase.").foregroundStyle(.secondary).multilineTextAlignment(.center);VStack(alignment:.leading,spacing:10){Label("100 extra repairs per level in Mixed and Dealer modes",systemImage:"checkmark.circle.fill");Label("Technician through Diagnostic Specialist",systemImage:"checkmark.circle.fill");Label("Oscilloscope readings and a guided evidence review",systemImage:"checkmark.circle.fill")}.card();Group{if let product=purchases.product{Text("\(product.displayPrice) one-time").font(.title2.bold())}else if purchases.isLoadingProduct{ProgressView("Loading App Store price…")}else{Text("App Store price unavailable").font(.headline).foregroundStyle(.secondary)}};Text("One-time purchase billed through Apple. No recurring charge. Restore it on supported devices using the same Apple ID.").font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center);Button(purchases.isPro ? "Pro is unlocked":(purchases.product == nil ? "Pro unavailable":"Unlock Pro")){Task{await purchases.buyPro()}}.buttonStyle(PrimaryButtonStyle()).disabled(purchases.isPro || purchases.product == nil);Button("Restore purchases"){Task{await purchases.restore()}}.foregroundStyle(accent);HStack(spacing:18){NavigationLink("Privacy policy"){PrivacyView()};Link("Support",destination:AppConfig.supportURL);Link("Terms of Use",destination:AppConfig.termsURL)}.font(.footnote)}.padding()}.background(Color.black.ignoresSafeArea()).navigationTitle("Pro").navigationBarTitleDisplayMode(.inline)}
 }
 
-struct PrivacyView:View{var body:some View{ScrollView{VStack(alignment:.leading,spacing:15){Text("Privacy").font(.largeTitle.bold());Text("MasterMechanic does not require an app account. Simulator progress and settings are stored locally on the device. StoreKit supplies purchase entitlement status so the app can determine whether Pro is active.");Text("This native build does not use Base44, Stripe, third-party advertising SDKs, analytics SDKs, or cross-app tracking.");Text("MasterMechanic does not sell personal information. Local simulator progress can be removed from Profile by resetting local progress or by deleting the app.");Link("Open published privacy policy",destination:AppConfig.privacyURL).foregroundStyle(accent)}.foregroundStyle(.white.opacity(0.85)).padding()}.background(Color.black.ignoresSafeArea())}}
+struct PrivacyView:View{var body:some View{ScrollView{VStack(alignment:.leading,spacing:15){Text("Privacy").font(.largeTitle.bold());Text("MasterMechanic does not require an app account. Simulator progress and settings are stored locally on the device. StoreKit supplies purchase entitlement status so the app can determine whether Pro is active.");Text("MasterMechanic does not use third-party advertising SDKs, analytics SDKs, or cross-app tracking.");Text("MasterMechanic does not sell personal information. Local simulator progress can be removed from Profile by resetting local progress or by deleting the app.");Link("Open published privacy policy",destination:AppConfig.privacyURL).foregroundStyle(accent)}.foregroundStyle(.white.opacity(0.85)).padding()}.background(Color.black.ignoresSafeArea())}}
 
 struct QuickLinkCard:View{let title:String;let subtitle:String;let symbol:String;var body:some View{VStack(alignment:.leading,spacing:7){Image(systemName:symbol).font(.title2).foregroundStyle(accent);Text(title).font(.headline).foregroundStyle(.white);Text(subtitle).font(.caption).foregroundStyle(.secondary)}.frame(maxWidth:.infinity,alignment:.leading).padding(14).background(panel).clipShape(RoundedRectangle(cornerRadius:16))}}
 struct DealerChip:View{let title:String;let selected:Bool;var body:some View{Text(title).font(.caption.bold()).padding(.horizontal,13).padding(.vertical,9).foregroundStyle(selected ? .black:.white).background(selected ? accent:panel).clipShape(Capsule()).overlay(Capsule().stroke(selected ? Color.clear:outline))}}
