@@ -1,12 +1,11 @@
 # MasterMechanic — Native iOS Diagnostic Simulator
 
-This repository is the native iOS replacement for the original Base44 **Master Mechanic Diagnostic Pro** web app.
+MasterMechanic is a SwiftUI diagnostic simulator for iPhone. Repair orders, tools, scoring, and training work offline.
 
 ## Native feature set
 
-- Rebuilt in **SwiftUI** as a native iPhone app. There is no web wrapper and no Base44 runtime dependency.
 - Core simulator progress is stored on-device; no MasterMechanic login is required.
-- The Base44/Stripe digital Pro flow has been replaced with **StoreKit 2**.
+- **StoreKit 2** handles purchases and restoration.
 - Pro is a **one-time non-consumable unlock**, not a subscription.
 - Added an Apple privacy manifest, including the `UserDefaults` required-reason declaration used by the app.
 - Preserved the diagnostic loop: repair order → bay view → tool selection → evidence → root cause → repair → scored result.
@@ -19,11 +18,25 @@ This repository is the native iOS replacement for the original Base44 **Master M
 - Vehicle brands are fictional to avoid presenting the simulator as an official OEM product.
 - Final 1024 × 1024 app icon is assigned in the asset catalog.
 
-## Content migration
+## Repair order audit
 
-The native catalog includes all **80 RepairCase records** migrated from the original Base44 database, plus native advanced cases across the complete difficulty ladder. Imported cases preserve each repair order's vehicle, mileage, complaint, writer notes, verified root cause, and repair. Repeated Base44 case families use shared native diagnostic-test templates so the content works completely offline.
+The RO Library groups the 107 original tickets by repair and keeps alternate examples available from each card. Several original cases have revised findings and solutions to distinguish jobs across levels. Many had the same underlying repair, including 19 Entry ignition coil tickets, 11 auxiliary battery tickets and seven charge pipe tickets. In career play those examples now occupy three slots. The library keeps the individual vehicles, complaints, and saved attempts.
 
-The migrated catalog is validated automatically in CI for row count, required fields, valid difficulties, and unique IDs.
+| Difficulty | Original orders | Original repair groups | Pro additions | Mixed Pro rotation | Focus |
+|---|---:|---:|---:|---:|---|
+| Entry Level | 81 | 24 | 100 | 124 | Visible wear, leaks and basic checks |
+| Apprentice | 6 | 4 | 100 | 104 | Scan data, circuit checks and mechanical measurements |
+| Technician | 7 | 5 | 100 | 105 | Correlating symptoms across a system |
+| Senior Specialist | 4 | 4 | 100 | 104 | Reproducing intermittent faults |
+| Master Technician | 5 | 3 | 100 | 103 | Separating misleading symptoms from the failure |
+| Diagnostic Specialist | 4 | 3 | 100 | 103 | Shared circuits, network timing and dynamic signals |
+| **Total** | **107** | **43** | **600** | **643** | **707 tickets including alternate examples** |
+
+- Free access includes the original Entry Level and Apprentice sets. Pro unlocks the four advanced levels and 100 additional repairs at each of the six levels.
+- Each dealer offers all 100 new repairs per level on compatible fictional models, plus applicable original cases. The same fault keeps its ID when the vehicle changes, so switching dealers preserves progress. Mixed mode distributes the new cases evenly across the five manufacturers.
+- Career play draws unplayed repair groups first, then the least recently closed group. The library offers direct replay with search, dealer and difficulty filters. Career rotation and per-order records survive the 250-attempt recent history limit.
+- Every new order includes a complaint, service notes, case-specific evidence, an unproductive test, four possible diagnoses, four repair choices and an explanation. Choice and inspection order shuffle on launch.
+- Add new cases to the corresponding file in `MasterMechanic/Orders/`. Keep IDs stable and unique across all levels. The minimum productive test counts in ascending difficulty order are 2, 2, 3, 3, 3 and 4. Run `python3 scripts/validate_project.py` and the simulator test target after editing.
 
 ## Local development
 
@@ -48,13 +61,13 @@ The shared Xcode scheme uses this configuration for local StoreKit testing. The 
 
 The UI does not hard-code the production storefront price. When connected to the App Store, it displays the localized price supplied by StoreKit. The local StoreKit configuration currently uses **$14.99** for testing; the actual App Store price can be selected later in App Store Connect.
 
-Before distribution, create the corresponding **non-consumable in-app purchase** in App Store Connect using the same product ID. Do not add Stripe or another external checkout for the in-app Pro feature unlock.
+Before distribution, create the corresponding **non-consumable in-app purchase** in App Store Connect using the same product ID. Use StoreKit for the in-app Pro feature unlock.
 
 ## Automated verification
 
 The repository contains an XCTest target and automated project preflight checks. CI is configured to:
 
-- validate the imported repair-order catalog and production configuration;
+- validate the classic and Pro repair-order catalogs and production configuration;
 - validate the one-time StoreKit product and randomized training-bank wiring;
 - require the final app icon to be assigned;
 - build the app in **Debug** and **Release** using Xcode 26 on macOS 26;
@@ -64,7 +77,7 @@ The repository contains an XCTest target and automated project preflight checks.
 
 - `PRIVACY.md` is the public privacy policy used by the app.
 - `SUPPORT.md` is the public support page used by the app.
-- The shipping native code does not include Base44, Stripe, advertising SDKs, third-party analytics SDKs, cross-app tracking, or a MasterMechanic user account.
+- The shipping native code does not include advertising SDKs, third-party analytics SDKs, cross-app tracking, or a MasterMechanic user account.
 - Simulator progress remains local to the device.
 
 ## Remaining Apple/distribution work
@@ -83,7 +96,8 @@ The remaining distribution phase is primarily developer/account owned:
 - `MasterMechanicApp.swift` — app entry point and shared state
 - `Models.swift` — simulator, repair-order, case rotation, Dealer Mode, and training models
 - `AppData.swift` — local progression, history, achievements, and bundled simulator/training content
-- `ImportedBase44Cases.swift` — offline migrated Base44 repair-order catalog
+- `ClassicCases.swift` — original repair orders and their diagnostic templates
+- `ProCatalog.swift` and `Orders/` — bundled Pro scenarios and compatible vehicles
 - `ExtraASEQuestions.swift` — expanded A1–A8 training bank and randomized practice-test builder
 - `PurchaseManager.swift` — StoreKit 2 purchase, restore, transaction updates, and entitlement state
 - `Views.swift` — native SwiftUI presentation, simulator, Dealer Mode, library, stats, achievements, and training flow
@@ -93,4 +107,4 @@ The remaining distribution phase is primarily developer/account owned:
 
 ## Product direction
 
-The native presentation intentionally moves away from the Base44 page/card feel. The main interaction is an iPhone-first diagnostic bay: the repair order opens like a work order, the bay is divided into technician viewpoints, tools are selected from a tool cart, and evidence appears only after a valid test is run. Diagnosis and repair remain separate calls so a user can identify the fault yet still make the wrong repair decision, preserving the comeback mechanic that makes the simulator useful.
+The diagnostic bay separates the diagnosis from the repair decision. A player can identify the fault correctly and still cause a comeback by choosing the wrong repair.

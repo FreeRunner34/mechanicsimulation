@@ -14,7 +14,7 @@ If you purchase the one-time MasterMechanic Pro unlock, Apple processes the tran
 
 ## Tracking, advertising, and analytics
 
-The native iOS app does not include third-party advertising SDKs, third-party analytics SDKs, cross-app tracking, Base44, or Stripe. MasterMechanic does not sell personal information.
+The native iOS app does not include third-party advertising SDKs, third-party analytics SDKs, or cross-app tracking. MasterMechanic does not sell personal information.
 
 ## Data sharing
 

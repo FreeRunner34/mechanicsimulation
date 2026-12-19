@@ -3,7 +3,7 @@ import Combine
 
 struct CaseHistoryEntry: Identifiable, Codable, Hashable {
     let id: UUID
-    let caseID: String
+    var caseID: String
     let vehicle: String
     let difficulty: Difficulty
     let brand: String?
@@ -27,6 +27,9 @@ struct DifficultyStats: Identifiable {
 struct FictionalBrand: Identifiable, Hashable {
     let id: String
     let shortName: String
+    let car: String
+    let utility: String
+    let electric: String
 }
 
 struct AchievementDefinition: Identifiable, Hashable {
@@ -46,21 +49,67 @@ final class ProgressStore: ObservableObject {
     @Published private(set) var lastScore: Int
     @Published private(set) var history: [CaseHistoryEntry]
 
-    private let defaults = UserDefaults.standard
+    // Keep a compact index even after a job falls out of the 250 most recent attempts.
+    private struct Record: Codable {
+        var attempts = 0
+        var best = 0
+    }
+    private var records: [String: Record] = [:]
+    @Published private(set) var played: [String] = [] // oldest career completion first
+    private let defaults: UserDefaults
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()
 
-    init() {
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
         points = defaults.integer(forKey: "progress.points")
         completedCases = defaults.integer(forKey: "progress.completed")
         correctCases = defaults.integer(forKey: "progress.correct")
         streak = defaults.integer(forKey: "progress.streak")
         lastScore = defaults.integer(forKey: "progress.lastScore")
         if let data = defaults.data(forKey: "progress.history"), let decoded = try? decoder.decode([CaseHistoryEntry].self, from: data) {
-            history = decoded
+            history = decoded.map { entry in
+                var updated = entry
+                updated.caseID = Self.canonicalID(entry.caseID)
+                return updated
+            }
         } else {
             history = []
         }
+        if let data = defaults.data(forKey: "progress.records"),
+           let index = try? decoder.decode([String: Record].self, from: data),
+           let order = defaults.stringArray(forKey: "progress.played") {
+            records = index
+            played = order
+        } else if !history.isEmpty {
+            let catalog = Dictionary(uniqueKeysWithValues: AppData.shared.playableCases.map { ($0.id, $0.rotationID) })
+            for entry in history.reversed() {
+                indexAttempt(id: entry.caseID, score: entry.score)
+                if !entry.replay { markPlayed(catalog[entry.caseID] ?? entry.caseID) }
+            }
+            persist()
+        }
+    }
+
+    private static func canonicalID(_ id: String) -> String {
+        // Previous catalog IDs used a source prefix and a 24-digit hexadecimal key.
+        let base = id.components(separatedBy: "-dealer-")[0]
+        if let key = base.split(separator: "-").last, key.count == 24, key.allSatisfy(\.isHexDigit) {
+            return "classic-\(key)"
+        }
+        return base
+    }
+
+    private func indexAttempt(id: String, score: Int) {
+        var record = records[id] ?? Record()
+        record.attempts += 1
+        record.best = max(score, record.best)
+        records[id] = record
+    }
+
+    private func markPlayed(_ key: String) {
+        played.removeAll { $0 == key }
+        played.append(key)
     }
 
     var accuracy: Int {
@@ -135,7 +184,9 @@ final class ProgressStore: ObservableObject {
     func record(case diagnosticCase: DiagnosticCase, score: Int, solved: Bool, tests: Int, wastedTests: Int, replay: Bool = false) -> Int {
         let xp = replay ? 0 : Int((Double(max(0, score)) * diagnosticCase.difficulty.multiplier * 5).rounded())
 
+        indexAttempt(id: diagnosticCase.id, score: score)
         if !replay {
+            markPlayed(diagnosticCase.rotationID)
             completedCases += 1
             correctCases += solved ? 1 : 0
             streak = solved ? streak + 1 : 0
@@ -166,11 +217,11 @@ final class ProgressStore: ObservableObject {
     }
 
     func bestScore(for caseID: String) -> Int? {
-        history.filter { $0.caseID == caseID }.map(\.score).max()
+        records[caseID]?.best
     }
 
     func attempts(for caseID: String) -> Int {
-        history.filter { $0.caseID == caseID }.count
+        records[caseID]?.attempts ?? 0
     }
 
     func reset() {
@@ -180,10 +231,14 @@ final class ProgressStore: ObservableObject {
         streak = 0
         lastScore = 0
         history = []
+        records = [:]
+        played = []
         persist()
     }
 
     private func persist() {
+        defaults.set(played, forKey: "progress.played")
+        if let data = try? encoder.encode(records) { defaults.set(data, forKey: "progress.records") }
         defaults.set(points, forKey: "progress.points")
         defaults.set(completedCases, forKey: "progress.completed")
         defaults.set(correctCases, forKey: "progress.correct")
@@ -210,11 +265,11 @@ struct AppData {
     static let shared = AppData()
 
     let brands: [FictionalBrand] = [
-        .init(id: "Nisshin Motors", shortName: "Nisshin"),
-        .init(id: "Stellar Motors Corp", shortName: "SMC"),
-        .init(id: "Bayern Werke", shortName: "Bayern"),
-        .init(id: "Kestrel Automotive", shortName: "Kestrel"),
-        .init(id: "Aeon Mobility", shortName: "Aeon")
+        .init(id: "Nisshin Motors", shortName: "Nisshin", car: "Kaze", utility: "Trail-X", electric: "Nova"),
+        .init(id: "Stellar Motors Corp", shortName: "SMC", car: "Zenith", utility: "Vanguard", electric: "Pulse"),
+        .init(id: "Bayern Werke", shortName: "Bayern", car: "R4", utility: "X5", electric: "E6"),
+        .init(id: "Kestrel Automotive", shortName: "Kestrel", car: "Vector", utility: "Atlas", electric: "Ion"),
+        .init(id: "Aeon Mobility", shortName: "Aeon", car: "Meridian", utility: "Summit", electric: "Flux")
     ]
 
     let achievements: [AchievementDefinition] = [
@@ -245,6 +300,9 @@ struct AppData {
         .init(id:"pressure_gauge", name:"Pressure Gauge", symbol:"gauge.open.with.lines.needle.33percent", hint:"Measure fuel, compression and hydraulic pressure."),
         .init(id:"stethoscope", name:"Stethoscope", symbol:"ear.fill", hint:"Pinpoint mechanical noises and injector activity."),
         .init(id:"smoke_machine", name:"Smoke Machine", symbol:"aqi.medium", hint:"Locate intake and EVAP leaks."),
+        .init(id:"scope", name:"Oscilloscope", symbol:"waveform.path.ecg", hint:"Compare waveforms, timing, network signals and intermittent dropouts."),
+        .init(id:"gauge", name:"Mechanical Gauges", symbol:"ruler", hint:"Check clearances, travel, runout and wear against specification."),
+        .init(id:"infrared", name:"IR Thermometer", symbol:"thermometer.medium", hint:"Compare surface temperatures across components."),
         .init(id:"test_drive", name:"Road Test", symbol:"road.lanes", hint:"Reproduce the concern under load.")
     ]
 
@@ -252,7 +310,7 @@ struct AppData {
         tools.map { .init(id:$0.id, name:$0.name, symbol:$0.symbol, use:$0.hint, tip:"Use the least invasive test that can prove or eliminate a theory.") }
     }
 
-    var cases: [DiagnosticCase] = []
+    private(set) var playableCases: [DiagnosticCase] = []
     var aseQuestions: [ASEQuestion] = []
 
     init() {
@@ -260,7 +318,7 @@ struct AppData {
         func i(_ id:String,_ view:BayView,_ label:String,_ tool:String,_ productive:Bool,_ finding:String) -> Inspection { .init(id:id, view:view, label:label, toolID:tool, productive:productive, finding:finding) }
         func c(_ id:String,_ text:String,_ correct:Bool=false) -> DiagnosisChoice { .init(id:id, text:text, correct:correct) }
 
-        cases = [
+        let originals: [DiagnosticCase] = [
             .init(id:"entry-battery", difficulty:.entry, brand:"Kestrel Automotive",
                   repairOrder:.init(vehicle:"2018 Kestrel Vector 2.0", mileage:71220, complaint:"Single click when starting in the morning; lights look normal.", notes:"Jump-started once last week."),
                   tools:[t("flashlight"),t("multimeter")],
@@ -271,11 +329,16 @@ struct AppData {
 
             .init(id:"apprentice-misfire", difficulty:.apprentice, brand:"Stellar Motors Corp",
                   repairOrder:.init(vehicle:"2019 SMC Zenith LT", mileage:84500, complaint:"Check-engine light and stumble at highway speed under light acceleration.", notes:"More noticeable on hills."),
-                  tools:[t("scan_tool"),t("flashlight"),t("multimeter"),t("test_drive")],
-                  inspections:[i("a1",.cockpit,"Misfire counters","scan_tool",true,"P0300 is stored; cylinder 1 misfire count climbs rapidly under load."),i("a2",.underHood,"Cylinder 1 plug","flashlight",true,"Plug shows carbon tracking and a worn electrode."),i("a3",.underHood,"Coil power/ground","multimeter",false,"Power and ground are within specification."),i("a4",.exterior,"Loaded road test","test_drive",true,"Swapping coil 1 to another cylinder moves the misfire with the coil.")],
-                  causes:[c("c1","Failed cylinder 1 ignition coil",true),c("c2","Restricted catalyst"),c("c3","EVAP purge valve"),c("c4","Crank sensor")],
-                  repairs:[c("r1","Replace coil 1 and damaged plug; verify counters",true),c("r2","Replace catalyst"),c("r3","Replace injectors"),c("r4","Adjust valves")],
-                  explanation:"The misfire follows the coil during a controlled swap, directly proving the component failure.", rootCause:"Ignition coil failure", correctRepair:"Replace coil 1 and the carbon-tracked spark plug", takeaways:["A DTC is a direction, not a parts order.","A safe component swap can be an excellent proof test."]),
+                  tools:[t("scan_tool"),t("flashlight"),t("multimeter")],
+                  inspections:[
+                      i("a1",.cockpit,"Misfire counters","scan_tool",true,"Cylinder 1 counts rise under load. Swapping the coils leaves the fault on cylinder 1."),
+                      i("a2",.underHood,"Plug well","flashlight",true,"Oil tracks from the tube seal down the outside of the plug. The firing end is dry. A temporary clean and dry restores smooth running."),
+                      i("a3",.underHood,"Coil supply","multimeter",false,"Loaded supply and ground drops meet specifications."),
+                      i("a4",.underHood,"Tube perimeter","flashlight",true,"Fresh oil beads around the hardened seal after the engine warms up.")
+                  ],
+                  causes:[c("c1","Plug tube seal leaking oil onto the boot",true),c("c2","Failed ignition coil winding"),c("c3","Injector restricted by debris"),c("c4","Oil entering through worn piston rings")],
+                  repairs:[c("r1","Renew the tube seal and oil-soaked boot",true),c("r2","Fit a new cylinder 1 coil"),c("r3","Clean and balance the injectors"),c("r4","Replace piston rings and hone the bore")],
+                  explanation:"The fault stays with the oily well when the coil moves. Fresh oil outside the plug traces the leak to the tube seal.", rootCause:"Oil leaking past the plug tube seal", correctRepair:"Renew the tube seal and contaminated boot, then recheck under load", takeaways:["Check both ends of the plug to identify where oil enters."]),
 
             .init(id:"technician-inverter", difficulty:.technician, brand:"Aeon Mobility",
                   repairOrder:.init(vehicle:"2021 Aeon Voltura Hybrid", mileage:78450, complaint:"Hybrid warning, front whine and power loss after highway driving.", notes:"Usually starts after about 20 minutes."),
@@ -286,12 +349,17 @@ struct AppData {
                   explanation:"Temperature correlation plus the physically isolated pump noise points to loss of inverter cooling capacity.", rootCause:"Failed inverter cooling pump", correctRepair:"Replace pump and restore/bleed coolant circuit", takeaways:["Time and temperature are diagnostic variables.","Prove whether the warning code is cause or consequence."]),
 
             .init(id:"technician-bayern-brake", difficulty:.technician, brand:"Bayern Werke",
-                  repairOrder:.init(vehicle:"2020 Bayern Werke R3 Touring", mileage:66940, complaint:"ABS activates at very low speed just before stopping on dry pavement.", notes:"No warning lamps; front wheel bearing replaced recently."),
-                  tools:[t("scan_tool"),t("flashlight"),t("multimeter"),t("test_drive")],
-                  inspections:[i("b1",.cockpit,"Wheel-speed graph","scan_tool",true,"Right-front wheel speed drops to 0 mph intermittently while the other three still show 4–5 mph."),i("b2",.underCar,"Right-front sensor/tone surface","flashlight",true,"Sensor is seated, but metallic debris is visible at the magnetic encoder surface."),i("b3",.underCar,"Sensor circuit","multimeter",false,"Power, ground and signal wiring pass static checks."),i("b4",.exterior,"Low-speed validation","test_drive",true,"Cleaning the encoder area restores a stable right-front signal and false ABS activation disappears.")],
-                  causes:[c("c1","Contaminated right-front magnetic encoder signal",true),c("c2","ABS hydraulic unit"),c("c3","Brake booster"),c("c4","Rear wheel-speed sensor")],
-                  repairs:[c("r1","Correct encoder contamination/damage and verify wheel-speed data",true),c("r2","Replace ABS module"),c("r3","Replace brake booster"),c("r4","Flush brake fluid")],
-                  explanation:"The event lines up with one wheel-speed input dropping out at walking speed. Static wiring checks are normal, and correcting the encoder signal removes the concern.", rootCause:"Right-front wheel-speed encoder signal dropout", correctRepair:"Correct the encoder surface/sensor interface and verify live wheel-speed data", takeaways:["Graph all related wheel speeds together.","Recent work near the fault area deserves inspection, not assumptions."]),
+                  repairOrder:.init(vehicle:"2020 Bayern Werke R3 Touring", mileage:66940, complaint:"The ABS lamp comes on after a few blocks and cruise control shuts off.", notes:"A front hub was replaced on a road trip. Tires match."),
+                  tools:[t("scan_tool"),t("flashlight"),t("scope"),t("gauge")],
+                  inspections:[
+                      i("b1",.cockpit,"Wheel-speed graph","scan_tool",true,"At a steady 48 mph the right front reports 44 mph. The error remains proportional at other speeds."),
+                      i("b2",.underCar,"Hub identification","flashlight",true,"The replacement hub is marked for the smaller brake package. The sensor and connector are secure."),
+                      i("b3",.exterior,"Disc thickness","gauge",false,"Both front discs measure within 0.1 mm of each other and above minimum thickness."),
+                      i("b4",.underCar,"Encoder pulse count","scope",true,"One complete revolution produces 44 clean pulses on the right and the specified 48 on the left.")
+                  ],
+                  causes:[c("c1","Hub with the wrong encoder pole count",true),c("c2","Open wheel sensor supply"),c("c3","Tire circumference mismatch"),c("c4","Excessive sensor air gap")],
+                  repairs:[c("r1","Install the specified 48-pulse hub assembly",true),c("r2","Renew the wheel sensor harness"),c("r3","Fit tires of matching circumference"),c("r4","Clean and reseat the sensor")],
+                  explanation:"The ratio of the two speeds matches the pulse counts exactly. An incorrect hub can produce a clean waveform at the wrong frequency.", rootCause:"Incorrect wheel hub encoder pole count", correctRepair:"Fit the correct hub and compare all four speed traces", takeaways:["Count pulses per wheel revolution to separate encoder geometry from tire size."]),
 
             .init(id:"senior-can", difficulty:.senior, brand:"Kestrel Automotive",
                   repairOrder:.init(vehicle:"2020 Kestrel Vector AWD", mileage:63890, complaint:"Multiple warnings and briefly heavy steering after sharp bumps.", notes:"Intermittent; battery recently replaced."),
@@ -318,6 +386,9 @@ struct AppData {
                   explanation:"The shared circuit is the common denominator. Dynamic harness stress reproduces the reference collapse even though static voltage is perfect.", rootCause:"Chafed shared 5 V reference shorting to ground", correctRepair:"Repair/reroute the damaged branch and validate dynamically", takeaways:["Unrelated sensor codes can share one power/reference fault.","A good static reading does not clear an intermittent circuit."])
         ]
 
+        playableCases = originals + Self.additionalCases(using: tools) + ClassicCases.load()
+        playableCases += ProCatalog.load(brands: brands, tools: tools)
+
         func q(_ id:String,_ area:String,_ question:String,_ correct:String,_ a:String,_ b:String,_ cText:String,_ d:String,_ explanation:String) -> ASEQuestion {
             .init(id:id, area:area, question:question, choices:[.init(id:"A",text:a),.init(id:"B",text:b),.init(id:"C",text:cText),.init(id:"D",text:d)], correctID:correct, explanation:explanation)
         }
@@ -331,50 +402,5 @@ struct AppData {
             q("a7","A7","Both heater hoses are hot but cabin heat is poor. Most likely?","B","No coolant flow","Blend-door/air-side fault","Low engine oil","Bad spark plug","Hot hoses indicate hot coolant reaches the heater core."),
             q("a8","A8","Short-term fuel trim is -15%. What does it mean?","B","PCM adds fuel","PCM subtracts fuel for a rich condition","Battery is low","Catalyst is restricted","Negative trim means commanded fuel is being reduced.")
         ]
-    }
-
-    func caseFor(difficulty: Difficulty, dealerBrand: String?) -> DiagnosticCase? {
-        let levelCases = cases.filter { $0.difficulty == difficulty }
-        guard let base = levelCases.randomElement() else { return nil }
-        guard let dealerBrand else { return base }
-        if let exact = levelCases.filter({ $0.brand == dealerBrand }).randomElement() { return exact }
-        return dealerVariant(base, brand: dealerBrand)
-    }
-
-    private func dealerVariant(_ base: DiagnosticCase, brand: String) -> DiagnosticCase {
-        let model: String
-        switch brand {
-        case "Nisshin Motors": model = "Nisshin Field-X"
-        case "Stellar Motors Corp": model = "SMC Zenith"
-        case "Bayern Werke": model = "Bayern Werke R4"
-        case "Kestrel Automotive": model = "Kestrel Vector"
-        case "Aeon Mobility": model = "Aeon Meridian"
-        default: model = brand
-        }
-        let order = RepairOrder(
-            vehicle: "\(year(from: base.repairOrder.vehicle)) \(model)",
-            mileage: base.repairOrder.mileage,
-            complaint: base.repairOrder.complaint,
-            notes: base.repairOrder.notes + " Dealer Mode training variant."
-        )
-        let slug = brand.lowercased().replacingOccurrences(of: " ", with: "-")
-        return DiagnosticCase(
-            id: "\(base.id)-dealer-\(slug)",
-            difficulty: base.difficulty,
-            brand: brand,
-            repairOrder: order,
-            tools: base.tools,
-            inspections: base.inspections,
-            causes: base.causes,
-            repairs: base.repairs,
-            explanation: base.explanation,
-            rootCause: base.rootCause,
-            correctRepair: base.correctRepair,
-            takeaways: base.takeaways
-        )
-    }
-
-    private func year(from vehicle: String) -> String {
-        String(vehicle.prefix(4)).allSatisfy(\.isNumber) ? String(vehicle.prefix(4)) : "2021"
     }
 }

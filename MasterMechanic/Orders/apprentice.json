@@ -1,0 +1,5602 @@
+[
+  {
+    "id": "window-motor",
+    "vehicle": {
+      "year": 2016,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 126850,
+    "complaint": "The passenger window is stuck shut from either switch.",
+    "notes": "All other power windows operate normally.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Window channel",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The upper rubber seal is seated evenly."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Door module inputs",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Both switches register UP and DOWN."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Passenger window drive",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Connector passes a loaded 12 V test in both directions. The isolated motor reads OL against a 1–4 Ω spec."
+      }
+    ],
+    "correct": {
+      "cause": "Open passenger window motor winding",
+      "repair": "Replace the passenger window motor"
+    },
+    "alternatives": [
+      {
+        "cause": "Broken regulator cable",
+        "repair": "Install a new regulator cable kit"
+      },
+      {
+        "cause": "Defective master switch",
+        "repair": "Replace the driver's switch panel"
+      },
+      {
+        "cause": "Missing door ground",
+        "repair": "Restore the door ground connection"
+      }
+    ],
+    "explanation": "Full voltage under load proves the supply path. An open circuit across the isolated motor prevents it from developing torque."
+  },
+  {
+    "id": "lumbar-air",
+    "vehicle": {
+      "year": 2016,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 96150,
+    "complaint": "The backrest support inflates while I hold the button but goes flat again in seconds.",
+    "notes": "The pump can be heard each time.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Seat support pressure",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "Original circuit drops from 18 to 2 kPa in ten seconds. A test hose between the same pump and pad holds 18 kPa."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Comfort fuse panel",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "All covers are secure."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Seat backrest plumbing",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Leak-check solution bubbles from a split in the air tube at the retaining clip."
+      }
+    ],
+    "correct": {
+      "cause": "Split lumbar support air tube",
+      "repair": "Install a new lumbar air line"
+    },
+    "alternatives": [
+      {
+        "cause": "Leaking support bladder",
+        "repair": "Replace the inflatable lumbar pad"
+      },
+      {
+        "cause": "Low pump output",
+        "repair": "Renew the lumbar pump"
+      },
+      {
+        "cause": "Stuck exhaust valve",
+        "repair": "Replace the lumbar valve block"
+      }
+    ],
+    "explanation": "The bladder and pump assembly hold pressure when tested together with a service line. The original line leaks at its split, allowing the support to deflate."
+  },
+  {
+    "id": "wiper-park",
+    "vehicle": {
+      "year": 2021,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 60015,
+    "complaint": "The wipers freeze wherever I turn the switch off.",
+    "notes": "Low and high speeds both work.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Wiper inputs",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Stalk commands match. Park input stays PARKED throughout every sweep."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Park switch contacts",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "With power isolated and linkage mid-stroke, motor switch reads OL instead of less than 1 Ω."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Blade surfaces",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both blades have smooth edges."
+      }
+    ],
+    "correct": {
+      "cause": "Wiper motor park contact stuck open",
+      "repair": "Renew the motor with its integral park switch"
+    },
+    "alternatives": [
+      {
+        "cause": "Bent wiper linkage",
+        "repair": "Replace the linkage assembly"
+      },
+      {
+        "cause": "Faulty column switch",
+        "repair": "Renew the wiper control stalk"
+      },
+      {
+        "cause": "Out-of-index wiper arms",
+        "repair": "Reposition the arms on the drive shafts"
+      }
+    ],
+    "explanation": "A constant parked signal tells the controller to stop driving immediately. The isolated switch fails its off-park continuity test."
+  },
+  {
+    "id": "door-latch-input",
+    "vehicle": {
+      "year": 2023,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 35979,
+    "complaint": "The dash says the rear door is open even with the door firmly shut.",
+    "notes": "Interior lights time out several minutes later.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Door status inputs",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Left rear door reads OPEN. Unplugging its latch changes the input to CLOSED."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Latch switch",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Isolated switch reads 0.3 Ω in both positions. Fully latched spec is OL."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Dome light controls",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Overhead switch is set to AUTO."
+      }
+    ],
+    "correct": {
+      "cause": "Rear latch position switch stuck closed",
+      "repair": "Replace the latch with its integral switch"
+    },
+    "alternatives": [
+      {
+        "cause": "Broken door striker",
+        "repair": "Install and align a new striker"
+      },
+      {
+        "cause": "Grounded signal lead",
+        "repair": "Repair the latch signal wire"
+      },
+      {
+        "cause": "Faulty dome light relay",
+        "repair": "Replace the interior light relay"
+      }
+    ],
+    "explanation": "The false open-door input clears when disconnected. The closed latch still grounds the terminal internally, ruling out a short farther up the harness."
+  },
+  {
+    "id": "mirror-heat",
+    "vehicle": {
+      "year": 2020,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 99876,
+    "complaint": "The right mirror fogs up even after the back glass clears.",
+    "notes": "Mirror adjustment still works.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Mirror heat command",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Both door modules report heater output ON."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Right heater circuit",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Plug supplies 13.4 V under test load. Glass measures OL disconnected, spec 8–14 Ω."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Rear window grid",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No tint film damage is visible."
+      }
+    ],
+    "correct": {
+      "cause": "Broken mirror heater grid",
+      "repair": "Fit new heated right mirror glass"
+    },
+    "alternatives": [
+      {
+        "cause": "Failed defogger relay",
+        "repair": "Replace the rear defogger relay"
+      },
+      {
+        "cause": "Open mirror ground",
+        "repair": "Repair the mirror ground wire"
+      },
+      {
+        "cause": "Defective mirror controller",
+        "repair": "Replace the right door control unit"
+      }
+    ],
+    "explanation": "The harness can carry the heater load and the controller commands heat. Infinite resistance across the isolated glass identifies a break in its grid."
+  },
+  {
+    "id": "seat-memory",
+    "vehicle": {
+      "year": 2019,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 109767,
+    "complaint": "The seat moves manually but neither saved position recalls correctly.",
+    "notes": "Seat track motor was replaced last week.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Main fuse carrier",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The cover seal is dry."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Seat module inputs",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Both memory keys register, yet fore-aft position stays at zero throughout manual travel."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Drive unit inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Position sensor plug is loose beside the connected motor supply. Once seated, position counts advance normally."
+      }
+    ],
+    "correct": {
+      "cause": "Seat motor position sender disconnected",
+      "repair": "Reconnect the travel sensor and initialize the seat"
+    },
+    "alternatives": [
+      {
+        "cause": "Memory buttons worn out",
+        "repair": "Replace the memory switch strip"
+      },
+      {
+        "cause": "Weak seat drive motor",
+        "repair": "Renew the front seat drive motor"
+      },
+      {
+        "cause": "Jammed seat track",
+        "repair": "Service the seat track mechanism"
+      }
+    ],
+    "explanation": "The same motor moves the seat on manual command. The controller sees the memory buttons but cannot measure travel with the position sender unplugged."
+  },
+  {
+    "id": "blower-resistor",
+    "vehicle": {
+      "year": 2016,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 128370,
+    "complaint": "The cabin fan works on four but the lower settings are dead.",
+    "notes": "Manual four-speed climate panel fitted.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Windshield trim",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Lower trim clips are secure."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Speed control circuit",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "All low-speed switch outputs pass a loaded test. The isolated resistor pack's common thermal cutoff reads OL."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Fresh air intake",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Air path is clear and the fan turns freely."
+      }
+    ],
+    "correct": {
+      "cause": "Open thermal cutoff in blower resistor pack",
+      "repair": "Replace the blower resistor pack"
+    },
+    "alternatives": [
+      {
+        "cause": "Worn blower brushes",
+        "repair": "Replace the cabin blower motor"
+      },
+      {
+        "cause": "Open fan speed switch",
+        "repair": "Renew the manual speed switch"
+      },
+      {
+        "cause": "Melted blower socket",
+        "repair": "Replace the blower motor connector"
+      }
+    ],
+    "explanation": "High speed bypasses the pack. A single open cutoff common to the three resistor paths explains why those speeds fail together."
+  },
+  {
+    "id": "horn-coil",
+    "vehicle": {
+      "year": 2016,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 152160,
+    "complaint": "The horn sounds thin and much quieter than it used to.",
+    "notes": "The car uses two separate tones.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Body controller output test",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Horn command produces the high note alone."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Low-tone unit",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Connector sustains 12.4 V under test load. Isolated horn reads OL against a 1–3 Ω spec."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Hood latch area",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Cable is seated and latch spring is intact."
+      }
+    ],
+    "correct": {
+      "cause": "Open low-tone horn coil",
+      "repair": "Replace the low-tone horn"
+    },
+    "alternatives": [
+      {
+        "cause": "Faulty horn relay",
+        "repair": "Install a new horn relay"
+      },
+      {
+        "cause": "Open steering pad contact",
+        "repair": "Renew the horn switch"
+      },
+      {
+        "cause": "Corroded front ground",
+        "repair": "Service the horn ground point"
+      }
+    ],
+    "explanation": "The high tone confirms the command works. The low-tone unit has an open winding despite a healthy supply at its connector."
+  },
+  {
+    "id": "audio-speaker",
+    "vehicle": {
+      "year": 2024,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 22474,
+    "complaint": "The radio works except for the driver's door speaker.",
+    "notes": "The same corner is silent on calls and music.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Audio output test",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Channel test tone plays at the driver's door with a test speaker connected there."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Original speaker terminals",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Disconnected driver measures OL. Nominal DC resistance is 3–4 Ω."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Media socket",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "USB port is clean and firmly mounted."
+      }
+    ],
+    "correct": {
+      "cause": "Open front speaker voice coil",
+      "repair": "Replace the driver's door speaker"
+    },
+    "alternatives": [
+      {
+        "cause": "Broken speaker lead",
+        "repair": "Repair the door audio wiring"
+      },
+      {
+        "cause": "Disabled amplifier channel",
+        "repair": "Replace the cabin amplifier"
+      },
+      {
+        "cause": "Incorrect balance setting",
+        "repair": "Center the audio balance control"
+      }
+    ],
+    "explanation": "Sound returns through a known-good speaker on the same wires. The open coil explains why the original cannot reproduce the test tone."
+  },
+  {
+    "id": "sunroof-learn",
+    "vehicle": {
+      "year": 2017,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 124227,
+    "complaint": "My sunroof moves in little steps and won't open with one touch.",
+    "notes": "The battery was disconnected during body work.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Roof module data",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Limit status UNLEARNED. Both switch detents register and position counts advance evenly."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Roof track inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Both guides move together with no obstruction or slip during permitted manual travel."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Charging voltage",
+        "toolID": "multimeter",
+        "productive": false,
+        "finding": "Accessory bus measures 14.1 V."
+      }
+    ],
+    "correct": {
+      "cause": "Sunroof travel limits erased",
+      "repair": "Perform the sunroof initialization cycle"
+    },
+    "alternatives": [
+      {
+        "cause": "Stripped cable drive",
+        "repair": "Replace the roof drive cables"
+      },
+      {
+        "cause": "Faulty roof switch",
+        "repair": "Fit a new overhead switch"
+      },
+      {
+        "cause": "Bent slide rail",
+        "repair": "Renew the roof slide rails"
+      }
+    ],
+    "explanation": "The controller limits movement until it knows the end positions. Valid switch and position feedback support relearning the limits."
+  },
+  {
+    "id": "coolant-sender",
+    "vehicle": {
+      "year": 2017,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 120447,
+    "complaint": "The temperature gauge goes to hot before the engine even starts.",
+    "notes": "Vehicle sat in the garage overnight at 18 °C.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Cold engine data",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Intake air reads 18 °C but coolant reads 139 °C. Unplugging the sender changes coolant to −40 °C."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Radiator grille",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Air openings are unobstructed."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Sensor resistance",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Disconnected coolant sensor reads 12 Ω at 18 °C. Chart calls for 2,200–2,800 Ω."
+      }
+    ],
+    "correct": {
+      "cause": "Coolant temperature sensor shorted internally",
+      "repair": "Replace the coolant temperature sensor"
+    },
+    "alternatives": [
+      {
+        "cause": "Cooling fan relay open",
+        "repair": "Renew the fan relay"
+      },
+      {
+        "cause": "Coolant signal wire grounded",
+        "repair": "Repair the coolant signal harness"
+      },
+      {
+        "cause": "Thermostat stuck shut",
+        "repair": "Replace the engine thermostat"
+      }
+    ],
+    "explanation": "The coolant cannot be at operating temperature after a cold soak. The low resistance is at the disconnected sensor itself, which makes the computer report extreme heat."
+  },
+  {
+    "id": "firing-order",
+    "vehicle": {
+      "year": 2015,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 155034,
+    "complaint": "The car backfires and runs rough after a home tune-up.",
+    "notes": "Four-cylinder engine uses individual numbered distributor leads.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Misfire history",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Cylinders two and three both began missing on the first start after service. One and four count normally."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Ignition lead routing",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Cap terminal marked 2 runs to plug three and terminal 3 runs to plug two. Leads one and four follow the diagram."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Fuel filler area",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Door closes fully."
+      }
+    ],
+    "correct": {
+      "cause": "Two plug wires crossed",
+      "repair": "Route the ignition leads to the specified cylinders"
+    },
+    "alternatives": [
+      {
+        "cause": "Burned distributor rotor",
+        "repair": "Replace the distributor rotor"
+      },
+      {
+        "cause": "Weak single ignition coil",
+        "repair": "Renew the main ignition coil"
+      },
+      {
+        "cause": "Fuel pressure below spec",
+        "repair": "Service the fuel supply pump"
+      }
+    ],
+    "explanation": "Cylinder-specific counters match the swapped leads. Each affected plug fires at another cylinder's ignition event, while the correctly routed pair still operates."
+  },
+  {
+    "id": "throttle-idle",
+    "vehicle": {
+      "year": 2021,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 38385,
+    "complaint": "My engine now idles at about 1,500 rpm when warm.",
+    "notes": "The electronic throttle body was cleaned yesterday.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Warm idle data",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Coolant 91 °C. Plate tracks command, stored idle trim is at the positive limit. Idle returns to 720 rpm with the learned offset disabled."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Regulated intake smoke test",
+        "toolID": "smoke_machine",
+        "productive": true,
+        "finding": "No smoke escapes at manifold seals or vacuum connections."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Tailpipe clearance",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Exhaust outlet is unobstructed."
+      }
+    ],
+    "correct": {
+      "cause": "Idle air adaptation retained from dirty throttle",
+      "repair": "Perform the specified throttle idle relearn"
+    },
+    "alternatives": [
+      {
+        "cause": "Split manifold gasket",
+        "repair": "Replace the intake manifold gasket"
+      },
+      {
+        "cause": "Incorrect coolant temperature reading",
+        "repair": "Replace the engine temperature sensor"
+      },
+      {
+        "cause": "Binding throttle shaft",
+        "repair": "Renew the throttle body assembly"
+      }
+    ],
+    "explanation": "Cleaning increased airflow at the old learned opening. With no air leak and the throttle following commands, resetting the stored idle offset addresses the change."
+  },
+  {
+    "id": "mass-air-film",
+    "vehicle": {
+      "year": 2024,
+      "line": "utility",
+      "trim": "Sport"
+    },
+    "mileage": 26912,
+    "complaint": "The engine feels flat and the warning light came on after an air filter change.",
+    "notes": "An oiled performance filter was fitted.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Airflow and trim snapshot",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Idle trim is +2%. At the specified test load airflow reads 33 g/s against 48–52 expected and trim reaches +24%."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Air meter inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Oil droplets coat the sensing film and the filter is saturated with oil."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Tailpipe condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No external impact marks are visible."
+      }
+    ],
+    "correct": {
+      "cause": "Oil contamination on airflow sensing film",
+      "repair": "Service the airflow sensor and fit the correct dry filter"
+    },
+    "alternatives": [
+      {
+        "cause": "Air leak at intake manifold",
+        "repair": "Replace the manifold seals"
+      },
+      {
+        "cause": "Clogged fuel filter",
+        "repair": "Renew the fuel filter"
+      },
+      {
+        "cause": "Weak upstream oxygen sensor",
+        "repair": "Replace the front oxygen sensor"
+      }
+    ],
+    "explanation": "Oil changes the film's response to passing air. Underreported airflow commands too little fuel as load rises, matching the positive fuel correction."
+  },
+  {
+    "id": "map-offset",
+    "vehicle": {
+      "year": 2023,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 49215,
+    "complaint": "Starting takes longer at altitude and the engine runs rich.",
+    "notes": "Shop barometer reads 84 kPa today.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Key-on pressure data",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Engine off, MAP reports 106 kPa against a measured 84 kPa."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Oil filler neck",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Cap seal is clean."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "MAP electrical check",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "With port at atmospheric pressure, reference is 5.01 V and ground drop 0.01 V. Signal is 4.6 V against 3.6–3.8 V expected here."
+      }
+    ],
+    "correct": {
+      "cause": "Manifold pressure sensor biased high",
+      "repair": "Replace the manifold pressure sensor"
+    },
+    "alternatives": [
+      {
+        "cause": "Restricted air intake",
+        "repair": "Renew the air filter"
+      },
+      {
+        "cause": "Disconnected sensor ground",
+        "repair": "Repair the MAP ground circuit"
+      },
+      {
+        "cause": "Leaking fuel injector",
+        "repair": "Replace the leaking injector"
+      }
+    ],
+    "explanation": "Engine-off manifold pressure should equal local atmospheric pressure. The sensor's own output is too high at a known pressure with correct power and ground."
+  },
+  {
+    "id": "oxygen-heater",
+    "vehicle": {
+      "year": 2019,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 102109,
+    "complaint": "The check light returns each morning, but the car drives normally.",
+    "notes": "The fault sets soon after the first cold start.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Stored codes",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "P0141, bank one sensor two heater circuit, is the only code."
+      },
+      {
+        "id": "2",
+        "view": "Under Vehicle",
+        "label": "Heater circuit test",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Rear connector supplies 12.5 V under load when commanded. Isolated element reads OL, cold spec 5–9 Ω."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Tailpipe outlet",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Outlet is round and clear."
+      }
+    ],
+    "correct": {
+      "cause": "Open downstream oxygen sensor heater",
+      "repair": "Replace the rear oxygen sensor"
+    },
+    "alternatives": [
+      {
+        "cause": "Failed converter substrate",
+        "repair": "Renew the catalytic converter"
+      },
+      {
+        "cause": "Open front sensor heater",
+        "repair": "Replace the upstream oxygen sensor"
+      },
+      {
+        "cause": "Missing heater supply",
+        "repair": "Restore the heater feed circuit"
+      }
+    ],
+    "explanation": "The code specifies the rear heater circuit. An open across the isolated heater pins proves the element itself cannot warm the sensor."
+  },
+  {
+    "id": "fan-relay",
+    "vehicle": {
+      "year": 2018,
+      "line": "utility",
+      "trim": "Sport"
+    },
+    "mileage": 109432,
+    "complaint": "The temperature climbs in stop-and-go traffic but stays normal on the highway.",
+    "notes": "Fan is silent when parked with the A/C on.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Cooling fan output control",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Fan stays off during the command but runs at full speed with a known-good relay."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Expansion tank level",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Cold coolant level sits midway between marks."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Relay bench reading",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Removed original relay measures OL across the coil. Specification is 65–85 Ω."
+      }
+    ],
+    "correct": {
+      "cause": "Open radiator fan relay coil",
+      "repair": "Install a matching cooling fan relay"
+    },
+    "alternatives": [
+      {
+        "cause": "Seized fan motor",
+        "repair": "Renew the radiator fan assembly"
+      },
+      {
+        "cause": "Stuck coolant thermostat",
+        "repair": "Replace the coolant thermostat"
+      },
+      {
+        "cause": "Faulty coolant temperature sensor",
+        "repair": "Renew the temperature sensor"
+      }
+    ],
+    "explanation": "The fan runs when the same circuit uses a good relay. The original coil is open, so a valid request cannot close its contacts."
+  },
+  {
+    "id": "pressure-cap",
+    "vehicle": {
+      "year": 2023,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 42489,
+    "complaint": "Coolant keeps spilling into the overflow bottle after long climbs.",
+    "notes": "No puddles after short trips. Vehicle arrived cold.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Fan fault history",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "No fan motor codes are stored."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Cold cooling system test",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "System holds 105 kPa for ten minutes. Cap on the tester releases at 38 kPa against a 100–110 kPa rating."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Overflow path",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Fresh coolant tracks start at the vent of the full overflow bottle."
+      }
+    ],
+    "correct": {
+      "cause": "Pressure cap spring too weak",
+      "repair": "Fit the specified pressure cap"
+    },
+    "alternatives": [
+      {
+        "cause": "Leaking radiator seam",
+        "repair": "Replace the radiator core"
+      },
+      {
+        "cause": "Loose water pump seal",
+        "repair": "Install a new water pump"
+      },
+      {
+        "cause": "Leaking upper hose joint",
+        "repair": "Renew the upper hose and clamp"
+      }
+    ],
+    "explanation": "Opening far below the rated pressure lets coolant escape into the overflow early. The rest of the circuit holds its specified test pressure."
+  },
+  {
+    "id": "cabin-aspirator",
+    "vehicle": {
+      "year": 2019,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 90608,
+    "complaint": "Auto climate keeps blowing cold air long after the cabin feels cool.",
+    "notes": "Manual temperature control behaves normally.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Cowl screen",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Fresh air intake screen is clear."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Climate data",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Cabin reads 34 °C in a 22 °C shop. Reading settles at 22 °C with gentle cabin airflow across the probe."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Dash sampling grille",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Felt-like lint jams the tiny aspirator rotor. It spins normally once cleared."
+      }
+    ],
+    "correct": {
+      "cause": "Cabin temperature sampling fan jammed with lint",
+      "repair": "Clean the aspirator and restore airflow"
+    },
+    "alternatives": [
+      {
+        "cause": "Blend door motor stalled",
+        "repair": "Replace the blend door motor"
+      },
+      {
+        "cause": "Sun sensor reading high",
+        "repair": "Renew the dash solar sensor"
+      },
+      {
+        "cause": "Cabin temperature probe biased",
+        "repair": "Replace the interior thermistor"
+      }
+    ],
+    "explanation": "Without room air passing over it, the sensor measures heat trapped behind the panel. Its accurate reading when air moves over it confirms a sampling issue."
+  },
+  {
+    "id": "blend-gear",
+    "vehicle": {
+      "year": 2018,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 127568,
+    "complaint": "Passenger vents blow cold while the driver gets heat.",
+    "notes": "Both temperatures are set to maximum in dual-zone mode.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Door position test",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Passenger target moves from 0% to 100% while feedback stays at 0%."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Passenger actuator drive",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Motor whirs but output gear skips on missing teeth. Detached door swings freely."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Cowl intake",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No leaves block the air intake."
+      }
+    ],
+    "correct": {
+      "cause": "Stripped passenger blend actuator gears",
+      "repair": "Replace and calibrate the passenger blend actuator"
+    },
+    "alternatives": [
+      {
+        "cause": "Incorrect passenger temperature reading",
+        "repair": "Replace passenger cabin sensor"
+      },
+      {
+        "cause": "Failed passenger setpoint dial",
+        "repair": "Replace the climate panel"
+      },
+      {
+        "cause": "Stuck passenger blend door",
+        "repair": "Repair the passenger air door"
+      }
+    ],
+    "explanation": "The hot command arrives, and the door moves freely by hand. Running motor noise without output shaft movement identifies the actuator gear train."
+  },
+  {
+    "id": "brake-bypass",
+    "vehicle": {
+      "year": 2021,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 76740,
+    "complaint": "The pedal slowly goes down while I'm holding steady pressure at a stop.",
+    "notes": "Towed in. Reservoir full, all external lines and wheel cylinders dry.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Wheel speed data",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "All wheel readings are zero while parked."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Static pedal travel",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "With booster reserve depleted the pedal continues moving 23 mm under constant force rather than holding position."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Master cylinder isolation test",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "On a sealed test fixture the master cylinder loses 40% pressure in 15 seconds at fixed piston position. No external leakage."
+      }
+    ],
+    "correct": {
+      "cause": "Internal master cylinder seal bypass",
+      "repair": "Replace the master cylinder and bleed the system"
+    },
+    "alternatives": [
+      {
+        "cause": "Air trapped in calipers",
+        "repair": "Bleed air from the wheel circuits"
+      },
+      {
+        "cause": "ABS hydraulic unit leaking internally",
+        "repair": "Renew and bleed the modulator"
+      },
+      {
+        "cause": "Loss of booster vacuum",
+        "repair": "Restore the booster vacuum supply"
+      }
+    ],
+    "explanation": "Pressure decays even with the master cylinder isolated from the modulator and wheel circuits. The continuing pedal movement without external fluid loss indicates internal bypass."
+  },
+  {
+    "id": "parking-cable",
+    "vehicle": {
+      "year": 2015,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 180818,
+    "complaint": "The handbrake lever suddenly got much easier to pull and won't hold on my driveway.",
+    "notes": "Vehicle secured at the shop. Mechanical handbrake acts on both rear wheels.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Stability control status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "No wheel sensor faults stored."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Lever travel",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Ratchet holds but travel reaches 13 clicks, spec 5–7."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Cable and equalizer action",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Equalizer tilts hard right. Broken inner strands emerge from the right sheath. Left wheel lever moves normally."
+      }
+    ],
+    "correct": {
+      "cause": "Broken right parking cable core",
+      "repair": "Replace the right rear cable and set lever travel"
+    },
+    "alternatives": [
+      {
+        "cause": "Worn parking brake shoes",
+        "repair": "Renew both sets of parking shoes"
+      },
+      {
+        "cause": "Failed hand lever ratchet",
+        "repair": "Replace the parking lever assembly"
+      },
+      {
+        "cause": "Loose central adjustment nut",
+        "repair": "Set the equalizer adjustment"
+      }
+    ],
+    "explanation": "One side of the equalizer takes up slack without moving its wheel lever. The separated strands show that pull is lost inside the right cable."
+  },
+  {
+    "id": "front-toe",
+    "vehicle": {
+      "year": 2023,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 41631,
+    "complaint": "Both front tires are getting noisy and rough along the edges.",
+    "notes": "Steering rack was replaced two months ago.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Tread pattern",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Both front tires have feathered ribs across the full tread, with no exposed cords."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Steering assist memory",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Electric assist module has no faults."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Alignment rack readings",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Total front toe is −0.48° against +0.05° to +0.15° specified. Camber and ride heights are in range."
+      }
+    ],
+    "correct": {
+      "cause": "Excessive total front toe-out",
+      "repair": "Adjust front toe to specification and center the wheel"
+    },
+    "alternatives": [
+      {
+        "cause": "Excessive negative camber",
+        "repair": "Correct front camber angles"
+      },
+      {
+        "cause": "Incorrect tire inflation",
+        "repair": "Set cold tire pressures to placard values"
+      },
+      {
+        "cause": "Unequal front ride height",
+        "repair": "Renew the front springs as a pair"
+      }
+    ],
+    "explanation": "Too much toe-out drags the tread sideways as the vehicle moves forward. The symmetrical sawtooth pattern fits the measured alignment error."
+  },
+  {
+    "id": "rim-runout",
+    "vehicle": {
+      "year": 2024,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 15974,
+    "complaint": "A new front tire didn't cure the hop after hitting a pothole.",
+    "notes": "Two balance checks showed zero remaining imbalance.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Pressure monitor data",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "All four tire pressures were equal before service."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Bare wheel test",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "On a verified fixture the inner bead seat shows 2.8 mm radial runout. Maximum is 0.7 mm."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Inner wheel inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "A flat spot on the inner rim matches the low point recorded on the fixture."
+      }
+    ],
+    "correct": {
+      "cause": "Bent front rim with radial runout",
+      "repair": "Replace the bent rim and balance the assembly"
+    },
+    "alternatives": [
+      {
+        "cause": "Front hub flange distortion",
+        "repair": "Renew the front hub assembly"
+      },
+      {
+        "cause": "Improper tire bead seating",
+        "repair": "Reseat both front tire beads"
+      },
+      {
+        "cause": "Tread belt separation",
+        "repair": "Replace the front tire"
+      }
+    ],
+    "explanation": "Balance corrects weight distribution. A bare wheel that rises and falls beyond tolerance on a true fixture has a geometric defect."
+  },
+  {
+    "id": "tie-rod-play",
+    "vehicle": {
+      "year": 2016,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 136710,
+    "complaint": "I feel a knock through the steering wheel on small direction changes.",
+    "notes": "No warning lights are on.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Steering movement check",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Right front wheel lags as direction reverses. Steering knuckle remains still while the outer tie rod socket moves."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Accessory voltage",
+        "toolID": "multimeter",
+        "productive": false,
+        "finding": "With the engine off the socket supply measures 12.5 V."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Steering joint clearance",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Right outer stud moves 1.3 mm relative to its socket. Maximum allowed play is 0.2 mm."
+      }
+    ],
+    "correct": {
+      "cause": "Worn outer tie rod joint",
+      "repair": "Replace the outer tie rod end and reset toe"
+    },
+    "alternatives": [
+      {
+        "cause": "Loose wheel bearing",
+        "repair": "Replace the wheel hub bearing"
+      },
+      {
+        "cause": "Worn lower ball joint",
+        "repair": "Renew the lower suspension joint"
+      },
+      {
+        "cause": "Loose rack mounting bolts",
+        "repair": "Restore rack mounting torque"
+      }
+    ],
+    "explanation": "Steering motion is lost between the moving socket and the stud before it reaches the knuckle. The measured play exceeds that joint's limit."
+  },
+  {
+    "id": "rear-spring-sag",
+    "vehicle": {
+      "year": 2015,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 158444,
+    "complaint": "One rear corner sits low and bottoms with groceries in the back.",
+    "notes": "Cargo area is empty at check-in. Conventional coil springs fitted.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Wheel speed inputs",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "All four read zero while parked."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Static ride height",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Hub center to arch is 334 mm at left rear and 370 mm at right rear, spec 365–375 mm."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Spring and seat inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "On the service fixture the unloaded left spring falls 32 mm below the matching free-length mark. Seats and links are undamaged."
+      }
+    ],
+    "correct": {
+      "cause": "Left rear coil spring sag",
+      "repair": "Replace the rear coil springs as a pair"
+    },
+    "alternatives": [
+      {
+        "cause": "Unequal tire pressures",
+        "repair": "Adjust tire pressures to the placard"
+      },
+      {
+        "cause": "Collapsed rear spring seat",
+        "repair": "Renew the lower spring seat"
+      },
+      {
+        "cause": "Bent suspension link",
+        "repair": "Replace the rear lateral link"
+      }
+    ],
+    "explanation": "Measuring from the wheel center removes tire height from the comparison. Reduced free length confirms the spring has taken a permanent set."
+  },
+  {
+    "id": "rear-hub-play",
+    "vehicle": {
+      "year": 2023,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 47196,
+    "complaint": "A low rumble from behind the back seat gets louder with speed.",
+    "notes": "Tire rotation made no change.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Rear hub end play",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Right flange moves 0.36 mm relative to its carrier, limit 0.05 mm. Retainer is secure."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Hand rotation comparison",
+        "toolID": "stethoscope",
+        "productive": true,
+        "finding": "With wheel and brake drag isolated, only the right hub transmits a gravelly sound through the carrier."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Rear seat latches",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both backrests lock firmly in place."
+      }
+    ],
+    "correct": {
+      "cause": "Worn right rear hub bearing",
+      "repair": "Renew the right rear hub unit"
+    },
+    "alternatives": [
+      {
+        "cause": "Cupped tire tread",
+        "repair": "Replace the unevenly worn tires"
+      },
+      {
+        "cause": "Loose rear brake shield",
+        "repair": "Secure the rear dust shield"
+      },
+      {
+        "cause": "Worn rear control arm bushing",
+        "repair": "Install a new rear arm bushing"
+      }
+    ],
+    "explanation": "The noise is strongest at the hub and its flange moves too far relative to the carrier. Tire wear cannot produce that measured bearing play."
+  },
+  {
+    "id": "bar-link",
+    "vehicle": {
+      "year": 2018,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 137888,
+    "complaint": "I hear a light clatter over staggered bumps but almost nothing over a wide speed hump.",
+    "notes": "The noise comes from the front passenger corner.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Loaded suspension check",
+        "toolID": "stethoscope",
+        "productive": true,
+        "finding": "During controlled body roll on the rack the sharp click is loudest at the right stabilizer link."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Glovebox inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Compartment is empty and latch is snug."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Link movement",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Upper link ball stud has 1.1 mm clearance within its socket. Specification allows no perceptible play."
+      }
+    ],
+    "correct": {
+      "cause": "Loose stabilizer link ball socket",
+      "repair": "Replace the right front stabilizer link"
+    },
+    "alternatives": [
+      {
+        "cause": "Cracked strut mount",
+        "repair": "Renew the right strut mounting plate"
+      },
+      {
+        "cause": "Torn stabilizer frame bushings",
+        "repair": "Replace both stabilizer bar bushings"
+      },
+      {
+        "cause": "Worn lower arm bushing",
+        "repair": "Install a new lower control arm bushing"
+      }
+    ],
+    "explanation": "Unequal wheel travel twists the stabilizer bar. A click at the link and excess socket clearance account for the noise under that load."
+  },
+  {
+    "id": "alignment-angle-zero",
+    "vehicle": {
+      "year": 2015,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 143275,
+    "complaint": "The stability warning came on after a wheel alignment.",
+    "notes": "The car went straight on the shop's final check.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Steering data",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Zero point status is NOT LEARNED. Angle reads +14° at center and changes smoothly in either direction."
+      },
+      {
+        "id": "2",
+        "view": "Under Vehicle",
+        "label": "Alignment verification",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "At rack midpoint, wheel spokes are level, front toe is in spec and rear thrust angle is 0.01°."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Front tire sidewalls",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Sizes match the door placard."
+      }
+    ],
+    "correct": {
+      "cause": "Steering angle zero point unlearned",
+      "repair": "Calibrate the steering angle zero point"
+    },
+    "alternatives": [
+      {
+        "cause": "Rack incorrectly centered",
+        "repair": "Recenter the steering rack"
+      },
+      {
+        "cause": "Excessive rear thrust angle",
+        "repair": "Realign the rear suspension"
+      },
+      {
+        "cause": "Open steering angle circuit",
+        "repair": "Restore steering angle sensor wiring"
+      }
+    ],
+    "explanation": "The rack and wheels are physically centered. Smooth sensor response with a missing center reference calls for calibration following the alignment."
+  },
+  {
+    "id": "pressure-id",
+    "vehicle": {
+      "year": 2019,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 102452,
+    "complaint": "The pressure light blinks for a minute every morning since I bought a winter wheel set.",
+    "notes": "All four cold pressures match the placard.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Tire monitor records",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Receiver sees four healthy nearby sensors at 34 psi. Their IDs differ from all four learned IDs."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Accessory battery check",
+        "toolID": "multimeter",
+        "productive": false,
+        "finding": "Resting voltage is 12.6 V."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Wheel service tags",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "ID labels on the mounted winter set match all four live transmissions. Summer set tags match stored IDs."
+      }
+    ],
+    "correct": {
+      "cause": "New tire sensor IDs unregistered",
+      "repair": "Register the winter set's four sensor IDs"
+    },
+    "alternatives": [
+      {
+        "cause": "Four sensor batteries depleted",
+        "repair": "Replace the four pressure sensors"
+      },
+      {
+        "cause": "Failed pressure receiver",
+        "repair": "Renew the tire monitor receiver"
+      },
+      {
+        "cause": "One leaking valve stem",
+        "repair": "Install a new valve stem"
+      }
+    ],
+    "explanation": "The receiver detects the new transmissions with valid pressures. It still expects the summer set's IDs, so it reports those four sensors missing."
+  },
+  {
+    "id": "glow-element",
+    "vehicle": {
+      "year": 2023,
+      "line": "utility",
+      "trim": "Turbo Diesel"
+    },
+    "mileage": 39873,
+    "complaint": "Cold mornings bring a few seconds of rough running and white smoke.",
+    "notes": "Once warm the engine restarts cleanly.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Fuel gauge",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Tank is three quarters full."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Preheat memory",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "P0673 is current. Controller reports zero current on channel three only."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Cold plug resistance",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "After lead compensation the disconnected third plug reads OL. Other plugs measure 0.7 Ω against a 0.5–1.0 Ω spec."
+      }
+    ],
+    "correct": {
+      "cause": "Open third-cylinder glow plug",
+      "repair": "Install a new glow plug in cylinder three"
+    },
+    "alternatives": [
+      {
+        "cause": "Bad glow controller output",
+        "repair": "Replace the glow control module"
+      },
+      {
+        "cause": "Low starter cranking speed",
+        "repair": "Overhaul the starter motor"
+      },
+      {
+        "cause": "Restricted diesel filter",
+        "repair": "Renew the fuel filter element"
+      }
+    ],
+    "explanation": "The cylinder code identifies the affected circuit. Its plug alone lacks continuity and cannot heat that chamber before a cold start."
+  },
+  {
+    "id": "diesel-filter-drop",
+    "vehicle": {
+      "year": 2021,
+      "line": "utility",
+      "trim": "Turbo Diesel"
+    },
+    "mileage": 44390,
+    "complaint": "The van runs normally empty but loses power pulling a loaded trailer.",
+    "notes": "Last fuel filter change is absent from service records.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Recorded pressure event",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Rail pressure drops below target at high load with a low supply pressure warning."
+      },
+      {
+        "id": "2",
+        "view": "Under Vehicle",
+        "label": "Exhaust supports",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Rear exhaust brackets are secure."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Low-side filter differential",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "At specified test flow inlet is 4.2 bar and outlet 1.6 bar. Minimum inlet is 4 bar and maximum drop is 0.4 bar."
+      }
+    ],
+    "correct": {
+      "cause": "Restricted diesel fuel filter",
+      "repair": "Renew the filter element and prime the supply"
+    },
+    "alternatives": [
+      {
+        "cause": "Weak transfer pump",
+        "repair": "Replace the tank supply pump"
+      },
+      {
+        "cause": "Faulty rail sensor",
+        "repair": "Fit a new rail pressure sensor"
+      },
+      {
+        "cause": "Excess injector return flow",
+        "repair": "Service the leaking diesel injectors"
+      }
+    ],
+    "explanation": "Normal pressure entering the filter and a large loss across it locate the restriction upstream of the high pressure pump. Demand exposes the reduced flow."
+  },
+  {
+    "id": "soot-pressure-hose",
+    "vehicle": {
+      "year": 2022,
+      "line": "utility",
+      "trim": "Turbo Diesel"
+    },
+    "mileage": 63388,
+    "complaint": "The particulate filter warning came back just after exhaust service.",
+    "notes": "The engine runs smoothly without smoke.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Filter pressure data",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Differential pressure is 0 kPa with engine off, −2 kPa at idle and −6 kPa at raised speed."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Air filter housing",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Lid is secured and intake snorkel is dry."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Pressure line routing",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The pre-filter tube leads to the sensor's LOW port and the outlet tube to HIGH."
+      }
+    ],
+    "correct": {
+      "cause": "DPF differential pressure hoses reversed",
+      "repair": "Route both pressure hoses to their marked ports"
+    },
+    "alternatives": [
+      {
+        "cause": "Particulate filter blocked",
+        "repair": "Service the particulate filter"
+      },
+      {
+        "cause": "Sensor zero point shifted",
+        "repair": "Recalibrate the differential pressure sensor"
+      },
+      {
+        "cause": "Disconnected pressure feed",
+        "repair": "Reconnect the upstream pressure hose"
+      }
+    ],
+    "explanation": "Pressure before a flowing filter should exceed pressure after it. The negative reading starts with flow and matches the reversed hose routing."
+  },
+  {
+    "id": "primer-valve",
+    "vehicle": {
+      "year": 2020,
+      "line": "utility",
+      "trim": "Turbo Diesel"
+    },
+    "mileage": 61542,
+    "complaint": "It takes ages to start after sitting overnight, but pumping the primer first helps.",
+    "notes": "This diesel draws fuel from the tank through a hand primer.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Hand primer bench test",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "Removed primer passes fuel backward under 10 kPa test pressure. The outlet check must seal in reverse."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Fuel gauge",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Tank reads above half."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Tank line vacuum test",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "Isolated tank hose holds the specified 30 kPa vacuum for one minute with no loss."
+      }
+    ],
+    "correct": {
+      "cause": "Hand primer check valve leaking back",
+      "repair": "Replace the manual fuel primer assembly"
+    },
+    "alternatives": [
+      {
+        "cause": "Restricted tank pickup",
+        "repair": "Service the fuel pickup strainer"
+      },
+      {
+        "cause": "Weak starter motor",
+        "repair": "Renew the diesel starter"
+      },
+      {
+        "cause": "Air leak in supply hose",
+        "repair": "Replace the tank supply hose"
+      }
+    ],
+    "explanation": "The line from the tank holds vacuum independently. Reverse flow through the primer's check valve allows fuel to drain back while parked."
+  },
+  {
+    "id": "bypass-diaphragm",
+    "vehicle": {
+      "year": 2015,
+      "line": "utility",
+      "trim": "Turbo"
+    },
+    "mileage": 156717,
+    "complaint": "There's a rapid flutter as soon as I lift off the accelerator.",
+    "notes": "This engine uses a vacuum-operated compressor bypass valve.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Bypass control test",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "Supply line holds 50 kPa vacuum. Valve tested alone loses it immediately and never lifts."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Fuel trim readings",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Idle correction is +1%."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Bypass chamber inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "A tear runs through the folded edge of the actuator diaphragm."
+      }
+    ],
+    "correct": {
+      "cause": "Torn bypass valve diaphragm",
+      "repair": "Renew the turbo bypass valve"
+    },
+    "alternatives": [
+      {
+        "cause": "Split control hose",
+        "repair": "Renew the vacuum signal hose"
+      },
+      {
+        "cause": "Loose intake silencer",
+        "repair": "Secure the air cleaner resonator"
+      },
+      {
+        "cause": "Worn turbocharger bearings",
+        "repair": "Replace the turbocharger cartridge"
+      }
+    ],
+    "explanation": "A torn diaphragm cannot hold the vacuum needed to open the bypass on lift-off. The trapped boost produces the flutter as the throttle closes."
+  },
+  {
+    "id": "flex-joint",
+    "vehicle": {
+      "year": 2015,
+      "line": "car",
+      "trim": "Turbo"
+    },
+    "mileage": 111870,
+    "complaint": "A raspy exhaust sound comes from near my feet on cold starts.",
+    "notes": "Sound started after an impact under the front of the vehicle.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Front pipe inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "A black stripe crosses the crushed braid just behind the downpipe."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Floor trim",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Front carpet and clips sit flat."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Cold exhaust smoke test",
+        "toolID": "smoke_machine",
+        "productive": true,
+        "finding": "Regulated test smoke introduced at the tailpipe emerges only from the center of the flex sleeve."
+      }
+    ],
+    "correct": {
+      "cause": "Split front exhaust flex section",
+      "repair": "Renew the front flex pipe assembly"
+    },
+    "alternatives": [
+      {
+        "cause": "Blown exhaust manifold gasket",
+        "repair": "Replace the manifold gasket"
+      },
+      {
+        "cause": "Broken catalytic converter core",
+        "repair": "Renew the converter assembly"
+      },
+      {
+        "cause": "Loose downpipe flange",
+        "repair": "Reseal the downpipe flange"
+      }
+    ],
+    "explanation": "Soot marks a path through the braided sleeve and the smoke test confirms the leak inside that flex joint. The neighboring flanges seal correctly."
+  },
+  {
+    "id": "charge-port-lock",
+    "vehicle": {
+      "year": 2021,
+      "line": "electric",
+      "trim": "EV"
+    },
+    "mileage": 78110,
+    "complaint": "The public charger starts a session but the car never begins charging.",
+    "notes": "Two known working stations behaved the same way.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Charge authorization status",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Plug seated, charge now requested. Lock confirmation stays NO after three attempts."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Inlet lock service check",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "During the approved unplugged self-test the motor turns, but a split drive gear leaves the pin retracted."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Charge timer display",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Clock matches local time."
+      }
+    ],
+    "correct": {
+      "cause": "Broken charge inlet lock gear",
+      "repair": "Replace the inlet locking actuator"
+    },
+    "alternatives": [
+      {
+        "cause": "Damaged plug seating surface",
+        "repair": "Renew the charge inlet trim"
+      },
+      {
+        "cause": "Charging schedule enabled",
+        "repair": "Clear the scheduled charging window"
+      },
+      {
+        "cause": "Stuck cable presence switch",
+        "repair": "Renew the inlet presence switch"
+      }
+    ],
+    "explanation": "The vehicle sees the cable but cannot confirm retention. The actuator turns without driving the lock pin, so the vehicle cancels the session before power transfer."
+  },
+  {
+    "id": "charge-door-cable",
+    "vehicle": {
+      "year": 2024,
+      "line": "electric",
+      "trim": "EV"
+    },
+    "mileage": 26368,
+    "complaint": "The charging flap stays shut when I pull the release lever.",
+    "notes": "This trim has a mechanical release beside the driver's seat.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Release lever stroke",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Lever draws the cable through the specified 15 mm, with the handle pivot intact."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Flap release linkage",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Outer sleeve travels with the wire through a cracked clip. Holding the sleeve in place restores normal release."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Charge module history",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "No recent session faults."
+      }
+    ],
+    "correct": {
+      "cause": "Bowden cable sheath pulled out of retainer",
+      "repair": "Secure the cable sheath with a new retaining clip"
+    },
+    "alternatives": [
+      {
+        "cause": "Seized charge flap pivot",
+        "repair": "Service the charging flap hinge"
+      },
+      {
+        "cause": "Broken release lever",
+        "repair": "Replace the cabin release handle"
+      },
+      {
+        "cause": "Collapsed latch return spring",
+        "repair": "Replace the flap latch assembly"
+      }
+    ],
+    "explanation": "Cable motion is lost when its outer housing moves with the inner wire. Restoring the fixed housing lets the lever transmit full travel to the latch."
+  },
+  {
+    "id": "hybrid-air-door",
+    "vehicle": {
+      "year": 2020,
+      "line": "utility",
+      "trim": "Hybrid"
+    },
+    "mileage": 99228,
+    "complaint": "The fan by the rear seat is loud and electric assist drops on warm days.",
+    "notes": "A new rear seat cover was installed last weekend.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Battery cooling data",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "All pack sensors trend hot together. Fan speed tracks command, airflow is low and returns to spec with the seat cover lifted."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Rear seat trim",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The cover skirt seals against the cooling inlet when the fan runs."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Rear hatch seal",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Weatherstrip is intact all around."
+      }
+    ],
+    "correct": {
+      "cause": "Seat cover blocking battery cooling inlet",
+      "repair": "Refit the seat cover clear of the cooling grille"
+    },
+    "alternatives": [
+      {
+        "cause": "Failing cooling fan motor",
+        "repair": "Renew the battery cooling fan"
+      },
+      {
+        "cause": "Faulty pack temperature input",
+        "repair": "Replace the pack temperature sensor"
+      },
+      {
+        "cause": "Collapsed outlet duct",
+        "repair": "Replace the battery air outlet duct"
+      }
+    ],
+    "explanation": "The fan reaches target speed but the cover blocks its air supply. Restored airflow when the cover moves confirms an external restriction."
+  },
+  {
+    "id": "hybrid-mode-switch",
+    "vehicle": {
+      "year": 2024,
+      "line": "utility",
+      "trim": "Hybrid"
+    },
+    "mileage": 27958,
+    "complaint": "I can't get electric-only mode to engage even while creeping through the parking lot.",
+    "notes": "Battery is charged, and EV mode worked before the console was removed.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Front tire fitment",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both tires match the placard."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Hybrid mode eligibility",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Battery at 76%, temperatures in range, EV available. Switch input stays OFF while pressed."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Console wiring",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The labeled EV switch connector hangs loose behind the switch. Pins and latch are intact."
+      }
+    ],
+    "correct": {
+      "cause": "EV mode switch connector left unplugged",
+      "repair": "Reconnect and lock the EV mode switch plug"
+    },
+    "alternatives": [
+      {
+        "cause": "Traction battery below minimum charge",
+        "repair": "Restore battery charge before requesting EV mode"
+      },
+      {
+        "cause": "Battery cooling inlet restricted",
+        "repair": "Clear the battery intake grille"
+      },
+      {
+        "cause": "Coolant temperature input too low",
+        "repair": "Renew the engine temperature sensor"
+      }
+    ],
+    "explanation": "Electric driving is available but the controller receives no request. The disconnected lead prevents the button from sending an input."
+  },
+  {
+    "id": "starter-contacts",
+    "vehicle": {
+      "year": 2019,
+      "line": "utility",
+      "trim": "Sport"
+    },
+    "mileage": 52878,
+    "complaint": "The key produces a solid click but the engine never turns.",
+    "notes": "The battery passed a load test on arrival.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Start request voltage",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Body module logs 12.3 V during the click."
+      },
+      {
+        "id": "2",
+        "view": "Under Vehicle",
+        "label": "Solenoid voltage drop",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Input and trigger both reach 12.2 V. The engaged contact pair drops 11.9 V against a 0.3 V maximum."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Shift indicator",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Display reads Park."
+      }
+    ],
+    "correct": {
+      "cause": "Burned starter solenoid contacts",
+      "repair": "Renew the serviceable starter solenoid"
+    },
+    "alternatives": [
+      {
+        "cause": "Open starter relay coil",
+        "repair": "Replace the start relay"
+      },
+      {
+        "cause": "High resistance at the battery cable",
+        "repair": "Renew the positive starter cable"
+      },
+      {
+        "cause": "Seized engine accessory",
+        "repair": "Replace the locked accessory drive unit"
+      }
+    ],
+    "explanation": "The solenoid pulls in but drops nearly the entire available voltage across contacts that should conduct. The supply cable delivers adequate voltage to its input."
+  },
+  {
+    "id": "charging-limit",
+    "vehicle": {
+      "year": 2016,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 82240,
+    "complaint": "My headlights get unusually bright when I rev the engine.",
+    "notes": "Conventional alternator with an internal regulator and dedicated sense lead.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Charging fault record",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "P0563 captured at 16.2 V with engine at 1,800 rpm."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Lamp housings",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both lenses are clear and dry."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Charging circuit readings",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Brief test recorded 16.2 V at battery and 16.1 V at sense pin. Case ground drop was 0.04 V, limit 0.2 V."
+      }
+    ],
+    "correct": {
+      "cause": "Alternator regulator overcharging",
+      "repair": "Replace the serviceable voltage regulator"
+    },
+    "alternatives": [
+      {
+        "cause": "Poor alternator case ground",
+        "repair": "Restore the alternator ground connection"
+      },
+      {
+        "cause": "Open voltage sense lead",
+        "repair": "Repair the battery sense wire"
+      },
+      {
+        "cause": "Slipping accessory belt",
+        "repair": "Renew the drive belt and set tension"
+      }
+    ],
+    "explanation": "Voltage exceeds the 14.8 V ceiling even though the regulator receives the true battery voltage and has a sound ground. Its control circuit is failing to limit output."
+  },
+  {
+    "id": "idler-bearing",
+    "vehicle": {
+      "year": 2016,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 75360,
+    "complaint": "A high whine at idle rises with engine speed.",
+    "notes": "Turning the A/C off makes no difference.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "A/C requests",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Compressor request changes with the panel switch."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Accessory rotation comparison",
+        "toolID": "stethoscope",
+        "productive": true,
+        "finding": "With engine off and belt removed, only the fixed idler growls when turned by hand."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Pulley clearance",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Viewed from below, idler radial play measures 0.8 mm. Limit is 0.1 mm."
+      }
+    ],
+    "correct": {
+      "cause": "Rough accessory idler bearing",
+      "repair": "Fit a new fixed idler pulley"
+    },
+    "alternatives": [
+      {
+        "cause": "Noisy alternator bearings",
+        "repair": "Renew the alternator bearings"
+      },
+      {
+        "cause": "Failing water pump bearing",
+        "repair": "Replace the water pump"
+      },
+      {
+        "cause": "Worn belt tensioner pivot",
+        "repair": "Replace the tensioner assembly"
+      }
+    ],
+    "explanation": "The sound follows one pulley during isolated hand rotation. Excess radial clearance there confirms bearing damage without relying on sound transmitted through the belt."
+  },
+  {
+    "id": "oil-pressure-input",
+    "vehicle": {
+      "year": 2023,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 47925,
+    "complaint": "The red oil warning stayed on after startup, so I shut it off.",
+    "notes": "Vehicle towed in. Oil level correct. Single-wire warning switch fitted.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Mechanical pressure check",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "Shop test shows 42 psi at the sender port at specified speed, requirement 30–55 psi."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Removed switch test",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Switch remains closed at 20 psi on the test fixture. It should open by 8 psi."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Cluster illumination",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Display brightness responds to the dimmer."
+      }
+    ],
+    "correct": {
+      "cause": "Oil pressure switch stuck closed",
+      "repair": "Replace the oil pressure warning switch"
+    },
+    "alternatives": [
+      {
+        "cause": "Worn engine oil pump",
+        "repair": "Replace the oil pump"
+      },
+      {
+        "cause": "Restricted pickup screen",
+        "repair": "Service the sump pickup screen"
+      },
+      {
+        "cause": "Shorted warning lamp lead",
+        "repair": "Repair the warning signal wire"
+      }
+    ],
+    "explanation": "Verified pressure exceeds the switch's opening threshold. The switch still grounds the warning terminal on the bench, independent of vehicle wiring."
+  },
+  {
+    "id": "clutch-slave",
+    "vehicle": {
+      "year": 2023,
+      "line": "utility",
+      "trim": "Sport MT"
+    },
+    "mileage": 48747,
+    "complaint": "The clutch pedal sinks low and selecting reverse is difficult.",
+    "notes": "Manual gearbox with external hydraulic release cylinder. Vehicle towed in.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Clutch release travel",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Pushrod travels 6 mm with a full pedal stroke, spec 13–16 mm."
+      },
+      {
+        "id": "2",
+        "view": "Under Vehicle",
+        "label": "Release cylinder check",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Fresh hydraulic fluid fills the slave dust boot while the line union above is dry."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Shift boot",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No trim traps the base of the shifter."
+      }
+    ],
+    "correct": {
+      "cause": "Clutch slave cylinder seal leaking",
+      "repair": "Renew the external slave cylinder and bleed the clutch"
+    },
+    "alternatives": [
+      {
+        "cause": "Worn clutch friction disc",
+        "repair": "Install a new clutch disc"
+      },
+      {
+        "cause": "Bypassing clutch master seal",
+        "repair": "Replace the clutch master cylinder"
+      },
+      {
+        "cause": "Loose gear selector linkage",
+        "repair": "Adjust the shift linkage"
+      }
+    ],
+    "explanation": "Low release travel explains incomplete disengagement. Hydraulic fluid collected behind the slave boot identifies where the system is losing its stroke."
+  },
+  {
+    "id": "gear-cable",
+    "vehicle": {
+      "year": 2017,
+      "line": "utility",
+      "trim": "Sport MT"
+    },
+    "mileage": 70533,
+    "complaint": "After console repairs I can't move the shifter across to fifth or reverse.",
+    "notes": "Five-speed manual gearbox. The other four gears select normally.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Selector lever travel",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Lever has full 42 mm cross-gate travel but cable output reaches only 14 of the required 25 mm."
+      },
+      {
+        "id": "2",
+        "view": "Under Vehicle",
+        "label": "Gearbox mount",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Rubber is centered in the mount."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Transmission cable anchor",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Housing slides 11 mm in its bracket where the retaining clip is absent. Selector reaches the gate manually with engine off."
+      }
+    ],
+    "correct": {
+      "cause": "Cross-gate cable housing unclipped",
+      "repair": "Secure the selector cable housing and adjust travel"
+    },
+    "alternatives": [
+      {
+        "cause": "Worn fifth gear synchronizer",
+        "repair": "Replace the fifth gear synchronizer"
+      },
+      {
+        "cause": "Bent selector fork",
+        "repair": "Renew the damaged shift fork"
+      },
+      {
+        "cause": "Broken shift lever pivot",
+        "repair": "Fit a new shifter pivot assembly"
+      }
+    ],
+    "explanation": "The missing sideways travel affects two gears sharing one gate. A moving cable housing absorbs that travel before the gearbox selector sees it."
+  },
+  {
+    "id": "axle-vent",
+    "vehicle": {
+      "year": 2018,
+      "line": "utility",
+      "trim": "Sport"
+    },
+    "mileage": 106944,
+    "complaint": "I noticed gear oil at both ends of the rear axle after a muddy weekend.",
+    "notes": "The differential was recently serviced. Oil level is correct.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Axle housing pressure",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "Housing retains 1.8 psi warm against a near-zero spec. Pressure returns to zero with the breather removed."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Rear tire condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Tread wear is even across both tires."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Breather inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Dried mud completely plugs the vent cap. Cover seam is dry."
+      }
+    ],
+    "correct": {
+      "cause": "Blocked rear axle breather",
+      "repair": "Renew the axle breather and check seals for leakage"
+    },
+    "alternatives": [
+      {
+        "cause": "Excess differential fill",
+        "repair": "Correct the differential oil level"
+      },
+      {
+        "cause": "Loose axle bearings",
+        "repair": "Renew both outer axle bearings"
+      },
+      {
+        "cause": "Split differential cover gasket",
+        "repair": "Reseal the rear axle cover"
+      }
+    ],
+    "explanation": "Both axle ends share one housing. A blocked vent traps expanding air when the oil heats up, forcing oil past seals on both sides."
+  },
+  {
+    "id": "washer-level",
+    "vehicle": {
+      "year": 2016,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 170240,
+    "complaint": "The dash asks for washer fluid immediately after every top-up.",
+    "notes": "Level stays full overnight. Spray pattern is normal.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Body module input",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Washer reading stays LOW with a full reservoir but changes to FULL when the float is lifted manually."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Nozzle spray",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both jets reach the windshield center."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Reservoir inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Gel deposits bind the float at the bottom of its guide tube."
+      }
+    ],
+    "correct": {
+      "cause": "Washer reservoir float jammed low",
+      "repair": "Clean and free the washer level float"
+    },
+    "alternatives": [
+      {
+        "cause": "Failed dash warning driver",
+        "repair": "Repair the instrument cluster"
+      },
+      {
+        "cause": "Shorted washer signal wire",
+        "repair": "Repair the level sensor harness"
+      },
+      {
+        "cause": "Failed magnetic reed contact",
+        "repair": "Renew the washer level switch"
+      }
+    ],
+    "explanation": "The input follows the float when moved manually, proving the electrical path works. Deposits hold the float below the actual liquid level."
+  },
+  {
+    "id": "park-aid",
+    "vehicle": {
+      "year": 2024,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 16522,
+    "complaint": "The rear parking display shows a wall behind me even in an empty lot.",
+    "notes": "Rear bumper was recently refinished. The fault started at pickup.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Display panel",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "All screen segments pass the startup check."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Rear proximity readings",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Left center channel reads 0.18 m in open space. A correctly coated test sensor on that plug reports clear."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Finish thickness",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Coating over the original transducer measures 260 μm. Maximum permitted film is 120 μm."
+      }
+    ],
+    "correct": {
+      "cause": "Excess paint coating on ultrasonic sensor face",
+      "repair": "Fit a correctly finished rear parking sensor"
+    },
+    "alternatives": [
+      {
+        "cause": "Incorrect sensor angle",
+        "repair": "Realign the rear sensor holder"
+      },
+      {
+        "cause": "Open rear bumper harness",
+        "repair": "Repair the rear sensor feed"
+      },
+      {
+        "cause": "Defective parking controller",
+        "repair": "Renew the park assist module"
+      }
+    ],
+    "explanation": "The false echo stays at minimum range. It disappears on the same connector with a correctly finished sensor, and the original coating exceeds the allowed thickness."
+  },
+  {
+    "id": "ambient-probe",
+    "vehicle": {
+      "year": 2020,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 93996,
+    "complaint": "The outside temperature says it's freezing on a hot day and the A/C won't engage.",
+    "notes": "Shop temperature is 27 °C. System inhibits cooling below 3 °C.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Climate request status",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Cooling requested, inhibited by ambient value of −40 °C. A 2 kΩ test load at the sensor plug changes the value to 27 °C."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Front temperature probe",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Across disconnected probe pins the meter reads OL, expected 1.8–2.2 kΩ at 27 °C."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Condenser face",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Fins are clear of debris."
+      }
+    ],
+    "correct": {
+      "cause": "Open ambient temperature probe",
+      "repair": "Install a new exterior temperature sensor"
+    },
+    "alternatives": [
+      {
+        "cause": "Failed evaporator sensor",
+        "repair": "Replace the evaporator temperature probe"
+      },
+      {
+        "cause": "Open front sensor harness",
+        "repair": "Repair the exterior sensor lead"
+      },
+      {
+        "cause": "Low refrigerant charge",
+        "repair": "Correct the refrigerant charge"
+      }
+    ],
+    "explanation": "The controller is withholding compressor permission because it sees extreme cold. The disconnected probe is open and the harness responds correctly to a substitute resistance."
+  },
+  {
+    "id": "starter-drive",
+    "vehicle": {
+      "year": 2017,
+      "line": "utility",
+      "trim": "Sport"
+    },
+    "mileage": 69255,
+    "complaint": "The starter makes a smooth whirring noise but the engine doesn't turn.",
+    "notes": "Battery passed load testing. Noise occurs on every attempt.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Starting data",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Start request accepted, engine speed stays at 0 rpm during the whir."
+      },
+      {
+        "id": "2",
+        "view": "Under Vehicle",
+        "label": "Drive assembly check",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Pinion extends fully on the fixture. Its clutch spins freely both ways. Ring teeth are intact."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Accessory drive",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Belt sits squarely in its pulleys."
+      }
+    ],
+    "correct": {
+      "cause": "Starter overrunning clutch slipping",
+      "repair": "Renew the starter drive clutch"
+    },
+    "alternatives": [
+      {
+        "cause": "Starter solenoid stuck retracted",
+        "repair": "Replace the engagement solenoid"
+      },
+      {
+        "cause": "Flywheel teeth worn away",
+        "repair": "Install a new flywheel ring gear"
+      },
+      {
+        "cause": "Starter winding open",
+        "repair": "Replace the starter armature"
+      }
+    ],
+    "explanation": "The pinion reaches intact teeth but cannot transfer torque. A working drive freewheels in just one direction."
+  },
+  {
+    "id": "starter-brushes",
+    "vehicle": {
+      "year": 2024,
+      "line": "utility",
+      "trim": "Turbo Diesel"
+    },
+    "mileage": 15936,
+    "complaint": "I hear one heavy click, then silence until I release the key.",
+    "notes": "Both batteries tested good. Vehicle came by tow.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Key barrel",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Key returns smoothly from START."
+      },
+      {
+        "id": "2",
+        "view": "Under Vehicle",
+        "label": "Motor feed test",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Motor terminal holds 12.2 V under specified test load. Ground drop is 0.08 V."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Removed starter inspection",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Brushes measure 3 mm against a 7 mm minimum. Springs bottom before the brushes touch the commutator."
+      }
+    ],
+    "correct": {
+      "cause": "Starter brushes worn past their limit",
+      "repair": "Install a new starter brush holder set"
+    },
+    "alternatives": [
+      {
+        "cause": "Loose starter supply lead",
+        "repair": "Renew the main starter cable"
+      },
+      {
+        "cause": "Seized reduction gearbox",
+        "repair": "Replace the starter reduction gears"
+      },
+      {
+        "cause": "Failed start relay",
+        "repair": "Renew the starter control relay"
+      }
+    ],
+    "explanation": "Full voltage reaches the motor but the springs can no longer hold the short brushes against the commutator. That breaks the current path."
+  },
+  {
+    "id": "starter-shim",
+    "vehicle": {
+      "year": 2021,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 69995,
+    "complaint": "Every start makes a metallic grind since the starter was replaced.",
+    "notes": "This engine uses shims to set pinion mesh.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Engagement clearance",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "With the drive held in the service position, tooth clearance measures 1.3 mm. Spec is 0.4–0.6 mm."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Idle data",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Engine speed settles at 740 rpm."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Starter mounting face",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Correct part number, tight bolts and intact teeth. An extra 0.8 mm shim is stacked behind the specified one."
+      }
+    ],
+    "correct": {
+      "cause": "Excessive starter shim thickness",
+      "repair": "Fit the specified starter shim and recheck mesh"
+    },
+    "alternatives": [
+      {
+        "cause": "Worn pinion teeth",
+        "repair": "Install a new starter pinion"
+      },
+      {
+        "cause": "Loose mounting hardware",
+        "repair": "Renew and torque the starter bolts"
+      },
+      {
+        "cause": "Incorrect starter model",
+        "repair": "Fit the specified starter assembly"
+      }
+    ],
+    "explanation": "The pinion sits too far from the ring gear for full engagement. The extra shim accounts for the measured gap on the correct starter."
+  },
+  {
+    "id": "ignition-start",
+    "vehicle": {
+      "year": 2023,
+      "line": "utility",
+      "trim": "Sport"
+    },
+    "mileage": 50163,
+    "complaint": "Everything powers up but there's no click when I turn the key all the way.",
+    "notes": "Conventional keyed ignition. The spare key behaves the same.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Key inputs",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "RUN registers normally. START stays inactive throughout key travel."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Switch output check",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Input holds 12.6 V. At full travel the disconnected START contacts read OL instead of under 1 Ω."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Fuse box inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Cover gasket is properly seated."
+      }
+    ],
+    "correct": {
+      "cause": "Electrical ignition switch START contact open",
+      "repair": "Renew the electrical section of the ignition switch"
+    },
+    "alternatives": [
+      {
+        "cause": "Worn key cylinder",
+        "repair": "Replace the ignition lock barrel"
+      },
+      {
+        "cause": "Failed starter solenoid",
+        "repair": "Install a new solenoid"
+      },
+      {
+        "cause": "Open starter relay coil",
+        "repair": "Renew the start relay"
+      }
+    ],
+    "explanation": "The switch receives full voltage and rotates to its stop, but the START contacts never close. The relay never receives a request."
+  },
+  {
+    "id": "starter-relay",
+    "vehicle": {
+      "year": 2019,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 98399,
+    "complaint": "The engine no longer cranks. A small click comes from the fuse box.",
+    "notes": "Vehicle started normally earlier today.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Starter housing",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No external impact damage."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Start authorization",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Start request present, relay commanded ON and system voltage 12.4 V."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Removed relay load test",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Coil pulls in. Bench load test measures 11.8 V across closed contacts, maximum 0.2 V."
+      }
+    ],
+    "correct": {
+      "cause": "Pitted starter relay contacts",
+      "repair": "Install a new starter relay"
+    },
+    "alternatives": [
+      {
+        "cause": "Failed start button",
+        "repair": "Renew the start request switch"
+      },
+      {
+        "cause": "Open starter solenoid winding",
+        "repair": "Fit a replacement solenoid"
+      },
+      {
+        "cause": "Discharged starter battery",
+        "repair": "Charge and test the battery"
+      }
+    ],
+    "explanation": "The relay clicks when commanded but its closed contacts lose almost all supply voltage under load. Good relay contacts drop only a small fraction of a volt."
+  },
+  {
+    "id": "charge-lead",
+    "vehicle": {
+      "year": 2024,
+      "line": "utility",
+      "trim": "Turbo Diesel"
+    },
+    "mileage": 17796,
+    "complaint": "The battery light glows when the lights and heater are on.",
+    "notes": "Both accessories work but the battery discharges in traffic.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Loaded charging circuit",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Alternator output is 14.3 V, battery 12.5 V. Output crimp drops 1.7 V, ground drops 0.03 V."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Instrument brightness",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Dimmer moves through full range."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Charge lead inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "With battery isolated, green corrosion fills the crimp barrel at the lower alternator lug."
+      }
+    ],
+    "correct": {
+      "cause": "Corroded alternator output cable crimp",
+      "repair": "Renew the alternator charge lead"
+    },
+    "alternatives": [
+      {
+        "cause": "Weak alternator rotor field",
+        "repair": "Overhaul the alternator rotor"
+      },
+      {
+        "cause": "High resistance in engine ground",
+        "repair": "Renew the ground strap"
+      },
+      {
+        "cause": "Shorted battery cell",
+        "repair": "Replace the main battery"
+      }
+    ],
+    "explanation": "The alternator maintains output under load. Most of the missing voltage drops across one crimp between the alternator and the battery."
+  },
+  {
+    "id": "field-brush",
+    "vehicle": {
+      "year": 2015,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 92356,
+    "complaint": "My charging light stays on and the battery runs down within a day.",
+    "notes": "A charged service battery is installed for testing.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Charging request",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Field command reaches 98% while system voltage falls to 12.0 V."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Rotor continuity",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Isolated rotor measures OL directly between clean slip rings. Specification is 2.5–4 Ω."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Lamp sockets",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both headlamp plugs are dry."
+      }
+    ],
+    "correct": {
+      "cause": "Open alternator rotor winding",
+      "repair": "Replace the alternator rotor assembly"
+    },
+    "alternatives": [
+      {
+        "cause": "Blown alternator output fuse",
+        "repair": "Renew the charging circuit fuse"
+      },
+      {
+        "cause": "Slipping drive belt",
+        "repair": "Set the accessory belt tension"
+      },
+      {
+        "cause": "Faulty voltage regulator",
+        "repair": "Replace the alternator regulator"
+      }
+    ],
+    "explanation": "Field current needs a complete rotor winding. Infinite resistance between its slip rings explains the lack of output even with a high charge request."
+  },
+  {
+    "id": "charge-tension",
+    "vehicle": {
+      "year": 2020,
+      "line": "utility",
+      "trim": "Sport"
+    },
+    "mileage": 48114,
+    "complaint": "A squeal and battery warning appear together when I switch on the rear defogger.",
+    "notes": "Alternator belt uses a manual adjuster and was recently replaced.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Load test data",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "At steady engine speed, reported alternator speed falls 28% during the squeal. Rear grid current is normal."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Rear glass",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Tint film is intact."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Belt tension check",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Static belt tension is 180 N against 380–430 N specified. Alternator turns freely with the belt removed."
+      }
+    ],
+    "correct": {
+      "cause": "Alternator belt set too loose",
+      "repair": "Adjust belt tension to the specified range"
+    },
+    "alternatives": [
+      {
+        "cause": "Seized alternator bearing",
+        "repair": "Replace the alternator bearings"
+      },
+      {
+        "cause": "Shorted rear defogger",
+        "repair": "Renew the rear defogger grid"
+      },
+      {
+        "cause": "Incorrect alternator regulator",
+        "repair": "Fit the specified voltage regulator"
+      }
+    ],
+    "explanation": "Switching on an electrical load increases pulley resistance. The loose belt then slips, slowing the alternator even though engine speed holds steady."
+  },
+  {
+    "id": "battery-profile",
+    "vehicle": {
+      "year": 2018,
+      "line": "utility",
+      "trim": "Sport"
+    },
+    "mileage": 95464,
+    "complaint": "Automatic engine stop hasn't worked since the battery was changed.",
+    "notes": "Replacement battery passes capacity testing.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Exterior temperature display",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Display agrees with shop temperature."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Stop permission",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Only inhibit is battery adaptation. Stored profile is 55 Ah flooded, last replacement not registered."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Battery identification",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Installed approved battery is labeled 75 Ah AGM. Terminals and monitor plug are secure."
+      }
+    ],
+    "correct": {
+      "cause": "Battery type incorrectly registered",
+      "repair": "Register the installed AGM battery profile"
+    },
+    "alternatives": [
+      {
+        "cause": "Weak battery capacity",
+        "repair": "Fit a higher capacity battery"
+      },
+      {
+        "cause": "Brake switch stuck released",
+        "repair": "Renew the brake switch"
+      },
+      {
+        "cause": "Engine temperature too low",
+        "repair": "Replace the coolant thermostat"
+      }
+    ],
+    "explanation": "The controller estimates battery reserve using the registered type and capacity. The mismatch explains its energy inhibit despite a healthy replacement."
+  },
+  {
+    "id": "glove-light",
+    "vehicle": {
+      "year": 2020,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 71244,
+    "complaint": "The battery is flat after the car sits for a long weekend.",
+    "notes": "All visible cabin lights appear to go out normally.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Key-off current",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "After sleep, draw is 423 mA. Disconnecting the glove box lamp reduces it to 23 mA, below the 40 mA limit."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Plunger continuity",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Disconnected switch measures 0.2 Ω released and fully pressed. Pressed spec is OL."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Door hinges",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "All hinge bolts are secure."
+      }
+    ],
+    "correct": {
+      "cause": "Glove box lamp plunger stuck closed",
+      "repair": "Replace the glove box lamp switch"
+    },
+    "alternatives": [
+      {
+        "cause": "Audio amplifier staying awake",
+        "repair": "Renew the audio amplifier"
+      },
+      {
+        "cause": "Trunk lamp staying on",
+        "repair": "Replace the luggage lamp switch"
+      },
+      {
+        "cause": "Weak auxiliary battery",
+        "repair": "Fit a new low-voltage battery"
+      }
+    ],
+    "explanation": "The 400 mA loss disappears with the glove box lamp isolated. The plunger remains conductive even when fully depressed, so the lamp stays on behind the lid."
+  },
+  {
+    "id": "oil-level",
+    "vehicle": {
+      "year": 2024,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 24320,
+    "complaint": "The display says to add oil even when the dipstick shows full.",
+    "notes": "Level checked twice on flat ground after the recommended wait.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Oil monitor data",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Level input reads LOW. Pressure status is normal and service fill matches specified capacity."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Tailpipe residue",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Outlet is dry."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Level unit inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "On the removed unit, the float binds at its lower stop on a distorted guide."
+      }
+    ],
+    "correct": {
+      "cause": "Sump level sensor float stuck low",
+      "repair": "Replace the sump level sender"
+    },
+    "alternatives": [
+      {
+        "cause": "Bent dipstick reading high",
+        "repair": "Fit the correct dipstick"
+      },
+      {
+        "cause": "Oil pressure switch shorted",
+        "repair": "Renew the pressure switch"
+      },
+      {
+        "cause": "Low oil level after service",
+        "repair": "Correct the engine oil fill"
+      }
+    ],
+    "explanation": "The warning is a level input and the fill quantity is correct. A jammed sender cannot follow the oil as the level rises."
+  },
+  {
+    "id": "intake-air",
+    "vehicle": {
+      "year": 2016,
+      "line": "car",
+      "trim": "Turbo"
+    },
+    "mileage": 170750,
+    "complaint": "I get a check light on cold starts and very little boost.",
+    "notes": "Engine and intercooler were cold when checked.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Cold soak temperatures",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Outside air and coolant are 15 °C. Charge temperature reads 146 °C and changes to −40 °C with sensor unplugged."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Charge probe resistance",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "At 15 °C the isolated sensor reads 8 Ω against a 2.8–3.4 kΩ spec."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Charge cooler supports",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Lower mounts are intact."
+      }
+    ],
+    "correct": {
+      "cause": "Shorted charge air temperature sensor",
+      "repair": "Install a new charge air thermistor"
+    },
+    "alternatives": [
+      {
+        "cause": "Charge cooler airflow blocked",
+        "repair": "Clear the intercooler fins"
+      },
+      {
+        "cause": "Signal wire shorted to ground",
+        "repair": "Repair the temperature signal lead"
+      },
+      {
+        "cause": "Boost pressure reading too high",
+        "repair": "Renew the boost pressure sender"
+      }
+    ],
+    "explanation": "The temperature input reaches its hot limit before the engine runs. Resistance measured directly at the isolated sensor is low enough to explain the reading."
+  },
+  {
+    "id": "coolant-float",
+    "vehicle": {
+      "year": 2021,
+      "line": "utility",
+      "trim": "Turbo Diesel"
+    },
+    "mileage": 83475,
+    "complaint": "I keep getting a low coolant warning first thing in the morning.",
+    "notes": "Level stays at the cold mark all week.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Cabin carpet",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Front footwells are dry."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Reservoir signal",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Status changes from LOW to NORMAL when the level switch is checked with a service magnet."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Cold expansion tank",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Visible coolant fills the hollow float and it rests on the bottom despite correct level."
+      }
+    ],
+    "correct": {
+      "cause": "Coolant reservoir float filled with liquid",
+      "repair": "Replace the reservoir with integral float"
+    },
+    "alternatives": [
+      {
+        "cause": "Coolant level switch open",
+        "repair": "Fit a replacement reed switch"
+      },
+      {
+        "cause": "Leak at the radiator seam",
+        "repair": "Reseal the radiator end tank"
+      },
+      {
+        "cause": "Air trapped in the heater core",
+        "repair": "Bleed the heater circuit"
+      }
+    ],
+    "explanation": "The warning clears when the reed switch sees a test magnet. Liquid inside the sealed float keeps its own magnet too low to do that."
+  },
+  {
+    "id": "fuel-arm",
+    "vehicle": {
+      "year": 2018,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 110648,
+    "complaint": "The gauge won't rise past halfway, even after a full fill-up.",
+    "notes": "Problem started when the tank unit seal was replaced.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Gauge test",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Pointer sweeps to full in output test. Sender stays at 49% with the tank verified full."
+      },
+      {
+        "id": "2",
+        "view": "Under Vehicle",
+        "label": "Tank module inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Alignment marks are 30° apart. Arm contacts the baffle halfway up its travel."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Filler assembly",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Filler door spring works smoothly."
+      }
+    ],
+    "correct": {
+      "cause": "Fuel sender arm caught against tank baffle",
+      "repair": "Index the tank unit to free the sender arm"
+    },
+    "alternatives": [
+      {
+        "cause": "Open sender resistance track",
+        "repair": "Install a new fuel sender"
+      },
+      {
+        "cause": "Instrument pointer binding",
+        "repair": "Service the gauge motor"
+      },
+      {
+        "cause": "Wrong tank size configuration",
+        "repair": "Correct tank capacity coding"
+      }
+    ],
+    "explanation": "The gauge follows commanded positions. The misaligned tank unit puts the arm against a baffle, physically limiting the signal to half scale."
+  },
+  {
+    "id": "oil-temperature",
+    "vehicle": {
+      "year": 2024,
+      "line": "utility",
+      "trim": "Turbo"
+    },
+    "mileage": 33186,
+    "complaint": "The oil gauge shows very hot oil before I even leave the driveway.",
+    "notes": "A replacement temperature sender was fitted during sump repairs.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Overnight temperature comparison",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Coolant is 20 °C and oil reads 93 °C. A 2.5 kΩ reference at the plug gives 20 °C."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Cooler hoses",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both lines are round."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Cold sender check",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Removed sender reads 220 Ω at 20 °C. Its part chart calls for 220 Ω, but this engine requires 2.5 kΩ."
+      }
+    ],
+    "correct": {
+      "cause": "Oil sender with wrong resistance curve",
+      "repair": "Install the specified oil temperature sender"
+    },
+    "alternatives": [
+      {
+        "cause": "Restricted oil cooler",
+        "repair": "Renew the oil cooler"
+      },
+      {
+        "cause": "Sticking instrument needle",
+        "repair": "Replace the gauge motor"
+      },
+      {
+        "cause": "Shorted oil temperature lead",
+        "repair": "Repair the sender signal circuit"
+      }
+    ],
+    "explanation": "The controller reads the correct temperature with a reference load. The installed sender matches a different temperature curve, so the same cold oil produces a hot reading."
+  },
+  {
+    "id": "tps-set",
+    "vehicle": {
+      "year": 2022,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 65172,
+    "complaint": "The revs hang up after I take my foot off the gas.",
+    "notes": "Throttle cable and separate idle switch fitted. Throttle body serviced yesterday.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Idle switch status",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Idle reads OFF with pedal released, then ON with the switch operated by hand during a key-on test."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Throttle linkage clearance",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Lever rests on its stop with free cable play. Switch gap is 1.2 mm against a 0.1–0.3 mm spec."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Exhaust outlet",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No obstruction is visible."
+      }
+    ],
+    "correct": {
+      "cause": "Closed-throttle switch set too far from lever",
+      "repair": "Adjust the idle switch operating clearance"
+    },
+    "alternatives": [
+      {
+        "cause": "Sticking throttle cable",
+        "repair": "Replace the throttle cable"
+      },
+      {
+        "cause": "Air leak at throttle gasket",
+        "repair": "Renew the throttle body seal"
+      },
+      {
+        "cause": "Idle switch contacts open",
+        "repair": "Install a new throttle switch"
+      }
+    ],
+    "explanation": "The lever reaches its stop and the switch responds when pressed. Excess clearance prevents the lever from signaling idle during normal use."
+  },
+  {
+    "id": "knock-torque",
+    "vehicle": {
+      "year": 2016,
+      "line": "utility",
+      "trim": "Sport"
+    },
+    "mileage": 114270,
+    "complaint": "Power feels limited since the intake was off. The check light keeps returning.",
+    "notes": "Only the knock sensor performance monitor fails.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Fuel gauge",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Display reads three quarters full."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Sensor seating surface",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The sensor rocks against a clean pad. Its bolt is only finger tight."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Signal self-test",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Low response before seating. The same sensor passes with the specified clamping torque restored."
+      }
+    ],
+    "correct": {
+      "cause": "Loose knock sensor mounting bolt",
+      "repair": "Seat the sensor and torque the mounting bolt to spec"
+    },
+    "alternatives": [
+      {
+        "cause": "Open knock sensor circuit",
+        "repair": "Replace the sensor pigtail"
+      },
+      {
+        "cause": "Carbon buildup in combustion chambers",
+        "repair": "Service the combustion deposits"
+      },
+      {
+        "cause": "Faulty knock sensing element",
+        "repair": "Renew the knock sensor"
+      }
+    ],
+    "explanation": "The sensor needs firm contact with the block to receive vibration. Restoring the clamp lets the original element pass its signal test."
+  },
+  {
+    "id": "power-demand",
+    "vehicle": {
+      "year": 2022,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 69060,
+    "complaint": "The engine almost stalls when I turn the wheel in a parking space.",
+    "notes": "Hydraulic steering with a pressure switch for idle compensation.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Steering load pressure",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "Normal turn produces 520 psi. Idle compensation switch should close above 350 psi."
+      },
+      {
+        "id": "2",
+        "view": "Under Vehicle",
+        "label": "Pressure switch bench test",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Isolated switch reads OL at both zero and 520 psi on the fixture. Loaded spec is under 1 Ω."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Steering column trim",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No trim contacts the steering wheel."
+      }
+    ],
+    "correct": {
+      "cause": "Steering load switch stuck open",
+      "repair": "Replace the steering pressure switch"
+    },
+    "alternatives": [
+      {
+        "cause": "Low power steering pump pressure",
+        "repair": "Overhaul the steering pump"
+      },
+      {
+        "cause": "Failed idle speed actuator",
+        "repair": "Replace the idle air actuator"
+      },
+      {
+        "cause": "Open steering load input wire",
+        "repair": "Restore the pressure switch wiring"
+      }
+    ],
+    "explanation": "The steering circuit reaches the switching pressure, but the switch itself stays open. No load request reaches the engine to raise idle speed."
+  },
+  {
+    "id": "air-pump",
+    "vehicle": {
+      "year": 2022,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 50544,
+    "complaint": "The warning light comes back every few cold starts.",
+    "notes": "The usual brief air pump sound is absent in the morning.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Pump supply test",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Connector sustains 12.4 V across a test load during the cold air command."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Fuel correction data",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Warm fuel trim stays within 3% of zero."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Pump mechanical check",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "With power isolated and hoses off, the clear impeller is locked at a rusted shaft bearing."
+      }
+    ],
+    "correct": {
+      "cause": "Seized secondary air pump bearing",
+      "repair": "Install a new secondary air pump"
+    },
+    "alternatives": [
+      {
+        "cause": "Restricted cylinder head passages",
+        "repair": "Clean the secondary air passages"
+      },
+      {
+        "cause": "Open pump relay contacts",
+        "repair": "Replace the pump relay"
+      },
+      {
+        "cause": "Sticking air injection valve",
+        "repair": "Renew the air control valve"
+      }
+    ],
+    "explanation": "An obstruction downstream cannot lock the disconnected pump shaft. With supply available, a seized bearing explains why the pump never starts."
+  },
+  {
+    "id": "idle-stepper",
+    "vehicle": {
+      "year": 2021,
+      "line": "utility",
+      "trim": "Sport"
+    },
+    "mileage": 47725,
+    "complaint": "The engine dies when I let it idle with the air conditioning on.",
+    "notes": "Cable throttle with a four-wire idle stepper fitted.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Idle compensation",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "A/C request registers. Command rises from 22 to 64 steps, but engine speed falls to 440 rpm."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Idle motor resistance",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Disconnected coil A reads 51 Ω and coil B reads OL. Both should measure 48–54 Ω."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Condenser airflow",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Grille openings are clear."
+      }
+    ],
+    "correct": {
+      "cause": "One idle stepper winding open",
+      "repair": "Renew the idle air control motor"
+    },
+    "alternatives": [
+      {
+        "cause": "Blocked idle air port",
+        "repair": "Clean the bypass passage"
+      },
+      {
+        "cause": "Air conditioning request missing",
+        "repair": "Repair the A/C request circuit"
+      },
+      {
+        "cause": "Excessive compressor drag",
+        "repair": "Replace the compressor"
+      }
+    ],
+    "explanation": "The computer sees the extra load and asks for more bypass air. One open motor phase prevents the valve from advancing through its steps."
+  },
+  {
+    "id": "evap-sensor",
+    "vehicle": {
+      "year": 2021,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 59880,
+    "complaint": "My air conditioning starts cold but the airflow fades after twenty minutes.",
+    "notes": "The blower still sounds strong. Airflow returns after the system sits off.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Freeze control inputs",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Core probe reads 65 °C with visible evaporator frost and compressor still requested. Unplugging it sends reading to −40 °C."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Air intake screen",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No leaves cover the cowl screen."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Thermistor check",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "At room temperature the disconnected probe reads 9 Ω, specified 2.2–2.8 kΩ."
+      }
+    ],
+    "correct": {
+      "cause": "Evaporator thermistor shorted internally",
+      "repair": "Replace the evaporator temperature probe"
+    },
+    "alternatives": [
+      {
+        "cause": "Blower motor overheating",
+        "repair": "Replace the cabin blower motor"
+      },
+      {
+        "cause": "Blocked pollen filter",
+        "repair": "Fit a new cabin air filter"
+      },
+      {
+        "cause": "Heater control valve leaking",
+        "repair": "Renew the heater valve"
+      }
+    ],
+    "explanation": "The falsely hot reading keeps the compressor running below freezing. Ice forms on the evaporator and blocks airflow until it melts."
+  },
+  {
+    "id": "condenser-pin",
+    "vehicle": {
+      "year": 2016,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 105000,
+    "complaint": "A recharge restored cooling for two days and now it's blowing warm again.",
+    "notes": "Approved leak tracer is present from the previous visit.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Vent positions",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "All dash vents are fully open."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Static refrigerant pressure",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "After equalizing at 25 °C, both sides show 0.6 bar gauge, well below the expected 5–6 bar."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Leak tracer inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Fresh dye emerges at a stone pit in a condenser tube. No other tracer shows."
+      }
+    ],
+    "correct": {
+      "cause": "Stone puncture in condenser tube",
+      "repair": "Replace the condenser and restore specified charge"
+    },
+    "alternatives": [
+      {
+        "cause": "Leaking compressor shaft seal",
+        "repair": "Service the compressor seal"
+      },
+      {
+        "cause": "Leaking service port",
+        "repair": "Renew the service valve core"
+      },
+      {
+        "cause": "Refrigerant pressure sensor offset",
+        "repair": "Replace the refrigerant pressure sensor"
+      }
+    ],
+    "explanation": "A very low equalized pressure supports refrigerant loss. Fresh tracer starts inside the impact mark, locating the leak at the condenser tube."
+  },
+  {
+    "id": "clutch-coil",
+    "vehicle": {
+      "year": 2021,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 46085,
+    "complaint": "The A/C button lights normally but the compressor never clicks on.",
+    "notes": "Belt-driven compressor with an electromagnetic clutch fitted.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "A/C authorization",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Pressure is 6 bar at rest. Compressor command is ON with no inhibits."
+      },
+      {
+        "id": "2",
+        "view": "Under Vehicle",
+        "label": "Clutch electrical test",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Plug supplies 13.5 V under load. Isolated winding reads OL, spec 3–5 Ω."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Grille shutters",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Shutters open smoothly."
+      }
+    ],
+    "correct": {
+      "cause": "Open compressor clutch winding",
+      "repair": "Renew the compressor clutch coil"
+    },
+    "alternatives": [
+      {
+        "cause": "Low refrigerant pressure",
+        "repair": "Repair the leak and recharge the system"
+      },
+      {
+        "cause": "Excess clutch air gap",
+        "repair": "Set clutch clearance to spec"
+      },
+      {
+        "cause": "Failed compressor relay",
+        "repair": "Replace the A/C relay"
+      }
+    ],
+    "explanation": "A working feed can carry the clutch load during a valid request. The open winding cannot generate a magnetic field to pull in the hub."
+  },
+  {
+    "id": "heater-valve",
+    "vehicle": {
+      "year": 2019,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 66500,
+    "complaint": "I get cold air from the heater even on full hot.",
+    "notes": "This model uses a cable-operated valve in the heater supply hose.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Heater circuit temperatures",
+        "toolID": "infrared",
+        "productive": true,
+        "finding": "Supply reaches 88 °C before the valve but remains 23 °C immediately after it."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Heater outlets",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Floor vents are unobstructed."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Valve operation",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Cable reaches both stops. On the removed valve, the internal shutter remains fixed across the port."
+      }
+    ],
+    "correct": {
+      "cause": "Heater shutoff valve seized closed",
+      "repair": "Renew the heater supply valve"
+    },
+    "alternatives": [
+      {
+        "cause": "Cable housing out of position",
+        "repair": "Secure and adjust the temperature cable"
+      },
+      {
+        "cause": "Thermostat stuck open",
+        "repair": "Replace the engine thermostat"
+      },
+      {
+        "cause": "Heater core restricted",
+        "repair": "Restore heater core flow"
+      }
+    ],
+    "explanation": "The cable moves the lever fully, but the valve still blocks the hot coolant upstream of the core. The internal shutter stays closed despite lever movement."
+  },
+  {
+    "id": "mode-cable",
+    "vehicle": {
+      "year": 2015,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 167805,
+    "complaint": "The vent knob won't move past the dash symbol. Air never reaches the floor.",
+    "notes": "Manual climate panel was removed during stereo work.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Selector cable stroke",
+        "toolID": "gauge",
+        "productive": true,
+        "finding": "Output travel is only 3 mm against 26 mm specified. Disconnected knob and flap both move fully."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Control routing",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The cable sheath folds sharply behind the radio cage. Inner wire binds at that bend."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Fresh air inlet",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Inlet seal sits flat."
+      }
+    ],
+    "correct": {
+      "cause": "Kinked air distribution control cable",
+      "repair": "Replace and reroute the mode cable"
+    },
+    "alternatives": [
+      {
+        "cause": "Jammed distribution flap",
+        "repair": "Renew the mode door assembly"
+      },
+      {
+        "cause": "Cracked selector knob",
+        "repair": "Replace the control knob"
+      },
+      {
+        "cause": "Detached floor duct",
+        "repair": "Reconnect the lower air duct"
+      }
+    ],
+    "explanation": "Both end components move normally when separated. The kink reduces cable travel, keeping the door at the dash position."
+  },
+  {
+    "id": "blower-wheel",
+    "vehicle": {
+      "year": 2022,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 52848,
+    "complaint": "The fan sounds fast but barely any air comes out at any vent.",
+    "notes": "Airflow is equally low in fresh air and recirculation modes.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Cowl weatherstrip",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Weatherstrip is seated."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Blower voltage",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "High speed selected, 13.6 V across the running motor against 13.7 V system voltage."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Blower assembly",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "On the isolated assembly the cracked plastic hub turns freely around the shaft."
+      }
+    ],
+    "correct": {
+      "cause": "Blower wheel slipping on motor shaft",
+      "repair": "Replace the blower cage and retainer"
+    },
+    "alternatives": [
+      {
+        "cause": "Clogged intake filter",
+        "repair": "Replace the cabin filter"
+      },
+      {
+        "cause": "Low blower supply voltage",
+        "repair": "Repair the motor feed circuit"
+      },
+      {
+        "cause": "Mode door stuck shut",
+        "repair": "Service the air distribution flap"
+      }
+    ],
+    "explanation": "Full voltage reaches the motor. A cracked hub lets the shaft turn without driving the fan cage at the same speed, reducing air delivery in every mode."
+  },
+  {
+    "id": "climate-panel",
+    "vehicle": {
+      "year": 2020,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 75084,
+    "complaint": "The A/C lamp no longer lights when I press the button.",
+    "notes": "The other climate buttons still respond. Blower operates on all settings.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Climate panel inputs",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "A/C input stays RELEASED when pressed. Neighboring buttons change status normally."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Drive belt check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Belt is properly aligned."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Switch continuity",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "The isolated pushbutton reads OL at rest and pressed. Pressed spec is less than 2 Ω."
+      }
+    ],
+    "correct": {
+      "cause": "Worn A/C pushbutton contacts",
+      "repair": "Renew the A/C button switch insert"
+    },
+    "alternatives": [
+      {
+        "cause": "Failed compressor clutch",
+        "repair": "Replace the compressor clutch"
+      },
+      {
+        "cause": "Blown panel power fuse",
+        "repair": "Restore climate panel power"
+      },
+      {
+        "cause": "Low refrigerant charge",
+        "repair": "Locate the leak and recharge the system"
+      }
+    ],
+    "explanation": "The cooling request never starts at the switch. Its contacts remain open under direct actuation, before the controller can evaluate pressure or clutch operation."
+  },
+  {
+    "id": "sun-probe",
+    "vehicle": {
+      "year": 2018,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 60712,
+    "complaint": "Auto climate is comfortable in shade but doesn't cool enough in direct sun.",
+    "notes": "Problem started after refinishing the dashboard.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Windshield base view",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Refinishing paint covers the dash sensor's removable optical dome."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Solar load signal",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Under fixed test lighting, value is 5 W/m² covered and 710 W/m² with dome removed. Expected 680–740 W/m²."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Rear air outlets",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Rear vanes adjust freely."
+      }
+    ],
+    "correct": {
+      "cause": "Opaque coating over sunlight sensor lens",
+      "repair": "Install a clear replacement solar sensor lens"
+    },
+    "alternatives": [
+      {
+        "cause": "Failed solar photodiode",
+        "repair": "Renew the sunlight sensor element"
+      },
+      {
+        "cause": "Weak compressor output",
+        "repair": "Restore refrigerant compressor capacity"
+      },
+      {
+        "cause": "Cabin sensor reading low",
+        "repair": "Replace the cabin temperature probe"
+      }
+    ],
+    "explanation": "The photodiode responds under identical light as soon as the cover comes off. The coating blocks the solar input needed for extra cooling."
+  },
+  {
+    "id": "coolant-circulator",
+    "vehicle": {
+      "year": 2020,
+      "line": "utility",
+      "trim": "Hybrid"
+    },
+    "mileage": 51492,
+    "complaint": "Heat disappears at stops when the gasoline engine shuts off.",
+    "notes": "Warm air returns as soon as the engine restarts. Separate heater circulation pump fitted.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Heater pump command",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Engine stopped, heater pump requested at 80%. Feedback stays at zero with a locked rotor fault."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Low-voltage pump test",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Supply holds 13.6 V. Current reaches the 7 A stall threshold against 1.5–2.5 A normal."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Vent selection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Air flows from the selected outlets."
+      }
+    ],
+    "correct": {
+      "cause": "Seized cabin coolant circulation pump",
+      "repair": "Renew the auxiliary heater pump"
+    },
+    "alternatives": [
+      {
+        "cause": "Sticking temperature blend door",
+        "repair": "Replace the heater blend actuator"
+      },
+      {
+        "cause": "Weak main coolant thermostat",
+        "repair": "Install a new engine thermostat"
+      },
+      {
+        "cause": "Open pump power feed",
+        "repair": "Repair the circulation pump supply"
+      }
+    ],
+    "explanation": "The main pump provides heat with the engine running. The auxiliary unit draws stall current while powered but cannot move coolant during electric operation."
+  },
+  {
+    "id": "evaporator-mat",
+    "vehicle": {
+      "year": 2015,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 151041,
+    "complaint": "The airflow is weak even with the filter removed for inspection.",
+    "notes": "The car ran without a cabin filter for several months.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Air box pressure survey",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "With compressor off and core dry, pressure loss across the evaporator is 285 Pa, limit 60 Pa at test speed."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Cowl inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Water drains freely from the cowl."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Core inspection port",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "A dense lint layer covers nearly the entire inlet side of the evaporator."
+      }
+    ],
+    "correct": {
+      "cause": "Lint mat blocking evaporator fins",
+      "repair": "Clean the evaporator face and restore filtration"
+    },
+    "alternatives": [
+      {
+        "cause": "Damaged blower blades",
+        "repair": "Replace the blower cage"
+      },
+      {
+        "cause": "Mode control cable binding",
+        "repair": "Renew the mode cable"
+      },
+      {
+        "cause": "Collapsed intake duct",
+        "repair": "Renew the fresh air duct"
+      }
+    ],
+    "explanation": "Most of the available blower pressure is lost across a dry evaporator. The visible lint layer accounts for the restriction even with cooling off."
+  },
+  {
+    "id": "expansion-bulb",
+    "vehicle": {
+      "year": 2024,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 19940,
+    "complaint": "The compressor cycles strangely and the suction line ices near the engine.",
+    "notes": "A replacement expansion valve uses a separate sensing bulb.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Recirculation inlet",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Trim is clear of the opening."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "A/C service data",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Recorded suction superheat falls to 1 °C against 6–10 °C expected. Charge by weight was verified."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Metering valve inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The sensing bulb hangs in warm air beside its empty clamp. Returning it to the tube restores 8 °C superheat."
+      }
+    ],
+    "correct": {
+      "cause": "Expansion valve bulb detached from outlet tube",
+      "repair": "Clamp and insulate the bulb on its specified seat"
+    },
+    "alternatives": [
+      {
+        "cause": "Insufficient refrigerant charge",
+        "repair": "Correct the refrigerant charge"
+      },
+      {
+        "cause": "Restricted liquid line",
+        "repair": "Replace the blocked liquid line"
+      },
+      {
+        "cause": "Weak compressor discharge",
+        "repair": "Renew the compressor assembly"
+      }
+    ],
+    "explanation": "The loose bulb senses warm air instead of evaporator outlet temperature. It opens the valve too far, reducing superheat and letting refrigerant remain liquid too far downstream."
+  },
+  {
+    "id": "vent-vac",
+    "vehicle": {
+      "year": 2017,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 126846,
+    "complaint": "Air switches from my face to the windshield whenever I climb a hill.",
+    "notes": "Vacuum-operated vent doors return to normal as soon as I lift off.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Vacuum storage test",
+        "toolID": "pressure_gauge",
+        "productive": true,
+        "finding": "Reservoir alone drops from 18 to 2 inHg in ten seconds. Hose and check valve hold 18 inHg separately."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Storage vessel seam",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "A split runs from the hose neck into the plastic reservoir wall."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Vent selector knob",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Knob pointer is correctly indexed."
+      }
+    ],
+    "correct": {
+      "cause": "Cracked climate vacuum reservoir",
+      "repair": "Replace the dash vacuum reservoir"
+    },
+    "alternatives": [
+      {
+        "cause": "Leaking mode door diaphragm",
+        "repair": "Renew the dash mode actuator"
+      },
+      {
+        "cause": "Failed engine vacuum check valve",
+        "repair": "Install a new one-way valve"
+      },
+      {
+        "cause": "Disconnected selector hose",
+        "repair": "Reconnect the selector vacuum line"
+      }
+    ],
+    "explanation": "The reservoir should supply vacuum when manifold vacuum falls under load. Its isolated pressure loss and visible split explain the default defrost position."
+  },
+  {
+    "id": "lamp-relay",
+    "vehicle": {
+      "year": 2024,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 20532,
+    "complaint": "The headlights stay on even after I lock up and walk away.",
+    "notes": "Lights remain on well beyond the programmed exit delay.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Lamp control data",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Switch reads OFF, timer expired and low beam output commanded OFF."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Relay contact test",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Removed relay's normally open contacts measure 0.1 Ω with no power applied. Expected OL."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Headlamp lenses",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both lenses are clear."
+      }
+    ],
+    "correct": {
+      "cause": "Low beam relay contacts welded closed",
+      "repair": "Install a new low beam relay"
+    },
+    "alternatives": [
+      {
+        "cause": "Faulty headlamp switch",
+        "repair": "Replace the dash lamp switch"
+      },
+      {
+        "cause": "Extended exit delay setting",
+        "repair": "Reprogram the courtesy light timer"
+      },
+      {
+        "cause": "Relay control wire grounded",
+        "repair": "Repair the relay command lead"
+      }
+    ],
+    "explanation": "The controller has ended the lighting request. The removed relay still conducts without coil power, keeping both lights fed after shutdown."
+  },
+  {
+    "id": "reverse-plunger",
+    "vehicle": {
+      "year": 2016,
+      "line": "car",
+      "trim": "Sport"
+    },
+    "mileage": 132950,
+    "complaint": "Neither white reversing lamp comes on anymore.",
+    "notes": "Manual gearbox with a threaded two-pin switch. Both lamps pass output testing.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Lamp housings",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both seals are dry."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Reverse input",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Input stays OFF with reverse selected. Controller operates both lamps during output test."
+      },
+      {
+        "id": "3",
+        "view": "Under Vehicle",
+        "label": "Removed switch test",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Contacts measure OL with plunger pressed fully. Closed limit is 0.5 Ω."
+      }
+    ],
+    "correct": {
+      "cause": "Open reverse switch contacts",
+      "repair": "Renew the gearbox reverse switch"
+    },
+    "alternatives": [
+      {
+        "cause": "Damaged lamp ground",
+        "repair": "Restore the rear lamp ground"
+      },
+      {
+        "cause": "Worn gear selector cam",
+        "repair": "Renew the reverse selector cam"
+      },
+      {
+        "cause": "Faulty rear lamp controller",
+        "repair": "Replace the rear lighting module"
+      }
+    ],
+    "explanation": "The output test proves both lamps can light. The removed switch stays open even at full stroke, independent of the shift mechanism."
+  },
+  {
+    "id": "lamp-auto",
+    "vehicle": {
+      "year": 2021,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 37810,
+    "complaint": "My automatic lights come on at noon and never go off while driving.",
+    "notes": "Manual control works. Daylight sensor has a separate two-wire output.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Automatic light input",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Switch reads AUTO. Sensor reads DARK, then DAY with the specified test resistor connected at its plug."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Windshield condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Glass is clear above the sensor."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Isolated sensor check",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Sensor measures 1 Ω in both test conditions. Daylight spec is 1.5–2.5 kΩ and darkness spec is 150–300 Ω."
+      }
+    ],
+    "correct": {
+      "cause": "Dusk sensor shorted internally",
+      "repair": "Replace the automatic lighting sensor"
+    },
+    "alternatives": [
+      {
+        "cause": "Dash sensor cover obstructed",
+        "repair": "Renew the optical cover"
+      },
+      {
+        "cause": "Ambient signal wire grounded",
+        "repair": "Repair the signal lead"
+      },
+      {
+        "cause": "Headlight switch stuck on",
+        "repair": "Replace the headlamp control switch"
+      }
+    ],
+    "explanation": "The circuit returns to daylight with a test load. The isolated sensor stays near zero resistance in both light conditions, holding the input at the dark end of its range."
+  },
+  {
+    "id": "washer-pump",
+    "vehicle": {
+      "year": 2022,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 66472,
+    "complaint": "The wipers move when I ask for a wash but no liquid comes out.",
+    "notes": "Reservoir is full of liquid washer fluid. No pump sound.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Vehicle",
+        "label": "Pump connector test",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "During a wash request the connector supplies 12.3 V across a rated test load."
+      },
+      {
+        "id": "2",
+        "view": "Under Vehicle",
+        "label": "Removed pump inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The impeller is jammed against its swollen housing with both hoses removed."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Wiper speed control",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "All selector detents engage."
+      }
+    ],
+    "correct": {
+      "cause": "Washer pump impeller seized",
+      "repair": "Renew the windshield washer pump"
+    },
+    "alternatives": [
+      {
+        "cause": "Failed stalk contacts",
+        "repair": "Replace the wash switch"
+      },
+      {
+        "cause": "Open pump ground",
+        "repair": "Restore the pump ground wire"
+      },
+      {
+        "cause": "Blocked delivery line",
+        "repair": "Clear the washer supply tube"
+      }
+    ],
+    "explanation": "The pump has a working supply and ground but its impeller cannot turn. A blockage in the delivery tube would still allow the pump to run."
+  },
+  {
+    "id": "wiper-high",
+    "vehicle": {
+      "year": 2016,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 83720,
+    "complaint": "The wipers work on low but stop moving when I select high.",
+    "notes": "Two-speed motor has separate low and high speed terminals.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Blade alignment",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both blades rest on their marks."
+      },
+      {
+        "id": "2",
+        "view": "Under Hood",
+        "label": "Speed feed tests",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "High terminal supplies 13.1 V under test load. Isolated high brush circuit reads OL while low measures 1.3 Ω."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Motor end cover",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The high brush braid has parted at its crimp. The low brush lead is intact."
+      }
+    ],
+    "correct": {
+      "cause": "Broken high-speed brush lead",
+      "repair": "Replace the two-speed wiper motor"
+    },
+    "alternatives": [
+      {
+        "cause": "Open high-speed relay contacts",
+        "repair": "Renew the high-speed relay"
+      },
+      {
+        "cause": "Worn speed selector contacts",
+        "repair": "Replace the column switch"
+      },
+      {
+        "cause": "Binding wiper pivots",
+        "repair": "Overhaul the pivot linkage"
+      }
+    ],
+    "explanation": "The high terminal receives the correct supply. A broken brush connection leaves only the low-speed motor circuit intact."
+  },
+  {
+    "id": "fold-mirror",
+    "vehicle": {
+      "year": 2023,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 44040,
+    "complaint": "My passenger mirror clicks repeatedly but won't fold against the door.",
+    "notes": "Glass adjustment and heating still work.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Fold motor supply",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Fold and unfold give opposite polarity at 12.4 V under load."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Door trim",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No clips are loose around the switch panel."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Mirror pivot inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The pivot moves freely by hand with drive removed. Motor turns, but five teeth are missing from the output sector."
+      }
+    ],
+    "correct": {
+      "cause": "Stripped teeth on mirror folding gear",
+      "repair": "Install the folding drive gear kit"
+    },
+    "alternatives": [
+      {
+        "cause": "Weak mirror motor feed",
+        "repair": "Restore the folding motor supply"
+      },
+      {
+        "cause": "Seized mirror pivot",
+        "repair": "Overhaul the mirror hinge"
+      },
+      {
+        "cause": "Faulty door fold button",
+        "repair": "Replace the mirror control switch"
+      }
+    ],
+    "explanation": "The motor receives both commands and rotates freely. The missing teeth interrupt torque transfer at the same point in every cycle."
+  },
+  {
+    "id": "window-spool",
+    "vehicle": {
+      "year": 2023,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 24939,
+    "complaint": "The rear window dropped a few inches with a crunch and won't go up.",
+    "notes": "The motor still makes noise on either button.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Rear window requests",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Both directions register. Motor current rises to the stall limit in less than a second."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Door service opening",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "With glass supported, the motor drives normally off the regulator. Cable loops jam the drum and both clamps are tight."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Fuse panel cover",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Cover lock is intact."
+      }
+    ],
+    "correct": {
+      "cause": "Regulator cable tangled on its drum",
+      "repair": "Install a new cable regulator assembly"
+    },
+    "alternatives": [
+      {
+        "cause": "Weak window motor",
+        "repair": "Renew the window motor"
+      },
+      {
+        "cause": "Glass loose in lower clamps",
+        "repair": "Refit the glass in its carrier"
+      },
+      {
+        "cause": "Up command missing",
+        "repair": "Repair the rear window switch"
+      }
+    ],
+    "explanation": "Both buttons drive a working motor. The guide cable has wound across itself, locking the lift mechanism while the glass remains clamped."
+  },
+  {
+    "id": "lock-clutch",
+    "vehicle": {
+      "year": 2020,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 81846,
+    "complaint": "The driver's door buzzes but won't lock with the remote. The key still works.",
+    "notes": "Other doors follow both remote commands.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Door release lever",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Trim around lever has normal clearance."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Lock motor voltage",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Connector reads a full 12 V pulse in each direction under load."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Actuator linkage",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Rod operates the latch freely. The powered input hub spins inside a stationary clutch output even with linkage detached."
+      }
+    ],
+    "correct": {
+      "cause": "Door lock actuator clutch slipping",
+      "repair": "Renew the electric lock actuator"
+    },
+    "alternatives": [
+      {
+        "cause": "Bent lock linkage",
+        "repair": "Install a new latch rod"
+      },
+      {
+        "cause": "Failed remote transmitter",
+        "repair": "Replace the remote control"
+      },
+      {
+        "cause": "Low actuator supply voltage",
+        "repair": "Repair the lock power feed"
+      }
+    ],
+    "explanation": "The latch moves manually and the motor receives full voltage. Rotation stops at the slipping clutch, leaving the output arm stationary."
+  },
+  {
+    "id": "power-slide",
+    "vehicle": {
+      "year": 2023,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 33831,
+    "complaint": "My power sliding door opens manually but just hums on the button.",
+    "notes": "Both the remote and overhead switch give the same result.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Door drive status",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Unlatch confirmed. Motor speed reaches 980 rpm but the carriage position stays fixed."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Door lock switch",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Power door lock operates normally."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Track inspection",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The two frayed ends of the drive belt lie beside the pulley. Carriage rolls freely."
+      }
+    ],
+    "correct": {
+      "cause": "Broken sliding door drive belt",
+      "repair": "Install the sliding door drive belt kit"
+    },
+    "alternatives": [
+      {
+        "cause": "Binding center roller",
+        "repair": "Replace the door's center guide roller"
+      },
+      {
+        "cause": "Failed sliding door motor",
+        "repair": "Replace the powered door motor"
+      },
+      {
+        "cause": "Failed latch release actuator",
+        "repair": "Renew the sliding door release unit"
+      }
+    ],
+    "explanation": "The latch releases and motor speed registers. A broken belt separates the turning pulley from the carriage, so the door stays still."
+  },
+  {
+    "id": "seat-height",
+    "vehicle": {
+      "year": 2022,
+      "line": "utility",
+      "trim": "Touring"
+    },
+    "mileage": 68040,
+    "complaint": "The front of my seat rises but the rear edge stays low and clicks.",
+    "notes": "Power seat has separate front and rear lift drives.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Seat control events",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Rear UP command recognized with motor speed detected. Height reading stays fixed."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Height mechanism",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "The rear lift sector has a split across three teeth where the pinion slips. Unloaded pivot links move freely."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Battery mounting",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Hold-down is secure."
+      }
+    ],
+    "correct": {
+      "cause": "Cracked rear seat lift gear sector",
+      "repair": "Renew the rear seat height gearbox"
+    },
+    "alternatives": [
+      {
+        "cause": "Worn lift control switch",
+        "repair": "Install a new seat adjustment switch"
+      },
+      {
+        "cause": "Low seat motor voltage",
+        "repair": "Repair the height motor power supply"
+      },
+      {
+        "cause": "Jammed rear lift linkage",
+        "repair": "Renew the rear seat pivot links"
+      }
+    ],
+    "explanation": "The controller accepts the request and the motor turns. The damaged gear section skips under drive and never rotates the rear lift arm."
+  },
+  {
+    "id": "nozzle-heater",
+    "vehicle": {
+      "year": 2021,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 75960,
+    "complaint": "Only one washer jet freezes on frosty mornings. Both spray fine indoors.",
+    "notes": "Both hood nozzles have dedicated low-voltage heaters.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Nozzle temperatures",
+        "toolID": "infrared",
+        "productive": true,
+        "finding": "After two minutes of heating, left rises to 16 °C and right remains at −4 °C."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Column controls",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Stalk returns to rest normally."
+      },
+      {
+        "id": "3",
+        "view": "Under Hood",
+        "label": "Right heater circuit",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Feed sustains 12.4 V under load. Isolated heater measures OL against 20–28 Ω specified."
+      }
+    ],
+    "correct": {
+      "cause": "Open right washer nozzle heater",
+      "repair": "Fit a new heated right washer nozzle"
+    },
+    "alternatives": [
+      {
+        "cause": "Failed washer heater relay",
+        "repair": "Renew the nozzle heating relay"
+      },
+      {
+        "cause": "Obstructed right washer hose",
+        "repair": "Clear the right feed hose"
+      },
+      {
+        "cause": "Low washer pump pressure",
+        "repair": "Replace the washer pump"
+      }
+    ],
+    "explanation": "The left nozzle warms with the same command. An open element prevents the right jet from melting local ice even with supply voltage present."
+  },
+  {
+    "id": "audio-antenna",
+    "vehicle": {
+      "year": 2019,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 58996,
+    "complaint": "The radio finds only one FM station in town, but music from my phone sounds fine.",
+    "notes": "The headliner was replaced last month. This model uses a passive roof mast.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Antenna cable continuity",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Disconnected center pins read OL end to end. Shield continuity is 0.2 Ω."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Tuner signal monitor",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "A temporary lead from the same aerial raises signal strength from 12 to 61 dBµV."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Speaker grilles",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both dash grilles sit flush."
+      }
+    ],
+    "correct": {
+      "cause": "Open center conductor in the antenna cable",
+      "repair": "Fit a new radio antenna lead"
+    },
+    "alternatives": [
+      {
+        "cause": "Damaged roof mast winding",
+        "repair": "Renew the roof antenna mast"
+      },
+      {
+        "cause": "Defective tuner input",
+        "repair": "Replace the radio tuner module"
+      },
+      {
+        "cause": "Corroded antenna base ground",
+        "repair": "Clean and reseat the roof base"
+      }
+    ],
+    "explanation": "A temporary lead restores reception using the same mast and tuner. The isolated cable should conduct from center pin to center pin."
+  },
+  {
+    "id": "display-backlight",
+    "vehicle": {
+      "year": 2016,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 162610,
+    "complaint": "At night half the speedometer stays dark even with the brightness turned up.",
+    "notes": "The needle still moves and the warning lights work.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Lighting fuse box",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No heat damage around the fuse holders."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Illumination request",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Brightness command follows the wheel from 10% to 100%."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Cluster lamp test",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "On a service fixture the dark half switches sides when the two identical light strips are exchanged."
+      }
+    ],
+    "correct": {
+      "cause": "Open left instrument illumination LED strip",
+      "repair": "Fit a new left instrument light strip"
+    },
+    "alternatives": [
+      {
+        "cause": "Faulty dimmer input",
+        "repair": "Renew the brightness control wheel"
+      },
+      {
+        "cause": "Cluster lighting driver failure",
+        "repair": "Replace the lighting driver board"
+      },
+      {
+        "cause": "Loose cluster ribbon cable",
+        "repair": "Reseat the display ribbon connector"
+      }
+    ],
+    "explanation": "The fault follows the removable strip to a working output. The common brightness request reaches the cluster correctly."
+  },
+  {
+    "id": "usb-charge",
+    "vehicle": {
+      "year": 2016,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 113510,
+    "complaint": "Neither rear USB port will charge a phone. The front ports still work.",
+    "notes": "Rear armrest uses a separate 5 V charging unit with two USB-A outlets.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Outlet voltage",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Both ports supply 0 V to a verified USB test load that reads 5.1 V at the front."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Rear door seals",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Weatherstrips are seated with no water tracks."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Module input",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "A test load across the module supply and return holds 12.5 V with accessories on."
+      }
+    ],
+    "correct": {
+      "cause": "Failed rear USB voltage converter",
+      "repair": "Renew the rear dual charging module"
+    },
+    "alternatives": [
+      {
+        "cause": "Open accessory fuse",
+        "repair": "Renew the rear accessory fuse"
+      },
+      {
+        "cause": "Loose armrest ground",
+        "repair": "Restore the console ground joint"
+      },
+      {
+        "cause": "Damaged phone cable",
+        "repair": "Replace the phone charging cable"
+      }
+    ],
+    "explanation": "The converter receives full power through its own ground. Zero output on both ports with a known load isolates the common step-down stage."
+  },
+  {
+    "id": "hazard-switch",
+    "vehicle": {
+      "year": 2020,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 99342,
+    "complaint": "All four signal lights keep flashing after I release the hazard button.",
+    "notes": "The vehicle is stationary with the alarm disarmed.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Body control inputs",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Hazard input stays active with stalk neutral and panic inactive. Unplugging the button clears the input."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Button resistance",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Released switch measures 0.3 Ω across contacts specified open at rest."
+      },
+      {
+        "id": "3",
+        "view": "Exterior",
+        "label": "Lamp housings",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No water is visible behind the lenses."
+      }
+    ],
+    "correct": {
+      "cause": "Hazard pushbutton contacts stuck closed",
+      "repair": "Replace the hazard button assembly"
+    },
+    "alternatives": [
+      {
+        "cause": "Turn signal stalk shorted",
+        "repair": "Renew the turn signal stalk"
+      },
+      {
+        "cause": "Alarm controller sending a panic request",
+        "repair": "Replace the alarm control unit"
+      },
+      {
+        "cause": "Hazard request wire grounded",
+        "repair": "Repair the switch signal wire"
+      }
+    ],
+    "explanation": "The request disappears as soon as the switch is disconnected. Its released contacts still conduct, which explains the constant request."
+  },
+  {
+    "id": "fog-switch",
+    "vehicle": {
+      "year": 2019,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 110978,
+    "complaint": "Both front fog lamps quit, but the low beams still work.",
+    "notes": "Fog indicator stays dark with the switch on. Rear fog lamp works.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Driver Seat",
+        "label": "Body lighting test",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Both lamps light on command. Front fog request stays OFF in either rocker position."
+      },
+      {
+        "id": "2",
+        "view": "Exterior",
+        "label": "Bumper trim",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Both lamp bezels are clipped in securely."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Switch contact test",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "The isolated rocker reads OL when pressed. Closed contact limit is 1 Ω."
+      }
+    ],
+    "correct": {
+      "cause": "Front fog rocker contacts fail to close",
+      "repair": "Install a new front fog rocker"
+    },
+    "alternatives": [
+      {
+        "cause": "Fog relay coil open",
+        "repair": "Fit a new fog lamp relay"
+      },
+      {
+        "cause": "Open lamp ground splice",
+        "repair": "Repair the common lamp ground"
+      },
+      {
+        "cause": "Blown fog lamp fuse",
+        "repair": "Replace the fog lamp supply fuse"
+      }
+    ],
+    "explanation": "The controller can light both lamps independently of the rocker. The isolated switch never closes its request circuit."
+  },
+  {
+    "id": "seat-cooling",
+    "vehicle": {
+      "year": 2016,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 170230,
+    "complaint": "Only the seatback feels cool when I switch on the driver seat ventilation.",
+    "notes": "The cushion and backrest have separate fans. Seat heating works.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Under Hood",
+        "label": "Battery condition",
+        "toolID": "multimeter",
+        "productive": false,
+        "finding": "Resting voltage is 12.6 V."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Seat control data",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "Both fans requested at high speed. Cushion reports zero rpm and locked-rotor current."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Cushion air path",
+        "toolID": "flashlight",
+        "productive": true,
+        "finding": "Filter is clear and duct attached. With power isolated the unobstructed impeller cannot turn by hand."
+      }
+    ],
+    "correct": {
+      "cause": "Seized cushion ventilation blower",
+      "repair": "Renew the cushion fan assembly"
+    },
+    "alternatives": [
+      {
+        "cause": "Clogged cushion air filter",
+        "repair": "Replace the cushion intake filter"
+      },
+      {
+        "cause": "Detached ventilation duct",
+        "repair": "Refit the cushion air duct"
+      },
+      {
+        "cause": "Faulty seat cooling switch",
+        "repair": "Renew the ventilation keypad"
+      }
+    ],
+    "explanation": "A valid request and locked-rotor current point to a stalled blower. The stiff shaft confirms a mechanical jam inside the motor."
+  },
+  {
+    "id": "park-sound",
+    "vehicle": {
+      "year": 2022,
+      "line": "car",
+      "trim": "Touring"
+    },
+    "mileage": 47392,
+    "complaint": "The reverse display shows the wall getting closer but I no longer hear the parking beeps.",
+    "notes": "Rear warnings use a dedicated two-wire sounder. Alert volume is at maximum.",
+    "inspections": [
+      {
+        "id": "1",
+        "view": "Exterior",
+        "label": "Rear target check",
+        "toolID": "scan_tool",
+        "productive": true,
+        "finding": "All sensors report the test board at 0.5 m. Audible alert command is active."
+      },
+      {
+        "id": "2",
+        "view": "Driver Seat",
+        "label": "Buzzer circuit",
+        "toolID": "multimeter",
+        "productive": true,
+        "finding": "Harness delivers 12 V under load during the sound test. Disconnected buzzer reads OL against a 36–44 Ω specification."
+      },
+      {
+        "id": "3",
+        "view": "Driver Seat",
+        "label": "Radio settings",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Media balance is centered."
+      }
+    ],
+    "correct": {
+      "cause": "Open parking buzzer winding",
+      "repair": "Install a replacement parking sounder"
+    },
+    "alternatives": [
+      {
+        "cause": "Failed rear distance sensor",
+        "repair": "Renew the rear center sensor"
+      },
+      {
+        "cause": "Open buzzer supply lead",
+        "repair": "Repair the sounder harness"
+      },
+      {
+        "cause": "Failed parking module output",
+        "repair": "Replace the parking controller"
+      }
+    ],
+    "explanation": "The module sends a valid alert and the harness carries it under load. An open winding prevents the sounder from responding."
+  }
+]

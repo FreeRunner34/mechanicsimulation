@@ -9,7 +9,7 @@
       "internalID" : "MMPROUNLOCK001",
       "localizations" : [
         {
-          "description" : "Permanently unlock Technician through Diagnostic Specialist levels and Pro diagnostic content.",
+          "description" : "Unlock four advanced levels and 100 extra repairs at each of the six levels.",
           "displayName" : "MasterMechanic Pro Unlock",
           "locale" : "en_US"
         }
