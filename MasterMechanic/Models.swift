@@ -680,6 +680,47 @@ struct DiagnosticCase: Identifiable, Hashable, Codable {
     }
 }
 
+// One saved unfinished order per mode. A snapshot preserves the exact
+// shuffled choice/inspection order and the dealer-localized vehicle.
+struct RepairDraft: Identifiable, Codable, Equatable {
+    let id: UUID
+    let diagnosticCase: DiagnosticCase
+    let isReplay: Bool
+    let dealerFilter: String?
+    let specialtyFilter: DiagnosticSpecialty?
+    let search: String
+    let replayed: [String]
+    var bay: BayView
+    var toolID: String?
+    var revealed: Set<String> = []
+    var causeID: String?
+    var repairID: String?
+    var intakeRead = false
+    var savedAt = Date()
+
+    init(item: DiagnosticCase, replay: Bool, dealerFilter: String? = nil,
+         specialtyFilter: DiagnosticSpecialty? = nil, search: String = "", replayed: [String] = []) {
+        id = UUID()
+        diagnosticCase = item
+        isReplay = replay
+        self.dealerFilter = dealerFilter
+        self.specialtyFilter = specialtyFilter
+        self.search = search
+        self.replayed = replayed
+        bay = item.inspections.contains { $0.view == .underHood } ? .underHood : (item.inspections.first?.view ?? .underHood)
+    }
+
+    func canResume(isPro: Bool, catalog: [DiagnosticCase]) -> Bool {
+        guard let current = catalog.first(where: { $0.id == diagnosticCase.id }) else { return false }
+        return isPro || (!current.requiresPro && !diagnosticCase.requiresPro)
+    }
+
+    var readyToSubmit: Bool {
+        diagnosticCase.causes.contains { $0.id == causeID } &&
+        diagnosticCase.repairs.contains { $0.id == repairID }
+    }
+}
+
 struct ASEChoice: Identifiable, Hashable, Codable {
     let id: String
     let text: String

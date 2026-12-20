@@ -20,6 +20,9 @@ This is the running record of changes from December 19, 2026 onward, for future 
 - Added career statistics across 11 diagnostic specialties, including jobs completed, diagnostic accuracy and average score. All 600 Pro orders have stable ID-based specialty assignments; original cases use fault-text classification. New specialty filters and direct practice links use the existing library and Pro entitlement checks.
 - Added permanent in-game specialty certifications: solve five distinct career repairs per specialty with a score of 85+, plus a Multi-Specialty Master badge for five certifications. Replay results do not earn career certifications.
 
+- Added local repair-order autosaving with separate career and practice slots, a visible Resume card, Save & Exit, and explicit discard confirmation. Preserves the exact shuffled case, dealer, selected bay/tool, completed inspection findings, diagnosis/repair choices and read-intake state. Library replay filters and rotation are restored. Incomplete instrument readings must be recaptured; completed results remain saved.
+- Completed orders automatically clear their draft. Session IDs protect against duplicate scoring after a stale submit or recovery of a completed draft. Explicit local progress reset clears both autosaves; Pro access is rechecked before resuming.
+
 #### Improved
 - Grouped repeated original repairs while retaining individual examples and attempts in the repair-order library.
 - Prioritize unplayed repairs, then rotate least recently closed cases. Career rotation and per-order records survive the recent-history cap.
@@ -38,4 +41,6 @@ This is the running record of changes from December 19, 2026 onward, for future 
 
 - Wiring diagnostic expansion: added automated coverage for registry links, probe/mode/condition matching, and capture completion. Debug and Release simulator builds and native unit/StoreKit tests passed on [PR #3 CI](https://github.com/FreeRunner34/mechanicsimulation/actions/runs/50572391884); merged into main. Physical device verification remains.
 
-- Specialty statistics, certifications, intake and verification: added unit tests for persistence, replay exclusion, duplicate repair prevention, threshold rules, intake and pass/fail outcomes. Local catalog/project preflight passed. Native CI and device verification pending.
+- Specialty statistics, certifications, intake and verification: added unit tests for persistence, replay exclusion, duplicate repair prevention, threshold rules, intake and pass/fail outcomes. Local catalog/project preflight and native Debug/Release simulator builds, unit and StoreKit tests passed on [PR #4 CI](https://github.com/FreeRunner34/mechanicsimulation/actions/runs/50573111096); merged into main. Physical device verification remains.
+
+- Autosaving: added tests for exact state restoration, independent career/replay slots, entitlement checks, discard/reset, completion, stale callbacks, recovery after scoring, and duplicate prevention. Native CI and physical device verification pending.
