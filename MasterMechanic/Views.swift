@@ -164,6 +164,7 @@ struct CaseSessionView: View {
     @State private var showRO = true
     @State private var result:CaseResult?
     @State private var activeInstrument: Inspection?
+    @State private var activeWiring: Inspection?
 
     var body: some View {
         ScrollView {
@@ -181,13 +182,20 @@ struct CaseSessionView: View {
                 let visible = diagnosticCase.inspections.filter { $0.view == bay }
                 if visible.isEmpty { Text("No available tests from this view.").foregroundStyle(.secondary).frame(maxWidth:.infinity).padding(35).background(panel).clipShape(RoundedRectangle(cornerRadius:16)) }
                 ForEach(visible) { item in
+                    let wiring = WiringLabCatalog.lab(caseID: diagnosticCase.id, inspection: item)
+                    VStack(alignment: .leading, spacing: 7) {
                     Button { run(item) } label: {
                         VStack(alignment:.leading,spacing:8) {
                             HStack { Text(item.label).font(.headline).foregroundStyle(.white); Spacer(); if revealed.contains(item.id) { Image(systemName:item.productive ? "checkmark.seal.fill":"minus.circle.fill").foregroundStyle(item.productive ? accent:Color.secondary) } }
                             if revealed.contains(item.id) { Text(item.finding).font(.subheadline).foregroundStyle(.white.opacity(0.78)).multilineTextAlignment(.leading) }
-                            else { Text(toolID == item.toolID ? (item.interactive != nil ? "Open interactive instrument" : "Run test") : "Select \(toolName(item.toolID))").font(.caption).foregroundStyle(toolID == item.toolID ? accent:Color.secondary) }
+                            else { Text(toolID == item.toolID ? (wiring != nil ? "Open wiring diagram" : (item.interactive != nil ? "Open interactive instrument" : "Run test")) : "Select \(toolName(item.toolID))").font(.caption).foregroundStyle(toolID == item.toolID ? accent:Color.secondary) }
                         }.padding(14).background(panel).clipShape(RoundedRectangle(cornerRadius:15))
                     }.buttonStyle(.plain)
+                    if wiring != nil, !revealed.contains(item.id), toolID == item.toolID, item.interactive != nil {
+                        Button("Use standard instrument instead") { activeInstrument = item }
+                            .font(.caption).foregroundStyle(accent).padding(.horizontal, 14)
+                    }
+                    }
                 }
                 SectionHeader("FINAL CALL","DIAGNOSIS + REPAIR")
                 Text("Root cause").font(.caption.bold()).foregroundStyle(.secondary).frame(maxWidth:.infinity,alignment:.leading)
@@ -211,11 +219,18 @@ struct CaseSessionView: View {
                     }
                 }
             }
+            .sheet(item: $activeWiring) { item in
+                if let lab = WiringLabCatalog.lab(caseID: diagnosticCase.id, inspection: item) {
+                    WiringLabView(lab: lab) { completeInspection(item) }
+                }
+            }
             .fullScreenCover(item:$result){ value in ResultView(result:value,diagnosticCase:diagnosticCase,revealed:revealed,isReplay:isReplay,next:onNext){dismiss()} }
     }
     private func run(_ item: Inspection) {
         guard toolID == item.toolID, !revealed.contains(item.id) else { return }
-        if item.interactive != nil {
+        if WiringLabCatalog.lab(caseID: diagnosticCase.id, inspection: item) != nil {
+            activeWiring = item
+        } else if item.interactive != nil {
             activeInstrument = item
         } else {
             completeInspection(item)
@@ -431,6 +446,191 @@ private struct ScopeTrace: View {
                 .stroke(traceColor, style: StrokeStyle(lineWidth: 2, lineJoin: .round))
             }
         }
+    }
+}
+
+// MARK: - Interactive electrical schematic / probe simulation
+
+struct WiringLabView: View {
+    @Environment(\.dismiss) private var dismiss
+    let lab: WiringLab
+    let onComplete: () -> Void
+    @State private var condition: String
+    @State private var mode: WiringLab.Mode = .voltage
+    @State private var red: Int?
+    @State private var black: Int?
+    @State private var selectingRed = true
+    @State private var capture = WiringCapture()
+
+    init(lab: WiringLab, onComplete: @escaping () -> Void) {
+        self.lab = lab
+        self.onComplete = onComplete
+        _condition = State(initialValue: lab.conditions.first ?? "")
+        _mode = State(initialValue: lab.readings.first?.mode ?? .voltage)
+    }
+
+    private var measurement: WiringLab.Reading? {
+        lab.reading(condition: condition, mode: mode, red: red, black: black)
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text(lab.title).font(.title2.bold())
+                    Text(lab.note).font(.caption).foregroundStyle(.secondary)
+                    Picker("Operating condition", selection: $condition) {
+                        ForEach(lab.conditions, id: \.self) { Text($0).tag($0) }
+                    }.pickerStyle(.menu).frame(maxWidth: .infinity, alignment: .leading)
+                    Picker("Meter mode", selection: $mode) {
+                        ForEach(WiringLab.Mode.allCases) { Text($0.rawValue).tag($0) }
+                    }.pickerStyle(.segmented)
+
+                    Text("Select a probe, then tap a labelled circuit point.")
+                        .font(.caption).foregroundStyle(.secondary)
+                    HStack(spacing: 8) {
+                        probeButton(isRed: true, point: red)
+                        probeButton(isRed: false, point: black)
+                    }
+                    diagram
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack {
+                            Label("DIGITAL MULTIMETER", systemImage: "gauge.with.dots.needle.33percent")
+                                .font(.caption.bold().monospaced())
+                            Spacer()
+                            Text("SIM").font(.caption2.bold())
+                        }.foregroundStyle(.green)
+                        Text(measurement?.value ?? "— —")
+                            .font(.system(size: 40, weight: .bold, design: .monospaced))
+                            .foregroundStyle(.green)
+                            .minimumScaleFactor(0.5)
+                            .lineLimit(1)
+                        Text(measurement != nil ? "Reading available" : (red == nil || black == nil ? "Place both probes" : "No supported reading at this setting"))
+                            .font(.caption).foregroundStyle(.secondary)
+                    }.padding(16)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color(red: 0.06, green: 0.13, blue: 0.09))
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
+                        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.green.opacity(0.4)))
+                    Button("Capture measurement") {
+                        capture.record(in: lab, condition: condition, mode: mode, red: red, black: black)
+                        UISelectionFeedbackGenerator().selectionChanged()
+                    }.buttonStyle(PrimaryButtonStyle())
+                        .disabled(measurement == nil || (measurement.map { capture.recorded.contains($0.id) } ?? false))
+                    SectionHeader("MEASUREMENT WORKSHEET", "\(capture.recorded.count) / \(lab.readings.count)")
+                    ForEach(lab.readings) { reading in
+                        HStack(alignment: .top, spacing: 9) {
+                            Image(systemName: capture.recorded.contains(reading.id) ? "checkmark.circle.fill" : "circle")
+                                .foregroundStyle(capture.recorded.contains(reading.id) ? Color.green : Color.secondary)
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(reading.condition).font(.subheadline.bold())
+                                Text("\(reading.mode.rawValue) · \(lab.nodeLabel(reading.red)) to \(lab.nodeLabel(reading.black))")
+                                    .font(.caption).foregroundStyle(.secondary)
+                                if capture.recorded.contains(reading.id) {
+                                    Text(reading.value).font(.caption.monospaced()).foregroundStyle(.green)
+                                }
+                            }
+                            Spacer()
+                        }.padding(10).background(panel).clipShape(RoundedRectangle(cornerRadius: 10))
+                    }
+                    Button("Save inspection results") {
+                        guard capture.isComplete(in: lab) else { return }
+                        onComplete()
+                        dismiss()
+                    }.buttonStyle(PrimaryButtonStyle())
+                        .disabled(!capture.isComplete(in: lab))
+                        .opacity(capture.isComplete(in: lab) ? 1 : 0.45)
+                    Text("Original fictional training schematic. Not a service wiring diagram or instructions for a real vehicle. Only listed measurements are modeled.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }.padding()
+            }.background(Color.black.ignoresSafeArea())
+                .navigationTitle("Wiring diagnostic")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button("Cancel") { dismiss() }.foregroundStyle(.secondary)
+                    }
+                }
+        }.preferredColorScheme(.dark)
+    }
+
+    private func probeButton(isRed: Bool, point: Int?) -> some View {
+        Button {
+            selectingRed = isRed
+        } label: {
+            VStack(alignment: .leading, spacing: 4) {
+                Label(isRed ? "RED (+)" : "BLACK (−)", systemImage: "circle.fill")
+                    .font(.caption.bold())
+                    .foregroundStyle(isRed ? Color.red : Color.white)
+                Text(point.map { lab.nodeLabel($0) } ?? "Not connected")
+                    .font(.caption2).foregroundStyle(.secondary).lineLimit(2)
+            }.frame(maxWidth: .infinity, alignment: .leading)
+                .padding(10)
+                .background(panel)
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .overlay(RoundedRectangle(cornerRadius: 10).stroke(selectingRed == isRed ? accent : Color.clear))
+        }.buttonStyle(.plain)
+    }
+
+    private var diagram: some View {
+        GeometryReader { geometry in
+            let width = geometry.size.width
+            let height = geometry.size.height
+            ZStack {
+                Color(red: 0.07, green: 0.10, blue: 0.13)
+                ForEach(lab.edges) { edge in
+                    if let from = lab.nodes.first(where: { $0.id == edge.from }),
+                       let to = lab.nodes.first(where: { $0.id == edge.to }) {
+                        Path { path in
+                            path.move(to: CGPoint(x: width * CGFloat(from.x), y: height * CGFloat(from.y)))
+                            path.addLine(to: CGPoint(x: width * CGFloat(to.x), y: height * CGFloat(to.y)))
+                        }.stroke(Color.cyan.opacity(0.8), lineWidth: 2)
+                        Text(edge.label)
+                            .font(.system(size: 10, weight: .semibold))
+                            .multilineTextAlignment(.center)
+                            .foregroundStyle(.cyan)
+                            .padding(4)
+                            .background(Color(red: 0.07, green: 0.10, blue: 0.13))
+                            .position(x: width * CGFloat((from.x + to.x) / 2),
+                                      y: height * CGFloat((from.y + to.y) / 2))
+                    }
+                }
+                ForEach(lab.nodes) { node in
+                    Button {
+                        if selectingRed {
+                            red = node.id
+                            selectingRed = false
+                        } else {
+                            black = node.id
+                            selectingRed = true
+                        }
+                    } label: {
+                        VStack(spacing: 4) {
+                            HStack(spacing: 3) {
+                                if red == node.id { Text("+").foregroundStyle(.red) }
+                                Image(systemName: "circle.inset.filled")
+                                    .foregroundStyle(.cyan)
+                                if black == node.id { Text("−").foregroundStyle(.white) }
+                            }.font(.caption.bold())
+                            Text(node.label)
+                                .font(.caption2.bold())
+                                .foregroundStyle(.white)
+                                .multilineTextAlignment(.center)
+                                .lineLimit(3)
+                        }.padding(5)
+                            .frame(width: min(width * 0.30, 105))
+                            .frame(minHeight: 52)
+                            .background(Color(red: 0.14, green: 0.20, blue: 0.25))
+                            .clipShape(RoundedRectangle(cornerRadius: 8))
+                            .overlay(RoundedRectangle(cornerRadius: 8).stroke(red == node.id ? Color.red : (black == node.id ? Color.white : Color.cyan.opacity(0.55))))
+                    }.buttonStyle(.plain)
+                        .accessibilityLabel("Test point: \(node.label)")
+                        .position(x: width * CGFloat(node.x), y: height * CGFloat(node.y))
+                }
+            }
+        }.frame(height: 220)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.cyan.opacity(0.3)))
     }
 }
 
