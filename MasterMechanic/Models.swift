@@ -257,6 +257,10 @@ extension DiagnosticCase {
     var specialty: DiagnosticSpecialty { DiagnosticSpecialty.classify(self) }
 }
 
+enum DifficultySelectionAction: Equatable {
+    case showPro, start, unavailable
+}
+
 enum Difficulty: String, CaseIterable, Identifiable, Codable {
     case entry = "Entry Level"
     case apprentice = "Apprentice"
@@ -267,6 +271,11 @@ enum Difficulty: String, CaseIterable, Identifiable, Codable {
 
     var id: String { rawValue }
     var isPro: Bool { self != .entry && self != .apprentice }
+
+    func selectionAction(hasPro: Bool, hasUnfinishedRepair: Bool, hasCases: Bool) -> DifficultySelectionAction {
+        if isPro && !hasPro { return .showPro }
+        return hasCases && !hasUnfinishedRepair ? .start : .unavailable
+    }
     var minimumNonProductiveTests: Int {
         switch self {
         case .entry, .apprentice: 2
