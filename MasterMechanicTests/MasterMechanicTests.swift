@@ -500,6 +500,20 @@ final class MasterMechanicTests: XCTestCase {
         XCTAssertTrue(restored.verifiedRepairIDs.isEmpty)
     }
 
+    func testSpecialtyFiltersPreserveEntitlementsAndGroupMatchingRepairs() {
+        let data = AppData.shared
+        for specialty in DiagnosticSpecialty.allCases {
+            let pro = data.libraryCases(isPro: true, specialty: specialty)
+            XCTAssertGreaterThanOrEqual(pro.count, 5, specialty.rawValue)
+            XCTAssertTrue(pro.flatMap { [$0.primary] + $0.alternates }.allSatisfy { $0.specialty == specialty })
+            let free = data.libraryCases(isPro: false, specialty: specialty)
+            XCTAssertTrue(free.flatMap { [$0.primary] + $0.alternates }.allSatisfy { !$0.requiresPro && $0.specialty == specialty })
+        }
+        XCTAssertEqual(data.playableCases.first { $0.id == "pro-wiper-park" }?.specialty, .body)
+        XCTAssertEqual(data.playableCases.first { $0.id == "pro-spring-float" }?.specialty, .engineMechanical)
+        XCTAssertEqual(data.playableCases.first { $0.id == "pro-hybrid-air-door" }?.specialty, .hybrid)
+    }
+
     func testSpecialtyThresholdAndIntakeNeverUsesHiddenEvidence() {
         var record = SpecialtyRecord()
         record.add(score: 84, solved: true, rotationID: "a")

@@ -848,13 +848,8 @@ struct LibraryView: View {
         _specialtyFilter = State(initialValue: initialSpecialty)
     }
 
-    private func specialtyGroups(_ groups: [RepairGroup]) -> [RepairGroup] {
-        guard let specialtyFilter else { return groups }
-        return groups.filter { $0.primary.specialty == specialtyFilter }
-    }
-
     private var filteredGroups: [RepairGroup] {
-        specialtyGroups(data.libraryCases(isPro: purchases.isPro, dealerBrand: dealerBrand, difficulty: difficultyFilter, search: query))
+        data.libraryCases(isPro: purchases.isPro, dealerBrand: dealerBrand, difficulty: difficultyFilter, search: query, specialty: specialtyFilter)
             .sorted { lhs, rhs in
                 let left = lhs.primary
                 let right = rhs.primary
@@ -953,8 +948,8 @@ struct LibraryView: View {
             guard let difficulty = pendingNextDifficulty else { return }
             pendingNextDifficulty = nil
             DispatchQueue.main.asyncAfter(deadline:.now()+0.15) {
-                let matches = specialtyGroups(data.libraryCases(isPro: purchases.isPro, dealerBrand: dealerBrand,
-                                                difficulty: difficulty, search: query))
+                let matches = data.libraryCases(isPro: purchases.isPro, dealerBrand: dealerBrand,
+                                                difficulty: difficulty, search: query, specialty: specialtyFilter)
                 selectedCase = AppData.draw(from: matches.map(\.primary), played: replayed, lastID: replayed.last)
             }
         }) { value in
