@@ -7,6 +7,256 @@ struct RepairOrder: Hashable, Codable {
     let notes: String
 }
 
+// MARK: - Specialty progress and repair verification
+
+enum DiagnosticSpecialty: String, CaseIterable, Codable, Identifiable {
+    case engineMechanical = "Engine Mechanical"
+    case performance = "Engine Performance"
+    case drivetrain = "Transmission & Drivetrain"
+    case brakes = "Brakes"
+    case chassis = "Steering & Suspension"
+    case electrical = "Electrical"
+    case hvac = "Heating & Air Conditioning"
+    case network = "Network & Modules"
+    case hybrid = "Hybrid & EV"
+    case body = "Body & Accessories"
+    case general = "General Diagnostics"
+
+    var id: String { rawValue }
+    var symbol: String {
+        switch self {
+        case .engineMechanical: "engine.combustion"
+        case .performance: "gauge.with.dots.needle.33percent"
+        case .drivetrain: "gearshape.2"
+        case .brakes: "circle.dashed"
+        case .chassis: "steeringwheel"
+        case .electrical: "bolt"
+        case .hvac: "fan"
+        case .network: "point.3.connected.trianglepath.dotted"
+        case .hybrid: "ev.charger"
+        case .body: "car.side"
+        case .general: "wrench.and.screwdriver"
+        }
+    }
+
+    // The Pro cases are curated by stable repair ID. The fallback below covers legacy cases.
+    private static let curated: [String: DiagnosticSpecialty] = {
+        let groups: [(DiagnosticSpecialty, String)] = [
+        (.body, """
+        window-motor lumbar-air wiper-park door-latch-input mirror-heat seat-memory horn-coil audio-speaker
+        sunroof-learn washer-level park-aid glove-light washer-pump wiper-high fold-mirror window-spool
+        power-slide seat-height nozzle-heater audio-antenna display-backlight usb-charge park-sound
+        wiper-edge short-blade washer-hose washer-jet mirror-glass door-seal door-drains roof-drain
+        trunk-gasket hood-rattle door-check plate-rattle window-channel undertray door-handle belt-return
+        seat-track glove-damper radio-mast visor-hinge wiper-spline washer-grommet washer-freeze arm-spring
+        windshield-star camera-film roof-strip antenna-seal door-membrane hinge-pin door-striker
+        lift-support cargo-latch hood-release fuel-popper mirror-base window-clamp weather-belt roof-screen
+        body-plug cowl-drain seatback-latch seat-cable belt-fray headrest pedal-mat cavity-foam
+        bass-feedback mirror-whistle roof-drum trunk-siphon shade-current seat-pad-break rain-optical-pad
+        mirror-heater-pcb seat-memory-switch window-hall-magnet keyless-antenna visor-microphone
+        radio-noise-usb trunk-touch-pad seat-massage headrest-limit door-handle-wake kick-lift running-board
+        sliding-door liftgate-spindle power-tailgate-glass cinch-latch fold-seat wash-reed auto-dim
+        wireless-pad audio-thermal speaker-woofer lcd-ribbon radio-antenna radio-knob camera-shutter
+        garage-remote nav-card
+        """),
+        (.hvac, """
+        blower-resistor cabin-aspirator blend-gear ambient-probe evap-sensor condenser-pin clutch-coil
+        heater-valve mode-cable blower-wheel climate-panel sun-probe coolant-circulator evaporator-mat
+        expansion-bulb vent-vac seat-cooling humidity-bus blower-alias cabin-filter evaporator-drain
+        blower-leaves vent-vacuum heater-clock soak-load condensing-load bleed-orifice air-recycle
+        blower-heat-sink compressor-gap pressure-switch-fretting heat-pump-defrost heater-restriction
+        compressor-stroke dryer-desiccant evaporator-seal duct-separation reversing-valve heat-recovery
+        """),
+        (.engineMechanical, """
+        coolant-sender fan-relay pressure-cap idler-bearing oil-pressure-input oil-level coolant-float
+        oil-temperature drain-washer coolant-hose belt-ribs exhaust-hanger oil-cap oil-overfill
+        filter-gasket valve-seep coolant-mix radiator-seam fan-shroud cover-buzz engine-mount exhaust-shield
+        dip-tube decoupler-rattle damper-index starter-ring spring-float guide-seals wrist-pin
+        cam-phaser-lock lash-recession oil-stack hose-collapse impeller-slip coolant-return oil-drain
+        thrust-face dipstick-rise crankcase-whistle oil-prime balance-marks bent-rod cold-skirt oil-rails
+        rocker-axle cam-bearing oil-jet baffle-trap wet-belt drive-hex relief-stop cover-dowel
+        valley-gallery fan-fluid liner-pinhole sleeve-seep oil-stage-ground fan-resistance exhaust-seat
+        cam-index combustion-seal ring-land cooler-seam
+        """),
+        (.performance, """
+        firing-order throttle-idle mass-air-film map-offset oxygen-heater glow-element diesel-filter-drop
+        soot-pressure-hose primer-valve bypass-diaphragm flex-joint intake-air fuel-arm tps-set knock-torque
+        power-demand air-pump idle-stepper phase-key cam-slew coil-command coil-dwell injector-clamp
+        oxygen-cross boost-volume sync-airgap knock-bracket throttle-tooth diesel-code-map scr-swap
+        rail-beat pump-reference pedal-skew fuel-starve wideband-trim air-meter boost-sent pressure-edge
+        oxygen-wave evap-polarity air-cleaner muffler-hole spark-gap diesel-water air-box vacuum-elbow
+        egr-jacket vane-ring muffler-baffle exhaust-reversion manifold-pool diesel-noise valve-carbon
+        intake-bridge metering-drift rail-seat filter-tee regen-ash oxidation-lightoff urea-quality
+        scr-mixer exhaust-brake turbine-crack compressor-erosion oil-feed intercooler-core tip-in
+        recirc-seal idle-coolant saddle-jet fuel-scale pressure-residual injection-timing intake-housing
+        catalyst-storage air-check canister-dust vent-roll purge-check egr-gallery phaser-screen heat-range
+        injector-hot-open phaser-current oxygen-feed-crimp pedal-track-wear boost-terminal sender-wiper
+        vane-motor-commutator reductant-freeze glow-lin-coupler afterrun-relay nox-can-local
+        soot-regeneration-clutch evap-tank-signal flex-fuel-drop runner-feedback secondary-air-power
+        purge-wire leak-monitor-water pump-speed egt-coupler water-sensor intake-grid injector-seat
+        runner-coupling filter-empty crankcase-regulator egr-pintle substrate-collapse injector-washer
+        dpf-port glow-channel nozzle-return doser-crystals wastegate-clip diesel-wax temperature-probe
+        boost-solenoid
+        """),
+        (.brakes, """
+        brake-bypass parking-cable yaw-scale vacuum-priority brake-wear shield-rub drum-leak pad-knockback
+        hub-lead-flex park-motor-wet yaw-bracket abs-pump-ground brake-fluid-float trailer-brake-gain
+        rotor-transfer rear-adjuster caliper-guide vacuum-reserve brake-moisture booster-shell abs-inlet
+        caliper-position drum-return brake-load-link brake-shoe-oil brake-reservoir-swelling brake-pedal-rod
+        parking-spindle
+        """),
+        (.chassis, """
+        front-toe rim-runout tie-rod-play rear-spring-sag rear-hub-play bar-link alignment-angle-zero
+        pressure-id rack-phase air-level-map damper-drive tread-puncture valve-core sidewall-bulge
+        tread-depth mud-buildup shock-leak liner-contact spare-hoist lug-seat bead-leak tire-direction
+        wheel-cap conicity-pull bush-windup crosswind-steer rack-fusible-link damper-pin-fit
+        air-compressor-thermal height-arm steering-telescope tire-receiver eccentric-bushing strut-bearing
+        subframe-offset rack-bypass column-cross rack-sleeve pump-aeration steering-relief rack-boot-fluid
+        inner-rod-socket steering-angle-stop idler-arm gear-box caster-rod ball-joint-wear strut-rebound
+        bar-collar spring-pad air-spring-fold torsion-index leaf-bolt stop-block radius-arm wheel-pilot
+        """),
+        (.hybrid, """
+        charge-port-lock charge-door-cable hybrid-air-door hybrid-mode-switch pilot-diode port-thermal
+        cell-sense resolver-quad coolant-routing hybrid-repeat dc-bias hybrid-vector rotor-origin
+        regen-voltage battery-rest hybrid-phase oil-fault generator-clamp pack-timing charge-rate ccs-link
+        charge-unlock heater-leak ev-ground rear-disconnect interlock-fit chiller-icing motor-temp
+        compressor-tone charge-door regen-bias chiller-diversion damper-stop regen-paddle ev-warning-speaker
+        charge-schedule-zone hybrid-hood-input hybrid-cooling-tach delayed-charge reduction-rumble
+        shutter-link battery-loop-air heater-bank park-release fuel-isolation
+        """),
+        (.electrical, """
+        starter-contacts charging-limit starter-drive starter-brushes starter-shim ignition-start
+        starter-relay charge-lead field-brush charge-tension battery-profile lamp-relay lamp-auto
+        hazard-switch fog-switch heater-ripple fan-kick ground-loop fog-feedback fan-fuse-link sleep-contact
+        sensor-shield relay-chatter battery-sync radio-gain low-beam hazy-lenses turn-socket headlamp-aim
+        rear-grid fob-cell outlet-obstruction lamp-cap brake-lens marker-bulb fog-bracket battery-retainer
+        rear-grid-tab convenience-lamp license-led cornering-led matrix-lamp cargo-lamp headlight-stalk
+        tail-light-earth
+        """),
+        (.drivetrain, """
+        clutch-slave gear-cable axle-vent reverse-plunger lock-clutch shift-dither clutch-fill speed-pattern
+        axle-bind cv-boot bellhousing-knock rolling-circumference inner-tripod shaft-phase pinion-depth
+        stator-overrun apply-seal cooler-bypass brake-blend selector-ejection clutch-creep reverse-pump
+        bypass-disc converter-brake-input selector-can-stub shift-solenoid-insulator transfer-encoder
+        trans-temp-connector clutch-motor-carbon reverse-lock tow-selector awd-current short-axle prop-angle
+        friction-modifier clutch-drag dual-mass reverse-servo aerated-fluid cooler-crossflow second-synchro
+        clutch-fork clutch-oil pressure-plate countershaft kickdown-band shift-accumulator governor
+        dual-clutch trans-park cv-outer carrier-rubber joint-brinelling slip-yoke transfer-chain freewheel
+        front-ratio cross-pin pinion-flange driveshaft-weight
+        """),
+        (.network, """
+        missing-end telematics-stub radar-bus-bias mirror-lin wiper-identity time-sync reverse-stream
+        parking-radar wake-clock gateway-rate fd-rating pair-polarity thermistor-end split-cap common-core
+        gateway-clock star-port door-baud sunroof-rise link-master audio-slot optic-direction
+        media-attenuation modem-wake rear-zone camera-clock seat-id vent-lin-slave tow-module-wake
+        audio-ring-bend lamp-moisture-lin cluster-reset-ground door-address-collision lamp-load-coding
+        """),
+        (.general, """
+        scan-clamp winter-split sensor-offset load-shed baro-collision ecm-noise
+        """)
+        ]
+        var result: [String: DiagnosticSpecialty] = [:]
+        for (specialty, ids) in groups {
+            for id in ids.split(whereSeparator: { $0.isWhitespace }) {
+                result["pro-" + String(id)] = specialty
+            }
+        }
+        return result
+    }()
+
+    static func classify(_ item: DiagnosticCase) -> Self {
+        if let assigned = curated[item.id] { return assigned }
+        let subject = item.rootCause.lowercased()
+        let context = (item.repairOrder.complaint + " " + item.repairOrder.notes).lowercased()
+        let rules: [(Self, String)] = [
+            (.hybrid, "traction battery|high.voltage|inverter|charge.port|onboard charger|electric drive|hybrid|battery pack|resolver|ccs|interlock|dc.dc|regenerative"),
+            (.network, "\\bcan\\b|\\blin\\b|ethernet|network|gateway|transceiver|communication bus|optical ring|clock sync|bus termination"),
+            (.brakes, "brake|caliper|brake rotor|drum shoe|wheel cylinder|abs |pad knockback|parking spindle"),
+            (.hvac, "refrigerant|evaporator|condenser|climate|cabin heat|blower|blend door|heater core|air conditioning|compressor clutch|heat pump"),
+            (.drivetrain, "transmission|gearbox|synchronizer|torque converter|clutch|driveshaft|propeller shaft|differential|transfer case|pinion|axle|universal joint|cv joint|flexplate"),
+            (.chassis, "steering|suspension|tie rod|wheel bearing|wheel hub|shock absorber|strut|alignment|\\btire\\b|\\btyre\\b|shock damper|coil spring|leaf spring|ball joint|toe link|steering rack|yaw sensor|sway bar"),
+            (.engineMechanical, "head gasket|piston|connecting rod|rod bearing|valve spring|camshaft|crankshaft|timing chain|timing belt|valve stem|valve seat|oil pressure|oil pump|engine mount|coolant|radiator|water pump|cylinder compression|exhaust valve"),
+            (.performance, "fuel|injector|ignition|spark plug|misfire|boost|turbo|throttle|intake|airflow|oxygen sensor|egr|evap|catalyst|particulate|glow plug|nox|reductant|air injection|combustion|engine performance"),
+            (.body, "door|window|wiper|washer|seat|mirror|roof|liftgate|tailgate|trunk|latch|trim|radio|audio|speaker|antenna|visor|cargo|fob"),
+            (.electrical, "voltage|resistance|ground|battery|relay|fuse|circuit|wiring|connector|terminal|winding|alternator|starter|lamp|bulb|sensor|switch|electrical|power supply|controller|module")
+        ]
+        func match(_ text: String) -> Self? {
+            rules.first { text.range(of: $0.1, options: .regularExpression) != nil }?.0
+        }
+        return match(subject) ?? match(item.correctRepair.lowercased()) ?? match(context) ?? .general
+    }
+}
+
+struct SpecialtyRecord: Codable, Equatable {
+    var attempts = 0
+    var solved = 0
+    var scoreTotal = 0
+    var masteredRepairs: Set<String> = []
+    var averageScore: Int? { attempts == 0 ? nil : Int((Double(scoreTotal) / Double(attempts)).rounded()) }
+    var accuracy: Int? { attempts == 0 ? nil : Int((100 * Double(solved) / Double(attempts)).rounded()) }
+    var certified: Bool { masteredRepairs.count >= 5 }
+
+    mutating func add(score: Int, solved: Bool, rotationID: String) {
+        attempts += 1
+        scoreTotal += max(0, min(100, score))
+        if solved {
+            self.solved += 1
+            if score >= 85 { masteredRepairs.insert(rotationID) }
+        }
+    }
+}
+
+struct RepairOrderIntake {
+    let priorService: String
+    let advisorNotes: String
+    let intakeCodes: [String]
+
+    init(order: RepairOrder) {
+        // Only intake information is used; hidden evidence is never exposed here.
+        let pieces = order.notes.components(separatedBy: ". ").map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+        let servicePattern = "replac|repair|servic|install|changed|fitted|recently|previous|last month|last week|tune.up|overhaul"
+        let prior = pieces.filter { $0.range(of: servicePattern, options: [.regularExpression, .caseInsensitive]) != nil }
+        let other = pieces.filter { !prior.contains($0) }
+        priorService = prior.isEmpty ? "No previous work documented at intake." : prior.joined(separator: ". ")
+        advisorNotes = other.isEmpty ? "No additional intake observations documented." : other.joined(separator: ". ")
+        let intake = order.complaint + " " + order.notes
+        if let regex = try? NSRegularExpression(pattern: "\\b[PCBU][0-9A-F]{4}\\b", options: .caseInsensitive) {
+            let matches = regex.matches(in: intake, range: NSRange(intake.startIndex..., in: intake))
+            intakeCodes = Array(Set(matches.compactMap { Range($0.range, in: intake).map { String(intake[$0]).uppercased() } })).sorted()
+        } else { intakeCodes = [] }
+    }
+}
+
+struct RepairVerificationPlan {
+    struct Step: Identifiable {
+        let id: String
+        let title: String
+        let instruction: String
+        let outcome: String
+    }
+    let steps: [Step]
+
+    init(item: DiagnosticCase, solved: Bool) {
+        let evidence = item.inspections.filter(\.productive).sorted { $0.id < $1.id }.first
+        var result: [Step] = []
+        if !RepairOrderIntake(order: item.repairOrder).intakeCodes.isEmpty {
+            result.append(.init(id: "fault-memory", title: "Simulated fault memory",
+                                instruction: "Clear the recorded fault memory and recheck the original concern.",
+                                outcome: solved ? "Original simulated fault does not return after confirmation." : "Original simulated fault remains or returns."))
+        }
+        result.append(.init(id: "repeat", title: evidence.map { "Repeat: \($0.label)" } ?? "Repeat diagnostic test",
+                            instruction: evidence.map { "Before repair: \($0.finding)" } ?? "Repeat the original simulated inspection.",
+                            outcome: solved ? "After repair: the fault-related abnormality is no longer present in this simulation." : "After repair: the fault-related abnormality remains in this simulation."))
+        result.append(.init(id: "complaint", title: "Confirm customer concern", instruction: item.repairOrder.complaint,
+                            outcome: solved ? "The original concern is resolved in this simulated case." : "The original concern is still present in this simulated case."))
+        steps = result
+    }
+}
+
+extension DiagnosticCase {
+    var specialty: DiagnosticSpecialty { DiagnosticSpecialty.classify(self) }
+}
+
 enum Difficulty: String, CaseIterable, Identifiable, Codable {
     case entry = "Entry Level"
     case apprentice = "Apprentice"
@@ -470,7 +720,7 @@ struct RepairGroup: Identifiable {
 extension AppData {
     /// Filter first so a matching vehicle can represent its family in a search or dealership.
     func libraryCases(isPro: Bool, dealerBrand: String? = nil, difficulty: Difficulty? = nil,
-                      search: String = "") -> [RepairGroup] {
+                      search: String = "", specialty: DiagnosticSpecialty? = nil) -> [RepairGroup] {
         let query = search.trimmingCharacters(in: .whitespacesAndNewlines)
         let dealer = brands.first { $0.id == dealerBrand }
         if dealerBrand != nil && dealer == nil { return [] }
@@ -482,6 +732,7 @@ extension AppData {
         var positions = [String: Int]()
         for item in playableCases {
             guard (difficulty == nil || item.difficulty == difficulty), isPro || !item.requiresPro else { continue }
+            guard specialty == nil || item.specialty == specialty else { continue }
             var order = item
             if let dealer, item.brand != dealer.id {
                 // Keep the free Apprentice fallback for dealers with no original case.

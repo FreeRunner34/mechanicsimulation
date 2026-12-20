@@ -16,11 +16,16 @@ This is the running record of changes from December 19, 2026 onward, for future 
 - Added 22 case-specific interactive electrical schematics for advanced multimeter inspections, with probe selection, simulated operating conditions, voltage / voltage-drop / isolated resistance modes, measurement capture and a worksheet. Existing interactive instruments remain available as an alternative on compatible inspections.
 - Circuit labs cover heater and injector windings, relay contacts, harness isolation and connector drops, sensor references, ground paths and network termination.
 
+- Added optional interactive post-repair verification, including simulated rechecks of original evidence, documented DTCs where present, and confirmation of the customer concern. Successful career verifications are recorded by distinct repair; verification does not modify scores, XP, career rotation or replay rules.
+- Added career statistics across 11 diagnostic specialties, including jobs completed, diagnostic accuracy and average score. All 600 Pro orders have stable ID-based specialty assignments; original cases use fault-text classification. New specialty filters and direct practice links use the existing library and Pro entitlement checks.
+- Added permanent in-game specialty certifications: solve five distinct career repairs per specialty with a score of 85+, plus a Multi-Specialty Master badge for five certifications. Replay results do not earn career certifications.
+
 #### Improved
 - Grouped repeated original repairs while retaining individual examples and attempts in the repair-order library.
 - Prioritize unplayed repairs, then rotate least recently closed cases. Career rotation and per-order records survive the recent-history cap.
 - Unified Pro entitlements across career and replay, and migrated original IDs to preserve recorded progress.
 - Broadened existing original cases with additional non-productive checks where needed.
+- Improved work-order intake documents with separate customer concern, prior-service notes, advisor observations and documented intake DTCs. Original notes remain visible; no hidden diagnostic evidence or fictional intake facts are added.
 - Removed legacy platform branding from app content, project files and documentation.
 
 #### Fixed
@@ -31,4 +36,6 @@ This is the running record of changes from December 19, 2026 onward, for future 
 - Original Pro catalog expansion: [merged PR #1](https://github.com/FreeRunner34/mechanicsimulation/pull/1); native iOS Debug/Release builds, unit tests and local StoreKit tests passed.
 - Achievement, diagnostic-choice and interactive-instrument expansion: local catalog preflight and all native Debug/Release simulator builds, unit tests and local StoreKit tests passed on [PR #2 CI](https://github.com/FreeRunner34/mechanicsimulation/actions/runs/50563300448). A Swift type-checker timeout in the migration test fixture was resolved; the corrected run passed. Physical iPhone play-testing remains before distribution.
 
-- Wiring diagnostic expansion: added automated coverage for registry links, probe/mode/condition matching, and capture completion. Native CI and device verification pending.
+- Wiring diagnostic expansion: added automated coverage for registry links, probe/mode/condition matching, and capture completion. Debug and Release simulator builds and native unit/StoreKit tests passed on [PR #3 CI](https://github.com/FreeRunner34/mechanicsimulation/actions/runs/50572391884); merged into main. Physical device verification remains.
+
+- Specialty statistics, certifications, intake and verification: added unit tests for persistence, replay exclusion, duplicate repair prevention, threshold rules, intake and pass/fail outcomes. Local catalog/project preflight passed. Native CI and device verification pending.
