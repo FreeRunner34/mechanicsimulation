@@ -72,6 +72,7 @@ struct SimulatorView: View {
     @EnvironmentObject var purchases: PurchaseManager
     @EnvironmentObject var progress: ProgressStore
     @State private var selectedCase: RepairDraft?
+    @State private var showProPurchase = false
     @State private var confirmDiscard = false
     @State private var pendingNextDifficulty: Difficulty?
     @State private var lastLaunchedCaseID: String?
@@ -109,8 +110,13 @@ struct SimulatorView: View {
                     let locked = level.isPro && !purchases.isPro
                     let levelCases = catalog.filter { $0.difficulty == level && (locked || purchases.isPro || !$0.requiresPro) }
                     let closed = levelCases.filter { played.contains($0.rotationID) }.count
+                    let action = level.selectionAction(hasPro: purchases.isPro, hasUnfinishedRepair: progress.careerDraft != nil, hasCases: !levelCases.isEmpty)
                     Button {
-                        if !locked && progress.careerDraft == nil { beginCase(level) }
+                        switch action {
+                        case .showPro: showProPurchase = true
+                        case .start: beginCase(level)
+                        case .unavailable: break
+                        }
                     } label: {
                         HStack(spacing:14) {
                             Circle().fill(locked ? Color.white.opacity(0.07):accent.opacity(0.14)).frame(width:48,height:48).overlay(Image(systemName:locked ? "lock.fill":"wrench.adjustable.fill").foregroundStyle(locked ? Color.secondary:accent))
@@ -121,15 +127,31 @@ struct SimulatorView: View {
                                     Text(locked ? "\(levelCases.count) repairs with Pro" : "\(closed) of \(levelCases.count) repairs closed").font(.caption2).foregroundStyle(accent.opacity(0.8))
                                 }
                             }
-                            Spacer(); Text(locked ? "PRO":"OPEN").font(.caption2.bold()).foregroundStyle(locked ? accent:Color.secondary)
+                            Spacer()
+                            if locked {
+                                Label("UNLOCK PRO", systemImage: "chevron.right").font(.caption2.bold()).foregroundStyle(accent)
+                            } else {
+                                Text("OPEN").font(.caption2.bold()).foregroundStyle(Color.secondary)
+                            }
                         }.padding(15).background(panel).clipShape(RoundedRectangle(cornerRadius:18))
-                    }.buttonStyle(.plain).disabled(levelCases.isEmpty || progress.careerDraft != nil)
+                    }.buttonStyle(.plain).disabled(action == .unavailable)
+                        .accessibilityHint(locked ? "Opens Pro purchase options" : "Starts a repair order")
                 }
                 if !purchases.isPro { NavigationLink("Unlock advanced levels") { ProView() }.buttonStyle(PrimaryButtonStyle()).padding(.top,6) }
             }.padding()
         }
         .background(Color.black.ignoresSafeArea())
         .navigationTitle("Simulator")
+        .sheet(isPresented: $showProPurchase) {
+            NavigationStack {
+                ProView()
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button("Done") { showProPurchase = false }.tint(accent)
+                        }
+                    }
+            }
+        }
         .confirmationDialog("Discard unfinished career repair?", isPresented: $confirmDiscard, titleVisibility: .visible) {
             Button("Discard repair order", role: .destructive) {
                 if let draft = progress.careerDraft { progress.discardDraft(draft) }

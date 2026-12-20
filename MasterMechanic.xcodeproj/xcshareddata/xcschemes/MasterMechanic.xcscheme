@@ -74,9 +74,6 @@
             ReferencedContainer = "container:MasterMechanic.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
-      <StoreKitConfigurationFileReference
-         identifier = "../../../MasterMechanic/MasterMechanic.storekit">
-      </StoreKitConfigurationFileReference>
    </LaunchAction>
    <ProfileAction
       buildConfiguration = "Release"

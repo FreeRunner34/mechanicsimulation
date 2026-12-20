@@ -23,6 +23,8 @@ This is the running record of changes from December 19, 2026 onward, for future 
 - Added local repair-order autosaving with separate career and practice slots, a visible Resume card, Save & Exit, and explicit discard confirmation. Preserves the exact shuffled case, dealer, selected bay/tool, completed inspection findings, diagnosis/repair choices and read-intake state. Library replay filters and rotation are restored. Incomplete instrument readings must be recaptured; completed results remain saved.
 - Completed orders automatically clear their draft. Session IDs protect against duplicate scoring after a stale submit or recovery of a completed draft. Explicit local progress reset clears both autosaves; Pro access is rechecked before resuming.
 
+- Locked Pro difficulties open the existing Pro purchase sheet directly, including when an unfinished career order is saved. The sheet uses the existing one-time StoreKit product, localized price and restore flow; no purchase is initiated until the user chooses Unlock Pro. Free difficulties and purchased Pro levels retain normal behavior.
+
 #### Improved
 - Grouped repeated original repairs while retaining individual examples and attempts in the repair-order library.
 - Prioritize unplayed repairs, then rotate least recently closed cases. Career rotation and per-order records survive the recent-history cap.
@@ -32,6 +34,7 @@ This is the running record of changes from December 19, 2026 onward, for future 
 - Removed legacy platform branding from app content, project files and documentation.
 
 #### Fixed
+- Removed automatic binding to the local StoreKit configuration from the shared Xcode launch scheme to avoid missing-path warnings and support Apple sandbox/device testing. The local configuration and explicit StoreKit unit tests are retained; developers can select the file manually for local simulation.
 - Achievements now remain earned after a streak breaks, performance changes or older attempts leave the recent-history window. Previously saved history/counters are used to recover identifiable achievements; lifetime qualifying totals are retained independently. Explicit reset clears local career progress and achievements.
 - Interactive inspections only count once after all readings are captured and saved; canceling an incomplete instrument session does not record evidence.
 
@@ -44,3 +47,5 @@ This is the running record of changes from December 19, 2026 onward, for future 
 - Specialty statistics, certifications, intake and verification: added unit tests for persistence, replay exclusion, duplicate repair prevention, threshold rules, intake and pass/fail outcomes. Local catalog/project preflight and native Debug/Release simulator builds, unit and StoreKit tests passed on [PR #4 CI](https://github.com/FreeRunner34/mechanicsimulation/actions/runs/50573111096); merged into main. Physical device verification remains.
 
 - Autosaving: added tests for exact state restoration, independent career/replay slots, entitlement checks, discard/reset, completion, stale callbacks, recovery after scoring, and duplicate prevention. Local project preflight, native iOS Debug/Release simulator builds, unit and local StoreKit tests passed on [PR #5 CI](https://github.com/FreeRunner34/mechanicsimulation/actions/runs/50576554924); merged into main. Physical device verification remains.
+
+- Locked difficulty purchase entry and StoreKit launch scheme: added difficulty-selection routing tests. Native CI and physical device verification pending.

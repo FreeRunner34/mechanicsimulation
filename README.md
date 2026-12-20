@@ -61,7 +61,7 @@ The project includes `MasterMechanic/MasterMechanic.storekit` with a local **non
 
 The identifier retains the original suffix for compatibility, but the product itself is configured as a one-time non-consumable purchase. It does not renew and does not create a recurring charge.
 
-The shared Xcode scheme uses this configuration for local StoreKit testing. The code supports product loading, verified purchases, transaction updates, entitlement refresh, and restore purchases.
+The shared Xcode scheme defaults to no local StoreKit configuration so device runs use the StoreKit environment supplied by Apple and avoid stale configuration paths. For local purchase simulation, choose Product > Scheme > Edit Scheme > Run > Options > StoreKit Configuration, and select the existing MasterMechanic.storekit file. Set it back to None before testing against Apple's sandbox or distributing. Automated tests load the local file explicitly. The code supports product loading, verified purchases, transaction updates, entitlement refresh, and restore purchases.
 
 The UI does not hard-code the production storefront price. When connected to the App Store, it displays the localized price supplied by StoreKit. The local StoreKit configuration currently uses **$14.99** for testing; the actual App Store price can be selected later in App Store Connect.
 

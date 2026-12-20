@@ -626,6 +626,21 @@ final class MasterMechanicTests: XCTestCase {
         XCTAssertNil(ProgressStore(defaults: defaults).replayDraft)
     }
 
+    func testLockedDifficultyOpensProWithoutDiscardingDraft() {
+        for difficulty in Difficulty.allCases {
+            if difficulty.isPro {
+                XCTAssertEqual(difficulty.selectionAction(hasPro: false, hasUnfinishedRepair: false, hasCases: true), .showPro)
+                XCTAssertEqual(difficulty.selectionAction(hasPro: false, hasUnfinishedRepair: true, hasCases: false), .showPro)
+            } else {
+                XCTAssertEqual(difficulty.selectionAction(hasPro: false, hasUnfinishedRepair: false, hasCases: true), .start)
+                XCTAssertEqual(difficulty.selectionAction(hasPro: false, hasUnfinishedRepair: true, hasCases: true), .unavailable)
+            }
+            XCTAssertEqual(difficulty.selectionAction(hasPro: true, hasUnfinishedRepair: false, hasCases: true), .start)
+            XCTAssertEqual(difficulty.selectionAction(hasPro: true, hasUnfinishedRepair: true, hasCases: true), .unavailable)
+            XCTAssertEqual(difficulty.selectionAction(hasPro: true, hasUnfinishedRepair: false, hasCases: false), .unavailable)
+        }
+    }
+
     private func localStoreKitURL() -> URL {
         URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()
