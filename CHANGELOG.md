@@ -26,4 +26,4 @@ This is the running record of changes from December 19, 2026 onward, for future 
 
 #### Verification
 - Original Pro catalog expansion: [merged PR #1](https://github.com/FreeRunner34/mechanicsimulation/pull/1); native iOS Debug/Release builds, unit tests and local StoreKit tests passed.
-- Achievement, diagnostic-choice and interactive-instrument expansion: catalog preflight and regression tests included; verify native CI and physical iPhone in the release candidate before distribution.
+- Achievement, diagnostic-choice and interactive-instrument expansion: local catalog preflight and all native Debug/Release simulator builds, unit tests and local StoreKit tests passed on [PR #2 CI](https://github.com/FreeRunner34/mechanicsimulation/actions/runs/50563300448). A Swift type-checker timeout in the migration test fixture was resolved; the corrected run passed. Physical iPhone play-testing remains before distribution.
