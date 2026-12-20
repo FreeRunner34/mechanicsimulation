@@ -409,6 +409,61 @@ final class MasterMechanicTests: XCTestCase {
         XCTAssertEqual(ProgressStore(defaults: defaults).earnedAchievementIDs, migrated.earnedAchievementIDs)
     }
 
+    func testWiringLabsAttachToExistingMultimeterInspections() {
+        var seen: Set<String> = []
+        for item in AppData.shared.playableCases {
+            for inspection in item.inspections {
+                guard let lab = WiringLabCatalog.lab(caseID: item.id, inspection: inspection) else { continue }
+                seen.insert("\(item.id)/\(inspection.id)")
+                XCTAssertTrue(item.difficulty.isPro)
+                XCTAssertEqual(inspection.toolID, "multimeter")
+                XCTAssertTrue(inspection.productive)
+                let ids = Set(lab.nodes.map(\.id))
+                XCTAssertEqual(ids.count, lab.nodes.count)
+                XCTAssertFalse(lab.conditions.isEmpty)
+                XCTAssertFalse(lab.readings.isEmpty)
+                for edge in lab.edges {
+                    XCTAssertTrue(ids.contains(edge.from) && ids.contains(edge.to))
+                }
+                for reading in lab.readings {
+                    XCTAssertTrue(ids.contains(reading.red) && ids.contains(reading.black))
+                    XCTAssertNotEqual(reading.red, reading.black)
+                    XCTAssertFalse(reading.value.isEmpty)
+                    let match = lab.reading(condition: reading.condition, mode: reading.mode,
+                                            red: reading.red, black: reading.black)
+                    XCTAssertEqual(match?.id, reading.id)
+                }
+            }
+        }
+        XCTAssertEqual(seen, Set(WiringLabCatalog.labs.keys))
+        XCTAssertGreaterThanOrEqual(seen.count, 22)
+    }
+
+    func testWiringMeasurementRequiresMatchingModeProbesAndCondition() throws {
+        let lab = try XCTUnwrap(WiringLabCatalog.labs["pro-oxygen-feed-crimp/3"])
+        var capture = WiringCapture()
+        XCTAssertFalse(capture.isComplete(in: lab))
+        capture.record(in: lab, condition: "Wet • loaded", mode: .resistance, red: 1, black: 2)
+        capture.record(in: lab, condition: "Wet • loaded", mode: .drop, red: 2, black: 1)
+        capture.record(in: lab, condition: "Wet • loaded", mode: .drop, red: nil, black: 2)
+        XCTAssertTrue(capture.recorded.isEmpty)
+        for reading in lab.readings {
+            capture.record(in: lab, condition: reading.condition, mode: reading.mode,
+                           red: reading.red, black: reading.black)
+        }
+        XCTAssertTrue(capture.isComplete(in: lab))
+        capture.record(in: lab, condition: "Wet • loaded", mode: .drop, red: 1, black: 2)
+        XCTAssertEqual(capture.recorded.count, lab.readings.count)
+    }
+
+    func testIsolatedResistanceAllowsReversedProbesButNoVoltageReading() throws {
+        let lab = try XCTUnwrap(WiringLabCatalog.labs["pro-injector-hot-open/4"])
+        let reading = lab.reading(condition: "Cylinder 2 • hot", mode: .resistance, red: 1, black: 0)
+        XCTAssertEqual(reading?.value, "OL")
+        XCTAssertNil(lab.reading(condition: "Cylinder 2 • hot", mode: .voltage, red: 0, black: 1))
+        XCTAssertNil(lab.reading(condition: "Cylinder 2 • hot", mode: .resistance, red: 0, black: 0))
+    }
+
     private func localStoreKitURL() -> URL {
         URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()

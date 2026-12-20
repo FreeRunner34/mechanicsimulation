@@ -13,6 +13,9 @@ This is the running record of changes from December 19, 2026 onward, for future 
 - Added interactive diagnostic instruments to 32 inspections across Technician, Senior Specialist, Master Technician and Diagnostic Specialist. Players select simulated conditions/channels, compare actual and reference readings, capture each result, then save the inspection. Includes scan-tool data, multimeter readings and illustrative oscilloscope traces with zoom.
 - Added more non-productive diagnostic options across the catalog, with minimums of 2 at Entry and Apprentice, 3 at Technician and Senior, 4 at Master and 5 at Diagnostic Specialist. Existing productive evidence, repair IDs and answers are retained.
 
+- Added 22 case-specific interactive electrical schematics for advanced multimeter inspections, with probe selection, simulated operating conditions, voltage / voltage-drop / isolated resistance modes, measurement capture and a worksheet. Existing interactive instruments remain available as an alternative on compatible inspections.
+- Circuit labs cover heater and injector windings, relay contacts, harness isolation and connector drops, sensor references, ground paths and network termination.
+
 #### Improved
 - Grouped repeated original repairs while retaining individual examples and attempts in the repair-order library.
 - Prioritize unplayed repairs, then rotate least recently closed cases. Career rotation and per-order records survive the recent-history cap.
@@ -27,3 +30,5 @@ This is the running record of changes from December 19, 2026 onward, for future 
 #### Verification
 - Original Pro catalog expansion: [merged PR #1](https://github.com/FreeRunner34/mechanicsimulation/pull/1); native iOS Debug/Release builds, unit tests and local StoreKit tests passed.
 - Achievement, diagnostic-choice and interactive-instrument expansion: local catalog preflight and all native Debug/Release simulator builds, unit tests and local StoreKit tests passed on [PR #2 CI](https://github.com/FreeRunner34/mechanicsimulation/actions/runs/50563300448). A Swift type-checker timeout in the migration test fixture was resolved; the corrected run passed. Physical iPhone play-testing remains before distribution.
+
+- Wiring diagnostic expansion: added automated coverage for registry links, probe/mode/condition matching, and capture completion. Native CI and device verification pending.

@@ -121,6 +121,216 @@ struct Inspection: Identifiable, Hashable, Codable {
     var interactive: InteractiveDiagnostic? = nil
 }
 
+// MARK: - Fictional electrical schematics
+
+struct WiringLab {
+    enum Mode: String, CaseIterable, Identifiable {
+        case voltage = "Voltage", drop = "Voltage drop", resistance = "Resistance"
+        var id: String { rawValue }
+    }
+
+    struct Node: Identifiable {
+        let id: Int
+        let label: String
+        let x: Double
+        let y: Double
+    }
+
+    struct Edge: Identifiable {
+        let id: Int
+        let from: Int
+        let to: Int
+        let label: String
+    }
+
+    struct Reading: Identifiable {
+        let id: Int
+        let condition: String
+        let mode: Mode
+        let red: Int
+        let black: Int
+        let value: String
+    }
+
+    let title: String
+    let note: String
+    let nodes: [Node]
+    let edges: [Edge]
+    let readings: [Reading]
+
+    var conditions: [String] {
+        readings.reduce(into: [String]()) { result, reading in
+            if !result.contains(reading.condition) { result.append(reading.condition) }
+        }
+    }
+
+    func reading(condition: String, mode: Mode, red: Int?, black: Int?) -> Reading? {
+        guard let red, let black, red != black else { return nil }
+        return readings.first {
+            $0.condition == condition && $0.mode == mode &&
+            (($0.red == red && $0.black == black) ||
+             (mode == .resistance && $0.red == black && $0.black == red))
+        }
+    }
+
+    func nodeLabel(_ id: Int) -> String {
+        nodes.first { $0.id == id }?.label ?? "Test point"
+    }
+}
+
+struct WiringCapture {
+    private(set) var recorded: Set<Int> = []
+
+    mutating func record(in lab: WiringLab, condition: String, mode: WiringLab.Mode, red: Int?, black: Int?) {
+        guard let reading = lab.reading(condition: condition, mode: mode, red: red, black: black) else { return }
+        recorded.insert(reading.id)
+    }
+
+    func isComplete(in lab: WiringLab) -> Bool {
+        !lab.readings.isEmpty && lab.readings.allSatisfy { recorded.contains($0.id) }
+    }
+}
+
+enum WiringLabCatalog {
+    typealias Spec = (condition: String, mode: WiringLab.Mode, red: Int, black: Int, value: String)
+
+    private static func readings(_ specs: [Spec]) -> [WiringLab.Reading] {
+        specs.enumerated().map { index, spec in
+            .init(id: index, condition: spec.condition, mode: spec.mode,
+                  red: spec.red, black: spec.black, value: spec.value)
+        }
+    }
+
+    // An isolated two-terminal component. The labelled edge represents a component,
+    // not a direct conductor. The recorded resistance is never measured on a powered circuit.
+    private static func pair(_ title: String, _ a: String, _ b: String, _ component: String, _ specs: [Spec]) -> WiringLab {
+        .init(title: title, note: specs.allSatisfy { $0.mode == .resistance } ? "Isolated circuit • power OFF in every condition" : "Powered simulated circuit • select operating condition",
+              nodes: [.init(id: 0, label: a, x: 0.19, y: 0.52), .init(id: 1, label: b, x: 0.81, y: 0.52)],
+              edges: [.init(id: 0, from: 0, to: 1, label: component)], readings: readings(specs))
+    }
+
+    // Simplified supply path: source, upstream test point, downstream point, return.
+    private static func series(_ title: String, _ source: String, _ before: String, _ after: String,
+                               _ link: String, _ load: String, _ specs: [Spec]) -> WiringLab {
+        .init(title: title, note: "Powered simulated circuit • select the recorded operating condition",
+              nodes: [.init(id: 0, label: source, x: 0.18, y: 0.22),
+                      .init(id: 1, label: before, x: 0.18, y: 0.69),
+                      .init(id: 2, label: after, x: 0.82, y: 0.69),
+                      .init(id: 3, label: "Return / ground", x: 0.82, y: 0.22)],
+              edges: [.init(id: 0, from: 0, to: 1, label: "Feed"),
+                      .init(id: 1, from: 1, to: 2, label: link),
+                      .init(id: 2, from: 2, to: 3, label: load)], readings: readings(specs))
+    }
+
+    private static func reference(_ title: String, _ a: String, _ b: String, _ link: String,
+                                  _ reference: String, _ specs: [Spec]) -> WiringLab {
+        .init(title: title, note: "Signal / reference test points • simulated breakout diagram",
+              nodes: [.init(id: 0, label: a, x: 0.18, y: 0.28),
+                      .init(id: 1, label: b, x: 0.82, y: 0.28),
+                      .init(id: 2, label: reference, x: 0.50, y: 0.78)],
+              edges: link.contains("separate") ? [] : [.init(id: 0, from: 0, to: 1, label: link)],
+              readings: readings(specs))
+    }
+
+    // Keys are stable repair-order and inspection identifiers, independent of dealer.
+    static let labs: [String: WiringLab] = [
+        "pro-temperature-probe/3": pair("Exhaust temperature sensor", "Probe pin A", "Probe pin B", "Thermistor", [
+            ("Observed • 19 °C", .resistance, 0, 1, "325 Ω"),
+            ("Specified • 19 °C", .resistance, 0, 1, "108 ± 4 Ω")
+        ]),
+        "pro-glow-channel/2": pair("Glow plug comparison", "Plug terminal", "Plug body", "Glow element", [
+            ("Cylinder 1", .resistance, 0, 1, "0.7 Ω"),
+            ("Cylinder 4", .resistance, 0, 1, "0.7 Ω")
+        ]),
+        "pro-injector-hot-open/4": pair("Injector winding", "Injector pin 1", "Injector pin 2", "Coil", [
+            ("Cylinder 2 • cold", .resistance, 0, 1, "13 Ω"),
+            ("Cylinder 2 • hot", .resistance, 0, 1, "OL"),
+            ("Other cylinders • hot", .resistance, 0, 1, "≈15 Ω")
+        ]),
+        "pro-phaser-current/3": pair("Cam oil control valve", "Valve pin A", "Valve pin B", "Solenoid winding", [
+            ("Exhaust • cold", .resistance, 0, 1, "8 Ω"),
+            ("Exhaust • hot", .resistance, 0, 1, "1.2 Ω"),
+            ("Intake • hot", .resistance, 0, 1, "9 Ω")
+        ]),
+        "pro-oxygen-feed-crimp/3": series("Rear oxygen sensor heater feed", "Battery feed", "Splice input", "Splice output", "Harness splice", "Heater load", [
+            ("Dry • loaded", .drop, 1, 2, "0.1 V"),
+            ("Wet • loaded", .drop, 1, 2, "8.4 V")
+        ]),
+        "pro-boost-terminal/2": reference("Boost sensor signal", "Sensor side", "Harness side", "Mated terminal", "Signal return", [
+            ("Connector movement", .voltage, 0, 2, "1.6 V"),
+            ("Connector movement", .voltage, 1, 2, "0 V")
+        ]),
+        "pro-reductant-freeze/4": pair("Tank heater element", "Heater pin A", "Heater pin B", "Heater mat", [
+            ("Below freezing", .resistance, 0, 1, "OL"),
+            ("Warmed in shop", .resistance, 0, 1, "2.8 Ω")
+        ]),
+        "pro-afterrun-relay/4": series("After-run pump relay", "Battery feed", "Input blade", "Output blade", "Relay contact", "Pump", [
+            ("Relay cool • loaded", .drop, 1, 2, "0.08 V"),
+            ("Relay hot • loaded", .drop, 1, 2, "12.4 V")
+        ]),
+        "pro-shift-solenoid-insulator/3": pair("Transmission harness isolation", "Control wire B", "Transmission case", "Insulation path", [
+            ("Harness cold", .resistance, 0, 1, "OL"),
+            ("Harness hot", .resistance, 0, 1, "2 Ω")
+        ]),
+        "pro-hub-lead-flex/4": pair("Wheel sensor return extension", "Harness end", "Sensor end", "Return conductor", [
+            ("Loop relaxed", .resistance, 0, 1, "0.3 Ω"),
+            ("Loop flexed", .resistance, 0, 1, "OL")
+        ]),
+        "pro-rack-fusible-link/3": series("Electric steering feed", "Battery positive", "Fuse input", "Fuse output", "Fusible strip", "Steering load", [
+            ("Assist requested", .voltage, 0, 3, "13.6 V"),
+            ("Assist requested", .drop, 1, 2, "6.4 V")
+        ]),
+        "pro-rear-grid-tab/2": reference("Rear window heater feed", "Supply tab", "Printed bus", "Tab connection", "Window return", [
+            ("Hatch movement", .voltage, 0, 2, "13.7 V"),
+            ("Hatch movement", .voltage, 1, 2, "0.1 V")
+        ]),
+        "pro-seat-pad-break/3": pair("Seat heater mat", "Mat pin A", "Mat pin B", "Heating element", [
+            ("Bolster unloaded", .resistance, 0, 1, "2.4 Ω"),
+            ("Bolster loaded", .resistance, 0, 1, "OL")
+        ]),
+        "pro-park-motor-wet/4": pair("Parking motor insulation", "Motor terminal", "Motor housing", "Insulation path", [
+            ("Wet • disconnected", .resistance, 0, 1, "35 Ω"),
+            ("Dry • disconnected", .resistance, 0, 1, ">10 MΩ")
+        ]),
+        "pro-evap-tank-signal/3": reference("Tank pressure sensor fixture", "5 V reference", "Sensor output", "Sensor electronics", "Sensor return", [
+            ("Cold • zero gauge pressure", .voltage, 0, 2, "5 V"),
+            ("Cold • zero gauge pressure", .voltage, 1, 2, "1.1 V"),
+            ("Warm • zero gauge pressure", .voltage, 1, 2, "2.5 V")
+        ]),
+        "pro-missing-end/3": pair("CAN termination comparison", "CAN-H", "CAN-L", "Equivalent termination", [
+            ("Network sleeping", .resistance, 0, 1, "120 Ω"),
+            ("Specified network", .resistance, 0, 1, "60 Ω")
+        ]),
+        "pro-ground-loop/3": pair("Amplifier ground path", "Amplifier ground", "Chassis ground", "Earth connection", [
+            ("Bass peak • powered", .drop, 0, 1, "2.2 V")
+        ]),
+        "pro-sleep-contact/3": pair("Tailgate latch resistor ladder", "Latch pin A", "Latch pin B", "Resistor ladder", [
+            ("Detached latch • closed", .resistance, 0, 1, "4.7 kΩ"),
+            ("Specified closed latch", .resistance, 0, 1, "1 kΩ")
+        ]),
+        "pro-relay-chatter/3": series("Ignition relay socket", "Relay supply", "Output blade", "Connector crimp", "Socket contact", "Downstream load", [
+            ("Preheat current", .drop, 1, 2, "5.7 V")
+        ]),
+        "pro-thermistor-end/3": pair("Network termination isolation", "Bus high", "Bus low", "Equivalent termination", [
+            ("Unpowered • display fitted", .resistance, 0, 1, "40 Ω"),
+            ("Unpowered • display removed", .resistance, 0, 1, "60 Ω")
+        ]),
+        "pro-baro-collision/1": reference("Sensor supply rails", "3.3 V rail", "5 V rail", "Harness supplies (separate)", "Controller ground", [
+            ("Fault present", .voltage, 0, 2, "4.1 V"),
+            ("Fault present", .voltage, 1, 2, "4.1 V")
+        ]),
+        "diagnostic-5v/d4": reference("Shared sensor reference", "5 V reference", "Affected branch", "Shared feed", "Controller ground", [
+            ("Stationary reference", .voltage, 0, 2, "5.01 V"),
+            ("Branch stressed", .voltage, 0, 2, "0.4 V")
+        ])
+    ]
+
+    static func lab(caseID: String, inspection: Inspection) -> WiringLab? {
+        guard inspection.toolID == "multimeter" else { return nil }
+        return labs["\(caseID)/\(inspection.id)"]
+    }
+}
+
 struct DiagnosisChoice: Identifiable, Hashable, Codable {
     let id: String
     let text: String
