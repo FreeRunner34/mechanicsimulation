@@ -17,6 +17,14 @@ enum Difficulty: String, CaseIterable, Identifiable, Codable {
 
     var id: String { rawValue }
     var isPro: Bool { self != .entry && self != .apprentice }
+    var minimumNonProductiveTests: Int {
+        switch self {
+        case .entry, .apprentice: 2
+        case .technician, .senior: 3
+        case .master: 4
+        case .diagnostic: 5
+        }
+    }
     var shortLabel: String {
         switch self {
         case .entry: return "ENTRY"
@@ -53,6 +61,56 @@ struct DiagnosticTool: Identifiable, Hashable, Codable {
     let hint: String
 }
 
+// Optional instrument data. Older cases remain decodable without this field.
+struct InteractiveDiagnostic: Hashable, Codable {
+    enum Kind: String, Hashable, Codable {
+        case meter, scan, scope
+        var title: String {
+            switch self {
+            case .meter: "Digital Multimeter"
+            case .scan: "Scan Tool"
+            case .scope: "Oscilloscope"
+            }
+        }
+        var symbol: String {
+            switch self {
+            case .meter: "gauge.with.dots.needle.33percent"
+            case .scan: "waveform.path.ecg.rectangle"
+            case .scope: "waveform.path.ecg"
+            }
+        }
+        var toolID: String {
+            switch self {
+            case .meter: "multimeter"
+            case .scan: "scan_tool"
+            case .scope: "scope"
+            }
+        }
+    }
+    struct Reading: Hashable, Codable {
+        let label: String
+        let value: String
+        let reference: String
+        // Normalized illustrative waveform, not an OEM waveform or physical measurement.
+        let samples: [Double]?
+    }
+    let kind: Kind
+    let readings: [Reading]
+}
+
+struct InteractiveCapture {
+    private(set) var captured: Set<Int> = []
+
+    mutating func record(index: Int, in instrument: InteractiveDiagnostic) {
+        guard instrument.readings.indices.contains(index) else { return }
+        captured.insert(index)
+    }
+
+    func isComplete(for instrument: InteractiveDiagnostic) -> Bool {
+        !instrument.readings.isEmpty && instrument.readings.indices.allSatisfy { captured.contains($0) }
+    }
+}
+
 struct Inspection: Identifiable, Hashable, Codable {
     let id: String
     let view: BayView
@@ -60,6 +118,7 @@ struct Inspection: Identifiable, Hashable, Codable {
     let toolID: String
     let productive: Bool
     let finding: String
+    var interactive: InteractiveDiagnostic? = nil
 }
 
 struct DiagnosisChoice: Identifiable, Hashable, Codable {
@@ -73,7 +132,7 @@ struct DiagnosticCase: Identifiable, Hashable, Codable {
     let difficulty: Difficulty
     var brand: String?
     var repairOrder: RepairOrder
-    let tools: [DiagnosticTool]
+    var tools: [DiagnosticTool]
     var inspections: [Inspection]
     var causes: [DiagnosisChoice]
     var repairs: [DiagnosisChoice]
@@ -92,6 +151,59 @@ struct DiagnosticCase: Identifiable, Hashable, Codable {
         copy.causes.shuffle()
         copy.repairs.shuffle()
         copy.inspections.shuffle()
+        return copy
+    }
+
+    // Original orders use a mix of old templates. Give them additional low-value
+    // checks without altering their original fault, productive evidence or ID.
+    func withLegacyDiagnosticDiversion(availableTools: [DiagnosticTool]) -> DiagnosticCase {
+        var copy = self
+        let needed = max(0, difficulty.minimumNonProductiveTests - inspections.filter { !$0.productive }.count)
+        guard needed > 0 else { return copy }
+        let subject = ([repairOrder.complaint, repairOrder.notes, rootCause, correctRepair]
+                       + causes.map(\.text) + repairs.map(\.text)
+                       + inspections.flatMap { [$0.label, $0.finding] }).joined(separator: " ")
+        struct Candidate {
+            let key: String
+            let view: BayView
+            let label: String
+            let tool: String
+            let finding: String
+            let excluded: String
+        }
+        let options: [Candidate] = [
+            .init(key: "monitor", view: .cockpit, label: "Other monitor status", tool: "scan_tool", finding: "Monitors outside the affected system add no new fault data.", excluded: "monitor|readiness|pending fault"),
+            .init(key: "snapshot", view: .cockpit, label: "Stationary data snapshot", tool: "scan_tool", finding: "A stationary snapshot adds nothing to the observations already recorded.", excluded: "stationary|snapshot|at rest|parked"),
+            .init(key: "freeze", view: .cockpit, label: "Earlier event review", tool: "scan_tool", finding: "Earlier event information does not add another symptom-specific clue.", excluded: "event|history|freeze.frame|stored"),
+            .init(key: "temp", view: .cockpit, label: "Ambient reading comparison", tool: "scan_tool", finding: "Ambient reading agrees with shop temperature.", excluded: "ambient|temperature|cool|hot|cold|heat|therm"),
+            .init(key: "cover", view: .underHood, label: "Fuse enclosure inspection", tool: "flashlight", finding: "Enclosure is secure and dry; this does not test circuit operation.", excluded: "fuse|relay|moisture|water|rain|enclosure"),
+            .init(key: "loom", view: .underHood, label: "Adjacent harness supports", tool: "flashlight", finding: "Visible outer supports in an unaffected area are secure.", excluded: "harness|wire|connector|chaf|rub|bracket"),
+            .init(key: "mount", view: .underCar, label: "Mount visual check", tool: "flashlight", finding: "Accessible mounts show no obvious separation at rest.", excluded: "mount|vibrat|rattle|noise|knock|shudder|clunk|movement"),
+            .init(key: "shield", view: .underCar, label: "Underbody shield survey", tool: "flashlight", finding: "Adjacent shield is seated without loose fasteners.", excluded: "shield|undertray|contact|noise|rattle|vibrat"),
+            .init(key: "belt", view: .underHood, label: "Belt surface survey", tool: "flashlight", finding: "Visible belt surface has no obvious cracking.", excluded: "belt|alternat|pulley|starter|charge|hybrid|electric|compressor"),
+            .init(key: "lamp", view: .exterior, label: "Exterior marker lamp check", tool: "flashlight", finding: "Marker lamps illuminate normally.", excluded: "lamp|light|bulb|voltage|battery"),
+            .init(key: "filter", view: .cockpit, label: "Cabin filter survey", tool: "flashlight", finding: "The filter is visibly clear of debris.", excluded: "filter|blower|cabin|airflow|hvac|climate"),
+            .init(key: "trim", view: .cockpit, label: "Control panel trim", tool: "flashlight", finding: "The panel bezel is seated normally.", excluded: "panel|dash|trim|rattle|noise|switch"),
+            .init(key: "profile", view: .cockpit, label: "Vehicle profile confirmation", tool: "scan_tool", finding: "The vehicle selection matches the repair order but supplies no new fault information.", excluded: "profile|coding|vin|software|program|calibration"),
+            .init(key: "sill", view: .exterior, label: "Door sill trim survey", tool: "flashlight", finding: "The sill trim is firmly seated.", excluded: "door|trim|sill|body|rattle|noise"),
+            .init(key: "visor", view: .cockpit, label: "Visor retention check", tool: "flashlight", finding: "The visor stays secured in its normal stowed position.", excluded: "visor|interior|rattle|noise"),
+            .init(key: "rearview", view: .cockpit, label: "Rearview mirror mounting", tool: "flashlight", finding: "The interior mirror mount is secure.", excluded: "mirror|noise|rattle|vibrat|camera"),
+            .init(key: "grille", view: .exterior, label: "Grille retention survey", tool: "flashlight", finding: "Visible grille fasteners are seated.", excluded: "grille|cooling|radiator|rattle|noise"),
+            .init(key: "seat", view: .cockpit, label: "Seat adjustment check", tool: "flashlight", finding: "Front seat adjustment operates normally.", excluded: "seat|headrest|occupant|restraint")
+        ]
+        let salt = id.utf8.reduce(0) { ($0 + Int($1)) % options.count }
+        let rotated = Array(options[salt...]) + Array(options[..<salt])
+        let eligible = rotated.filter { candidate in
+            subject.range(of: candidate.excluded, options: [.regularExpression, .caseInsensitive]) == nil
+            && !inspections.contains { $0.label.caseInsensitiveCompare(candidate.label) == .orderedSame }
+        }
+        for candidate in eligible.prefix(needed) {
+            guard let tool = availableTools.first(where: { $0.id == candidate.tool }) else { continue }
+            copy.inspections.append(.init(id: "legacy-extra-\(candidate.key)", view: candidate.view,
+                                          label: candidate.label, toolID: tool.id,
+                                          productive: false, finding: candidate.finding))
+            if !copy.tools.contains(where: { $0.id == tool.id }) { copy.tools.append(tool) }
+        }
         return copy
     }
 

@@ -24,6 +24,9 @@ final class MasterMechanicTests: XCTestCase {
             XCTAssertFalse(diagnosticCase.repairOrder.vehicle.isEmpty)
             XCTAssertFalse(diagnosticCase.repairOrder.complaint.isEmpty)
             XCTAssertFalse(diagnosticCase.inspections.isEmpty)
+            XCTAssertGreaterThanOrEqual(diagnosticCase.inspections.filter { !$0.productive }.count,
+                                        diagnosticCase.difficulty.minimumNonProductiveTests, diagnosticCase.id)
+            XCTAssertEqual(Set(diagnosticCase.inspections.map(\.id)).count, diagnosticCase.inspections.count, diagnosticCase.id)
             XCTAssertEqual(diagnosticCase.causes.filter(\.correct).count, 1, diagnosticCase.id)
             XCTAssertEqual(diagnosticCase.repairs.filter(\.correct).count, 1, diagnosticCase.id)
 
@@ -62,7 +65,8 @@ final class MasterMechanicTests: XCTestCase {
             XCTAssertGreaterThanOrEqual(item.tools.count, 2)
             let minimum = item.difficulty == .diagnostic ? 4 : (item.difficulty.isPro ? 3 : 2)
             XCTAssertGreaterThanOrEqual(item.inspections.filter(\.productive).count, minimum, item.id)
-            XCTAssertTrue(item.inspections.contains { !$0.productive })
+            XCTAssertGreaterThanOrEqual(item.inspections.filter { !$0.productive }.count,
+                                        item.difficulty.minimumNonProductiveTests, item.id)
         }
     }
 
@@ -274,6 +278,135 @@ final class MasterMechanicTests: XCTestCase {
         XCTAssertEqual(progress.points, 0)
         XCTAssertEqual(progress.completedCases, 0)
         XCTAssertTrue(progress.history.isEmpty)
+    }
+
+    func testInteractiveInstrumentsAcrossAdvancedDifficulties() throws {
+        let advanced: [Difficulty] = [.technician, .senior, .master, .diagnostic]
+        var kinds: Set<InteractiveDiagnostic.Kind> = []
+        var instrumentCount = 0
+        for difficulty in advanced {
+            let cases = AppData.shared.playableCases.filter { $0.difficulty == difficulty }
+            let tests = cases.flatMap(\.inspections).filter { $0.interactive != nil }
+            XCTAssertGreaterThanOrEqual(tests.count, 5, difficulty.rawValue)
+            for test in tests {
+                let instrument = try XCTUnwrap(test.interactive)
+                kinds.insert(instrument.kind)
+                instrumentCount += 1
+                XCTAssertEqual(test.toolID, instrument.kind.toolID)
+                XCTAssertTrue(test.productive)
+                XCTAssertGreaterThanOrEqual(instrument.readings.count, 2)
+                XCTAssertEqual(Set(instrument.readings.map(\.label)).count, instrument.readings.count)
+                for reading in instrument.readings {
+                    XCTAssertFalse(reading.value.isEmpty)
+                    XCTAssertFalse(reading.reference.isEmpty)
+                    if instrument.kind == .scope {
+                        let samples = try XCTUnwrap(reading.samples)
+                        XCTAssertGreaterThanOrEqual(samples.count, 3)
+                        XCTAssertTrue(samples.allSatisfy { (0...1).contains($0) })
+                    }
+                }
+
+                var capture = InteractiveCapture()
+                XCTAssertFalse(capture.isComplete(for: instrument))
+                capture.record(index: -1, in: instrument)
+                XCTAssertTrue(capture.captured.isEmpty)
+                capture.record(index: 0, in: instrument)
+                capture.record(index: 0, in: instrument)
+                XCTAssertEqual(capture.captured.count, 1)
+                XCTAssertFalse(capture.isComplete(for: instrument))
+                for index in instrument.readings.indices { capture.record(index: index, in: instrument) }
+                XCTAssertTrue(capture.isComplete(for: instrument))
+            }
+        }
+        XCTAssertGreaterThanOrEqual(instrumentCount, 32)
+        XCTAssertEqual(kinds, [.meter, .scan, .scope])
+    }
+
+    @MainActor
+    func testAchievementsRemainEarnedAfterStreakLossAndHistoryRollover() throws {
+        let suite = UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let item = try XCTUnwrap(AppData.shared.playableCases.first { $0.difficulty == .diagnostic })
+        let progress = ProgressStore(defaults: defaults)
+        for _ in 0..<8 {
+            progress.record(case: item, score: 100, solved: true, tests: 4, wastedTests: 0)
+        }
+        let unlocked = progress.earnedAchievementIDs
+        XCTAssertTrue(["first_ro", "flawless", "flawless5", "streak5", "streak8", "big_ticket"].allSatisfy { unlocked.contains($0) })
+
+        progress.record(case: item, score: 0, solved: false, tests: 5, wastedTests: 5)
+        XCTAssertEqual(progress.streak, 0)
+        XCTAssertTrue(unlocked.isSubset(of: progress.earnedAchievementIDs))
+        XCTAssertTrue(progress.earnedAchievementIDs.contains("goose_egg"))
+        XCTAssertTrue(progress.earnedAchievementIDs.contains("parts_cannon"))
+        let earnedBeforeReplays = progress.earnedAchievementIDs
+        for _ in 0..<250 {
+            progress.record(case: item, score: 0, solved: false, tests: 5, wastedTests: 5, replay: true)
+        }
+        let restored = ProgressStore(defaults: defaults)
+        XCTAssertEqual(restored.history.count, 250)
+        XCTAssertEqual(restored.earnedAchievementIDs, earnedBeforeReplays)
+        XCTAssertEqual(restored.totalWastedTests, 5)
+        restored.reset()
+        XCTAssertTrue(restored.earnedAchievementIDs.isEmpty)
+        XCTAssertEqual(restored.totalWastedTests, 0)
+        XCTAssertTrue(ProgressStore(defaults: defaults).earnedAchievementIDs.isEmpty)
+    }
+
+    @MainActor
+    func testLifetimeAchievementCountersSurviveRollover() throws {
+        let suite = UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let item = try XCTUnwrap(AppData.shared.playableCases.first)
+        let progress = ProgressStore(defaults: defaults)
+        for _ in 0..<4 {
+            progress.record(case: item, score: 95, solved: true, tests: 2, wastedTests: 0)
+        }
+        progress.record(case: item, score: 0, solved: false, tests: 49, wastedTests: 49)
+        XCTAssertFalse(progress.earnedAchievementIDs.contains("flawless5"))
+        XCTAssertFalse(progress.earnedAchievementIDs.contains("grease_monkey"))
+        for _ in 0..<250 {
+            progress.record(case: item, score: 100, solved: true, tests: 2, wastedTests: 0, replay: true)
+        }
+        let restored = ProgressStore(defaults: defaults)
+        restored.record(case: item, score: 95, solved: true, tests: 2, wastedTests: 0)
+        XCTAssertTrue(restored.earnedAchievementIDs.contains("flawless5"))
+        restored.record(case: item, score: 80, solved: true, tests: 3, wastedTests: 1)
+        XCTAssertTrue(restored.earnedAchievementIDs.contains("grease_monkey"))
+    }
+
+    @MainActor
+    func testLegacyAchievementMigrationRecoversHistoricalStreak() throws {
+        let suite = UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let item = try XCTUnwrap(AppData.shared.playableCases.first)
+        var oldHistory: [CaseHistoryEntry] = []
+        for index in (0..<9).reversed() {
+            let solved = index < 8
+            let score = solved ? 95 : 0
+            let xp = solved ? 475 : 0
+            let date = Date(timeIntervalSince1970: Double(index))
+            let entry = CaseHistoryEntry(id: UUID(), caseID: item.id, vehicle: item.repairOrder.vehicle,
+                                         difficulty: item.difficulty, brand: item.brand,
+                                         score: score, xp: xp, solved: solved, tests: 2,
+                                         wastedTests: 0, replay: false, date: date)
+            oldHistory.append(entry)
+        }
+        defaults.set(try JSONEncoder().encode(oldHistory), forKey: "progress.history")
+        defaults.set(9, forKey: "progress.completed")
+        defaults.set(8, forKey: "progress.correct")
+        defaults.set(3800, forKey: "progress.points")
+        defaults.set(0, forKey: "progress.streak")
+        let migrated = ProgressStore(defaults: defaults)
+        XCTAssertEqual(migrated.streak, 0)
+        XCTAssertTrue(migrated.earnedAchievementIDs.contains("streak8"))
+        XCTAssertTrue(migrated.earnedAchievementIDs.contains("flawless5"))
+        XCTAssertTrue(migrated.earnedAchievementIDs.contains("goose_egg"))
+        XCTAssertNotNil(defaults.stringArray(forKey: "progress.earnedAchievements"))
+        XCTAssertEqual(ProgressStore(defaults: defaults).earnedAchievementIDs, migrated.earnedAchievementIDs)
     }
 
     private func localStoreKitURL() -> URL {

@@ -33,6 +33,14 @@
         "toolID": "multimeter",
         "productive": true,
         "finding": "Connector passes a loaded 12 V test in both directions. The isolated motor reads OL against a 1–4 Ω spec."
+      },
+      {
+        "id": "extra-windowfuse",
+        "view": "Under Hood",
+        "label": "Fuse cover condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Fuse enclosure is dry with its cap seated. Circuit operation is not measured."
       }
     ],
     "correct": {
@@ -89,6 +97,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Leak-check solution bubbles from a split in the air tube at the retaining clip."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
       }
     ],
     "correct": {
@@ -145,6 +161,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Both blades have smooth edges."
+      },
+      {
+        "id": "extra-wiperfluid",
+        "view": "Exterior",
+        "label": "Washer reservoir level check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Washer fluid is at the marked level."
       }
     ],
     "correct": {
@@ -201,6 +225,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Overhead switch is set to AUTO."
+      },
+      {
+        "id": "extra-grille",
+        "view": "Exterior",
+        "label": "Condenser grille survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible exterior grille openings are unobstructed."
       }
     ],
     "correct": {
@@ -257,6 +289,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "No tint film damage is visible."
+      },
+      {
+        "id": "extra-windowtrim",
+        "view": "Driver Seat",
+        "label": "Door trim retention",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible door trim clips are seated; the trim does not interfere with the control."
       }
     ],
     "correct": {
@@ -313,6 +353,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Position sensor plug is loose beside the connected motor supply. Once seated, position counts advance normally."
+      },
+      {
+        "id": "extra-tank",
+        "view": "Exterior",
+        "label": "Filler seal visual check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The accessible filler seal looks intact."
       }
     ],
     "correct": {
@@ -369,6 +417,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Air path is clear and the fan turns freely."
+      },
+      {
+        "id": "extra-rearvent",
+        "view": "Driver Seat",
+        "label": "Rear manual outlet position",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Rear manual grilles are open; their position adds no new symptom information."
       }
     ],
     "correct": {
@@ -425,6 +481,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Cable is seated and latch spring is intact."
+      },
+      {
+        "id": "extra-grille",
+        "view": "Exterior",
+        "label": "Condenser grille survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible exterior grille openings are unobstructed."
       }
     ],
     "correct": {
@@ -481,6 +545,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "USB port is clean and firmly mounted."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
       }
     ],
     "correct": {
@@ -537,6 +609,14 @@
         "toolID": "multimeter",
         "productive": false,
         "finding": "Accessory bus measures 14.1 V."
+      },
+      {
+        "id": "extra-windowfuse",
+        "view": "Under Hood",
+        "label": "Fuse cover condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Fuse enclosure is dry with its cap seated. Circuit operation is not measured."
       }
     ],
     "correct": {
@@ -593,6 +673,14 @@
         "toolID": "multimeter",
         "productive": true,
         "finding": "Disconnected coolant sensor reads 12 Ω at 18 °C. Chart calls for 2,200–2,800 Ω."
+      },
+      {
+        "id": "extra-fuelcap",
+        "view": "Exterior",
+        "label": "Fuel door latch inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Fuel door latch moves freely; this does not assess the sealed fuel system."
       }
     ],
     "correct": {
@@ -649,6 +737,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Door closes fully."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
       }
     ],
     "correct": {
@@ -705,6 +801,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Exhaust outlet is unobstructed."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
       }
     ],
     "correct": {
@@ -761,6 +865,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "No external impact marks are visible."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
       }
     ],
     "correct": {
@@ -817,6 +929,14 @@
         "toolID": "multimeter",
         "productive": true,
         "finding": "With port at atmospheric pressure, reference is 5.01 V and ground drop 0.01 V. Signal is 4.6 V against 3.6–3.8 V expected here."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
       }
     ],
     "correct": {
@@ -873,6 +993,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Outlet is round and clear."
+      },
+      {
+        "id": "extra-trim",
+        "view": "Driver Seat",
+        "label": "Control panel fit",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The control panel bezel is seated with no loose trim."
       }
     ],
     "correct": {
@@ -929,6 +1057,14 @@
         "toolID": "multimeter",
         "productive": true,
         "finding": "Removed original relay measures OL across the coil. Specification is 65–85 Ω."
+      },
+      {
+        "id": "extra-exhaust",
+        "view": "Under Vehicle",
+        "label": "Exhaust hanger condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible hangers are intact and there is no obvious contact with the body."
       }
     ],
     "correct": {
@@ -985,6 +1121,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Fresh coolant tracks start at the vent of the full overflow bottle."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
       }
     ],
     "correct": {
@@ -1041,6 +1185,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Felt-like lint jams the tiny aspirator rotor. It spins normally once cleared."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
       }
     ],
     "correct": {
@@ -1097,6 +1249,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "No leaves block the air intake."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
       }
     ],
     "correct": {
@@ -1153,6 +1313,14 @@
         "toolID": "pressure_gauge",
         "productive": true,
         "finding": "On a sealed test fixture the master cylinder loses 40% pressure in 15 seconds at fixed piston position. No external leakage."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
       }
     ],
     "correct": {
@@ -1209,6 +1377,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Equalizer tilts hard right. Broken inner strands emerge from the right sheath. Left wheel lever moves normally."
+      },
+      {
+        "id": "extra-rackboot",
+        "view": "Under Vehicle",
+        "label": "Steering rack dust-boot survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Boots are intact and dry externally."
       }
     ],
     "correct": {
@@ -1265,6 +1441,14 @@
         "toolID": "gauge",
         "productive": true,
         "finding": "Total front toe is −0.48° against +0.05° to +0.15° specified. Camber and ride heights are in range."
+      },
+      {
+        "id": "extra-splash",
+        "view": "Under Vehicle",
+        "label": "Splash shield inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Shield is secured and not touching adjacent components."
       }
     ],
     "correct": {
@@ -1321,6 +1505,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "A flat spot on the inner rim matches the low point recorded on the fixture."
+      },
+      {
+        "id": "extra-drivevisual",
+        "view": "Under Vehicle",
+        "label": "Adjacent underbody cover check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "An adjacent underbody cover is seated; visual survey adds no new fault evidence."
       }
     ],
     "correct": {
@@ -1377,6 +1569,14 @@
         "toolID": "gauge",
         "productive": true,
         "finding": "Right outer stud moves 1.3 mm relative to its socket. Maximum allowed play is 0.2 mm."
+      },
+      {
+        "id": "extra-fluid",
+        "view": "Under Vehicle",
+        "label": "Transmission exterior inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Transmission case is dry externally, with no new leakage evident."
       }
     ],
     "correct": {
@@ -1433,6 +1633,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "On the service fixture the unloaded left spring falls 32 mm below the matching free-length mark. Seats and links are undamaged."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
       }
     ],
     "correct": {
@@ -1489,6 +1697,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Both backrests lock firmly in place."
+      },
+      {
+        "id": "extra-temp",
+        "view": "Driver Seat",
+        "label": "Ambient temperature plausibility",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Ambient reading agrees with shop temperature."
       }
     ],
     "correct": {
@@ -1545,6 +1761,14 @@
         "toolID": "gauge",
         "productive": true,
         "finding": "Upper link ball stud has 1.1 mm clearance within its socket. Specification allows no perceptible play."
+      },
+      {
+        "id": "extra-fluid",
+        "view": "Under Vehicle",
+        "label": "Transmission exterior inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Transmission case is dry externally, with no new leakage evident."
       }
     ],
     "correct": {
@@ -1601,6 +1825,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Sizes match the door placard."
+      },
+      {
+        "id": "extra-fluid",
+        "view": "Under Vehicle",
+        "label": "Transmission exterior inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Transmission case is dry externally, with no new leakage evident."
       }
     ],
     "correct": {
@@ -1657,6 +1889,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "ID labels on the mounted winter set match all four live transmissions. Summer set tags match stored IDs."
+      },
+      {
+        "id": "extra-noise",
+        "view": "Under Vehicle",
+        "label": "Adjacent visual contact survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "An adjacent bracket shows no fresh contact marks; this does not reproduce the reported noise."
       }
     ],
     "correct": {
@@ -1713,6 +1953,14 @@
         "toolID": "multimeter",
         "productive": true,
         "finding": "After lead compensation the disconnected third plug reads OL. Other plugs measure 0.7 Ω against a 0.5–1.0 Ω spec."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
       }
     ],
     "correct": {
@@ -1769,6 +2017,14 @@
         "toolID": "pressure_gauge",
         "productive": true,
         "finding": "At specified test flow inlet is 4.2 bar and outlet 1.6 bar. Minimum inlet is 4 bar and maximum drop is 0.4 bar."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
       }
     ],
     "correct": {
@@ -1825,6 +2081,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "The pre-filter tube leads to the sensor's LOW port and the outlet tube to HIGH."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
       }
     ],
     "correct": {
@@ -1881,6 +2145,14 @@
         "toolID": "pressure_gauge",
         "productive": true,
         "finding": "Isolated tank hose holds the specified 30 kPa vacuum for one minute with no loss."
+      },
+      {
+        "id": "extra-grille",
+        "view": "Exterior",
+        "label": "Condenser grille survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible exterior grille openings are unobstructed."
       }
     ],
     "correct": {
@@ -1937,6 +2209,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "A tear runs through the folded edge of the actuator diaphragm."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
       }
     ],
     "correct": {
@@ -1993,6 +2273,14 @@
         "toolID": "smoke_machine",
         "productive": true,
         "finding": "Regulated test smoke introduced at the tailpipe emerges only from the center of the flex sleeve."
+      },
+      {
+        "id": "extra-tank",
+        "view": "Exterior",
+        "label": "Filler seal visual check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The accessible filler seal looks intact."
       }
     ],
     "correct": {
@@ -2049,6 +2337,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Clock matches local time."
+      },
+      {
+        "id": "extra-grille",
+        "view": "Exterior",
+        "label": "Condenser grille survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible exterior grille openings are unobstructed."
       }
     ],
     "correct": {
@@ -2105,6 +2401,14 @@
         "toolID": "scan_tool",
         "productive": false,
         "finding": "No recent session faults."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
       }
     ],
     "correct": {
@@ -2161,6 +2465,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Weatherstrip is intact all around."
+      },
+      {
+        "id": "extra-evtrim",
+        "view": "Exterior",
+        "label": "Traction warning display check",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The recorded warning state is unchanged; no further fault measurements are obtained."
       }
     ],
     "correct": {
@@ -2217,6 +2529,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "The labeled EV switch connector hangs loose behind the switch. Pins and latch are intact."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
       }
     ],
     "correct": {
@@ -2273,6 +2593,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Display reads Park."
+      },
+      {
+        "id": "extra-hose",
+        "view": "Under Hood",
+        "label": "Coolant hose condition at rest",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Accessible coolant hoses have no visible splits or loose clamps."
       }
     ],
     "correct": {
@@ -2329,6 +2657,14 @@
         "toolID": "multimeter",
         "productive": true,
         "finding": "Brief test recorded 16.2 V at battery and 16.1 V at sense pin. Case ground drop was 0.04 V, limit 0.2 V."
+      },
+      {
+        "id": "extra-lampctl",
+        "view": "Driver Seat",
+        "label": "Exterior lamp switch display",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The switch position display changes normally; no additional fault event is captured."
       }
     ],
     "correct": {
@@ -2385,6 +2721,14 @@
         "toolID": "gauge",
         "productive": true,
         "finding": "Viewed from below, idler radial play measures 0.8 mm. Limit is 0.1 mm."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
       }
     ],
     "correct": {
@@ -2441,6 +2785,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Display brightness responds to the dimmer."
+      },
+      {
+        "id": "extra-enginebay",
+        "view": "Under Hood",
+        "label": "Engine bay foreign-object check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No loose external objects are found around the engine compartment."
       }
     ],
     "correct": {
@@ -2497,6 +2849,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "No trim traps the base of the shifter."
+      },
+      {
+        "id": "extra-wheelvisual",
+        "view": "Under Vehicle",
+        "label": "Adjacent suspension attachment check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible fasteners on an unaffected suspension corner are seated."
       }
     ],
     "correct": {
@@ -2553,6 +2913,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Housing slides 11 mm in its bracket where the retaining clip is absent. Selector reaches the gate manually with engine off."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
       }
     ],
     "correct": {
@@ -2609,6 +2977,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Dried mud completely plugs the vent cap. Cover seam is dry."
+      },
+      {
+        "id": "extra-grille",
+        "view": "Exterior",
+        "label": "Condenser grille survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible exterior grille openings are unobstructed."
       }
     ],
     "correct": {
@@ -2665,6 +3041,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Gel deposits bind the float at the bottom of its guide tube."
+      },
+      {
+        "id": "extra-wiperarm",
+        "view": "Exterior",
+        "label": "Wiper arm mounting check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible mounting on the opposite wiper arm is secure."
       }
     ],
     "correct": {
@@ -2721,6 +3105,14 @@
         "toolID": "gauge",
         "productive": true,
         "finding": "Coating over the original transducer measures 260 μm. Maximum permitted film is 120 μm."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
       }
     ],
     "correct": {
@@ -2777,6 +3169,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Fins are clear of debris."
+      },
+      {
+        "id": "extra-intakeboot",
+        "view": "Under Hood",
+        "label": "Air inlet visual survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The accessible air inlet appears seated; no new observation from the visual survey."
       }
     ],
     "correct": {
@@ -2833,6 +3233,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Belt sits squarely in its pulleys."
+      },
+      {
+        "id": "extra-tank",
+        "view": "Exterior",
+        "label": "Filler seal visual check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The accessible filler seal looks intact."
       }
     ],
     "correct": {
@@ -2889,6 +3297,14 @@
         "toolID": "gauge",
         "productive": true,
         "finding": "Brushes measure 3 mm against a 7 mm minimum. Springs bottom before the brushes touch the commutator."
+      },
+      {
+        "id": "extra-splash",
+        "view": "Under Vehicle",
+        "label": "Splash shield inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Shield is secured and not touching adjacent components."
       }
     ],
     "correct": {
@@ -2945,6 +3361,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Correct part number, tight bolts and intact teeth. An extra 0.8 mm shim is stacked behind the specified one."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
       }
     ],
     "correct": {
@@ -3001,6 +3425,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Cover gasket is properly seated."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
       }
     ],
     "correct": {
@@ -3057,6 +3489,14 @@
         "toolID": "multimeter",
         "productive": true,
         "finding": "Coil pulls in. Bench load test measures 11.8 V across closed contacts, maximum 0.2 V."
+      },
+      {
+        "id": "extra-linkage",
+        "view": "Under Vehicle",
+        "label": "Unloaded shift linkage check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible linkage moves freely without loose external fasteners."
       }
     ],
     "correct": {
@@ -3113,6 +3553,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "With battery isolated, green corrosion fills the crimp barrel at the lower alternator lug."
+      },
+      {
+        "id": "extra-fluid",
+        "view": "Under Vehicle",
+        "label": "Transmission exterior inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Transmission case is dry externally, with no new leakage evident."
       }
     ],
     "correct": {
@@ -3169,6 +3617,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Both headlamp plugs are dry."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
       }
     ],
     "correct": {
@@ -3225,6 +3681,14 @@
         "toolID": "gauge",
         "productive": true,
         "finding": "Static belt tension is 180 N against 380–430 N specified. Alternator turns freely with the belt removed."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
       }
     ],
     "correct": {
@@ -3281,6 +3745,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Installed approved battery is labeled 75 Ah AGM. Terminals and monitor plug are secure."
+      },
+      {
+        "id": "extra-lens",
+        "view": "Exterior",
+        "label": "Adjacent lamp lens survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lens is clean with no visible impact damage."
       }
     ],
     "correct": {
@@ -3337,6 +3809,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "All hinge bolts are secure."
+      },
+      {
+        "id": "extra-lampseal",
+        "view": "Exterior",
+        "label": "Lamp housing moisture check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Housing has no visible condensation at the time of inspection."
       }
     ],
     "correct": {
@@ -3393,6 +3873,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "On the removed unit, the float binds at its lower stop on a distorted guide."
+      },
+      {
+        "id": "extra-linkage",
+        "view": "Under Vehicle",
+        "label": "Unloaded shift linkage check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible linkage moves freely without loose external fasteners."
       }
     ],
     "correct": {
@@ -3449,6 +3937,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Lower mounts are intact."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
       }
     ],
     "correct": {
@@ -3505,6 +4001,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Visible coolant fills the hollow float and it rests on the bottom despite correct level."
+      },
+      {
+        "id": "extra-lens",
+        "view": "Exterior",
+        "label": "Adjacent lamp lens survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lens is clean with no visible impact damage."
       }
     ],
     "correct": {
@@ -3561,6 +4065,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Filler door spring works smoothly."
+      },
+      {
+        "id": "extra-grille",
+        "view": "Exterior",
+        "label": "Condenser grille survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible exterior grille openings are unobstructed."
       }
     ],
     "correct": {
@@ -3617,6 +4129,14 @@
         "toolID": "multimeter",
         "productive": true,
         "finding": "Removed sender reads 220 Ω at 20 °C. Its part chart calls for 220 Ω, but this engine requires 2.5 kΩ."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
       }
     ],
     "correct": {
@@ -3673,6 +4193,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "No obstruction is visible."
+      },
+      {
+        "id": "extra-fuelcap",
+        "view": "Exterior",
+        "label": "Fuel door latch inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Fuel door latch moves freely; this does not assess the sealed fuel system."
       }
     ],
     "correct": {
@@ -3729,6 +4257,14 @@
         "toolID": "scan_tool",
         "productive": true,
         "finding": "Low response before seating. The same sensor passes with the specified clamping torque restored."
+      },
+      {
+        "id": "extra-temp",
+        "view": "Driver Seat",
+        "label": "Ambient temperature plausibility",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Ambient reading agrees with shop temperature."
       }
     ],
     "correct": {
@@ -3785,6 +4321,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "No trim contacts the steering wheel."
+      },
+      {
+        "id": "extra-temp",
+        "view": "Driver Seat",
+        "label": "Ambient temperature plausibility",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Ambient reading agrees with shop temperature."
       }
     ],
     "correct": {
@@ -3841,6 +4385,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "With power isolated and hoses off, the clear impeller is locked at a rusted shaft bearing."
+      },
+      {
+        "id": "extra-exhaust",
+        "view": "Under Vehicle",
+        "label": "Exhaust hanger condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible hangers are intact and there is no obvious contact with the body."
       }
     ],
     "correct": {
@@ -3897,6 +4449,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Grille openings are clear."
+      },
+      {
+        "id": "extra-hvacinlet",
+        "view": "Driver Seat",
+        "label": "Temperature control display",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The selected temperature appears correctly on the display; no additional operating data is obtained."
       }
     ],
     "correct": {
@@ -3953,6 +4513,14 @@
         "toolID": "multimeter",
         "productive": true,
         "finding": "At room temperature the disconnected probe reads 9 Ω, specified 2.2–2.8 kΩ."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
       }
     ],
     "correct": {
@@ -4009,6 +4577,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Fresh dye emerges at a stone pit in a condenser tube. No other tracer shows."
+      },
+      {
+        "id": "extra-filter",
+        "view": "Driver Seat",
+        "label": "Cabin filter condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Filter is seated and visibly clear of debris."
       }
     ],
     "correct": {
@@ -4065,6 +4641,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Shutters open smoothly."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
       }
     ],
     "correct": {
@@ -4121,6 +4705,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Cable reaches both stops. On the removed valve, the internal shutter remains fixed across the port."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
       }
     ],
     "correct": {
@@ -4177,6 +4769,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Inlet seal sits flat."
+      },
+      {
+        "id": "extra-battcase",
+        "view": "Under Hood",
+        "label": "Auxiliary battery case inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The auxiliary battery enclosure is secure and has no visible swelling."
       }
     ],
     "correct": {
@@ -4233,6 +4833,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "On the isolated assembly the cracked plastic hub turns freely around the shaft."
+      },
+      {
+        "id": "extra-reservoir",
+        "view": "Under Hood",
+        "label": "Reservoir cap condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Accessible non-affected reservoir cap is seated; no fresh residue is observed."
       }
     ],
     "correct": {
@@ -4289,6 +4897,14 @@
         "toolID": "multimeter",
         "productive": true,
         "finding": "The isolated pushbutton reads OL at rest and pressed. Pressed spec is less than 2 Ω."
+      },
+      {
+        "id": "extra-lampseal",
+        "view": "Exterior",
+        "label": "Lamp housing moisture check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Housing has no visible condensation at the time of inspection."
       }
     ],
     "correct": {
@@ -4345,6 +4961,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Rear vanes adjust freely."
+      },
+      {
+        "id": "extra-grille",
+        "view": "Exterior",
+        "label": "Condenser grille survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible exterior grille openings are unobstructed."
       }
     ],
     "correct": {
@@ -4401,6 +5025,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Air flows from the selected outlets."
+      },
+      {
+        "id": "extra-trim",
+        "view": "Driver Seat",
+        "label": "Control panel fit",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The control panel bezel is seated with no loose trim."
       }
     ],
     "correct": {
@@ -4457,6 +5089,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "A dense lint layer covers nearly the entire inlet side of the evaporator."
+      },
+      {
+        "id": "extra-hvacinlet",
+        "view": "Driver Seat",
+        "label": "Temperature control display",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The selected temperature appears correctly on the display; no additional operating data is obtained."
       }
     ],
     "correct": {
@@ -4513,6 +5153,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "The sensing bulb hangs in warm air beside its empty clamp. Returning it to the tube restores 8 °C superheat."
+      },
+      {
+        "id": "extra-lens",
+        "view": "Exterior",
+        "label": "Adjacent lamp lens survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lens is clean with no visible impact damage."
       }
     ],
     "correct": {
@@ -4569,6 +5217,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Knob pointer is correctly indexed."
+      },
+      {
+        "id": "extra-rearvent",
+        "view": "Driver Seat",
+        "label": "Rear manual outlet position",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Rear manual grilles are open; their position adds no new symptom information."
       }
     ],
     "correct": {
@@ -4625,6 +5281,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Both lenses are clear."
+      },
+      {
+        "id": "extra-lampmount",
+        "view": "Exterior",
+        "label": "Lamp mounting tabs",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lamp mounting tabs are seated and undamaged."
       }
     ],
     "correct": {
@@ -4681,6 +5345,14 @@
         "toolID": "multimeter",
         "productive": true,
         "finding": "Contacts measure OL with plunger pressed fully. Closed limit is 0.5 Ω."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
       }
     ],
     "correct": {
@@ -4737,6 +5409,14 @@
         "toolID": "multimeter",
         "productive": true,
         "finding": "Sensor measures 1 Ω in both test conditions. Daylight spec is 1.5–2.5 kΩ and darkness spec is 150–300 Ω."
+      },
+      {
+        "id": "extra-lampmount",
+        "view": "Exterior",
+        "label": "Lamp mounting tabs",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lamp mounting tabs are seated and undamaged."
       }
     ],
     "correct": {
@@ -4793,6 +5473,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "All selector detents engage."
+      },
+      {
+        "id": "extra-wiperarm",
+        "view": "Exterior",
+        "label": "Wiper arm mounting check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible mounting on the opposite wiper arm is secure."
       }
     ],
     "correct": {
@@ -4849,6 +5537,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "The high brush braid has parted at its crimp. The low brush lead is intact."
+      },
+      {
+        "id": "extra-wiperarm",
+        "view": "Exterior",
+        "label": "Wiper arm mounting check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible mounting on the opposite wiper arm is secure."
       }
     ],
     "correct": {
@@ -4905,6 +5601,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "The pivot moves freely by hand with drive removed. Motor turns, but five teeth are missing from the output sector."
+      },
+      {
+        "id": "extra-tank",
+        "view": "Exterior",
+        "label": "Filler seal visual check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The accessible filler seal looks intact."
       }
     ],
     "correct": {
@@ -4961,6 +5665,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Cover lock is intact."
+      },
+      {
+        "id": "extra-lens",
+        "view": "Exterior",
+        "label": "Adjacent lamp lens survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lens is clean with no visible impact damage."
       }
     ],
     "correct": {
@@ -5017,6 +5729,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Rod operates the latch freely. The powered input hub spins inside a stationary clutch output even with linkage detached."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
       }
     ],
     "correct": {
@@ -5073,6 +5793,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "The two frayed ends of the drive belt lie beside the pulley. Carriage rolls freely."
+      },
+      {
+        "id": "extra-linkage",
+        "view": "Under Vehicle",
+        "label": "Unloaded shift linkage check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible linkage moves freely without loose external fasteners."
       }
     ],
     "correct": {
@@ -5129,6 +5857,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Hold-down is secure."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
       }
     ],
     "correct": {
@@ -5185,6 +5921,14 @@
         "toolID": "multimeter",
         "productive": true,
         "finding": "Feed sustains 12.4 V under load. Isolated heater measures OL against 20–28 Ω specified."
+      },
+      {
+        "id": "extra-wiperarm",
+        "view": "Exterior",
+        "label": "Wiper arm mounting check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible mounting on the opposite wiper arm is secure."
       }
     ],
     "correct": {
@@ -5241,6 +5985,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Both dash grilles sit flush."
+      },
+      {
+        "id": "extra-tank",
+        "view": "Exterior",
+        "label": "Filler seal visual check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The accessible filler seal looks intact."
       }
     ],
     "correct": {
@@ -5297,6 +6049,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "On a service fixture the dark half switches sides when the two identical light strips are exchanged."
+      },
+      {
+        "id": "extra-lampseal",
+        "view": "Exterior",
+        "label": "Lamp housing moisture check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Housing has no visible condensation at the time of inspection."
       }
     ],
     "correct": {
@@ -5353,6 +6113,14 @@
         "toolID": "multimeter",
         "productive": true,
         "finding": "A test load across the module supply and return holds 12.5 V with accessories on."
+      },
+      {
+        "id": "extra-trim",
+        "view": "Driver Seat",
+        "label": "Control panel fit",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The control panel bezel is seated with no loose trim."
       }
     ],
     "correct": {
@@ -5409,6 +6177,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "No water is visible behind the lenses."
+      },
+      {
+        "id": "extra-filter",
+        "view": "Driver Seat",
+        "label": "Cabin filter condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Filter is seated and visibly clear of debris."
       }
     ],
     "correct": {
@@ -5465,6 +6241,14 @@
         "toolID": "multimeter",
         "productive": true,
         "finding": "The isolated rocker reads OL when pressed. Closed contact limit is 1 Ω."
+      },
+      {
+        "id": "extra-lens",
+        "view": "Exterior",
+        "label": "Adjacent lamp lens survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lens is clean with no visible impact damage."
       }
     ],
     "correct": {
@@ -5521,6 +6305,14 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Filter is clear and duct attached. With power isolated the unobstructed impeller cannot turn by hand."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
       }
     ],
     "correct": {
@@ -5577,6 +6369,14 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Media balance is centered."
+      },
+      {
+        "id": "extra-tank",
+        "view": "Exterior",
+        "label": "Filler seal visual check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The accessible filler seal looks intact."
       }
     ],
     "correct": {

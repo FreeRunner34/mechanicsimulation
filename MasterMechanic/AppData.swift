@@ -48,6 +48,9 @@ final class ProgressStore: ObservableObject {
     @Published private(set) var streak: Int
     @Published private(set) var lastScore: Int
     @Published private(set) var history: [CaseHistoryEntry]
+    @Published private(set) var earnedAchievementIDs: Set<String> = []
+    private var careerFlawless = 0
+    private var careerWastedTests = 0
 
     // Keep a compact index even after a job falls out of the 250 most recent attempts.
     private struct Record: Codable {
@@ -87,7 +90,60 @@ final class ProgressStore: ObservableObject {
                 indexAttempt(id: entry.caseID, score: entry.score)
                 if !entry.replay { markPlayed(catalog[entry.caseID] ?? entry.caseID) }
             }
-            persist()
+        }
+        let career = history.filter { !$0.replay }
+        careerFlawless = defaults.object(forKey: "progress.careerFlawless") == nil
+            ? career.filter { $0.solved && $0.wastedTests == 0 && $0.score >= 90 }.count
+            : defaults.integer(forKey: "progress.careerFlawless")
+        careerWastedTests = defaults.object(forKey: "progress.careerWastedTests") == nil
+            ? career.reduce(0) { $0 + $1.wastedTests }
+            : defaults.integer(forKey: "progress.careerWastedTests")
+
+        let stored = defaults.stringArray(forKey: "progress.earnedAchievements")
+        earnedAchievementIDs = Set(stored ?? [])
+        if stored == nil {
+            recoverHistoricalAchievements(from: Array(career.reversed()))
+        }
+        earnedAchievementIDs.formUnion(eligibleAchievementIDs)
+        persist()
+    }
+
+    // Older builds only kept the latest 250 attempts, so recovery is limited
+    // to saved counters and the history that is still available.
+    private func recoverHistoricalAchievements(from career: [CaseHistoryEntry]) {
+        var run = 0
+        var previousCompleted = max(0, completedCases - career.count)
+        var previousCorrect = max(0, correctCases - career.filter(\.solved).count)
+        var levelScores: [Difficulty: (count: Int, sum: Int)] = [:]
+        let fullHistory = previousCompleted == 0
+        for entry in career {
+            run = entry.solved ? run + 1 : 0
+            if run >= 5 { earnedAchievementIDs.insert("streak5") }
+            if run >= 8 { earnedAchievementIDs.insert("streak8") }
+            previousCompleted += 1
+            previousCorrect += entry.solved ? 1 : 0
+            let priorAccuracy = Int((Double(previousCorrect) / Double(previousCompleted) * 100).rounded())
+            if previousCompleted >= 5 && priorAccuracy < 20 { earnedAchievementIDs.insert("wrong_way") }
+            if fullHistory {
+                let prior = levelScores[entry.difficulty] ?? (count: 0, sum: 0)
+                let updated = (count: prior.count + 1, sum: prior.sum + entry.score)
+                levelScores[entry.difficulty] = updated
+                if updated.count >= 2,
+                   Int((Double(updated.sum) / Double(updated.count)).rounded()) < 20 {
+                    earnedAchievementIDs.insert(Self.comebackAchievementID(entry.difficulty))
+                }
+            }
+        }
+    }
+
+    private static func comebackAchievementID(_ difficulty: Difficulty) -> String {
+        switch difficulty {
+        case .entry: "comeback_entry"
+        case .apprentice: "comeback_apprentice"
+        case .technician: "comeback_technician"
+        case .senior: "comeback_senior"
+        case .master: "comeback_master"
+        case .diagnostic: "comeback_specialist"
         }
     }
 
@@ -121,7 +177,7 @@ final class ProgressStore: ObservableObject {
     }
 
     var totalComebacks: Int { history.filter { !$0.replay && !$0.solved }.count }
-    var totalWastedTests: Int { history.filter { !$0.replay }.reduce(0) { $0 + $1.wastedTests } }
+    var totalWastedTests: Int { careerWastedTests }
 
     var rank: String {
         switch points {
@@ -147,10 +203,10 @@ final class ProgressStore: ObservableObject {
         }
     }
 
-    var earnedAchievementIDs: Set<String> {
+    private var eligibleAchievementIDs: Set<String> {
         var ids = Set<String>()
         let careerHistory = history.filter { !$0.replay }
-        let flawless = careerHistory.filter { $0.solved && $0.wastedTests == 0 && $0.score >= 90 }.count
+        let flawless = careerFlawless
         let highestAdvancedScore = careerHistory.filter { $0.difficulty == .master || $0.difficulty == .diagnostic }.map(\.score).max() ?? 0
 
         if completedCases >= 1 { ids.insert("first_ro") }
@@ -166,16 +222,8 @@ final class ProgressStore: ObservableObject {
         if totalWastedTests >= 50 { ids.insert("grease_monkey") }
         if completedCases >= 5 && accuracy < 20 { ids.insert("wrong_way") }
 
-        let comebackIDs: [Difficulty: String] = [
-            .entry: "comeback_entry",
-            .apprentice: "comeback_apprentice",
-            .technician: "comeback_technician",
-            .senior: "comeback_senior",
-            .master: "comeback_master",
-            .diagnostic: "comeback_specialist"
-        ]
         for stats in difficultyStats where stats.cases >= 2 && stats.averageScore < 20 {
-            if let id = comebackIDs[stats.difficulty] { ids.insert(id) }
+            ids.insert(Self.comebackAchievementID(stats.difficulty))
         }
         return ids
     }
@@ -192,6 +240,8 @@ final class ProgressStore: ObservableObject {
             streak = solved ? streak + 1 : 0
             lastScore = score
             points += xp
+            if solved && wastedTests == 0 && score >= 90 { careerFlawless += 1 }
+            careerWastedTests += wastedTests
         }
 
         history.insert(
@@ -212,6 +262,7 @@ final class ProgressStore: ObservableObject {
             at: 0
         )
         history = Array(history.prefix(250))
+        if !replay { earnedAchievementIDs.formUnion(eligibleAchievementIDs) }
         persist()
         return xp
     }
@@ -233,11 +284,17 @@ final class ProgressStore: ObservableObject {
         history = []
         records = [:]
         played = []
+        earnedAchievementIDs = []
+        careerFlawless = 0
+        careerWastedTests = 0
         persist()
     }
 
     private func persist() {
         defaults.set(played, forKey: "progress.played")
+        defaults.set(earnedAchievementIDs.sorted(), forKey: "progress.earnedAchievements")
+        defaults.set(careerFlawless, forKey: "progress.careerFlawless")
+        defaults.set(careerWastedTests, forKey: "progress.careerWastedTests")
         if let data = try? encoder.encode(records) { defaults.set(data, forKey: "progress.records") }
         defaults.set(points, forKey: "progress.points")
         defaults.set(completedCases, forKey: "progress.completed")
@@ -386,7 +443,8 @@ struct AppData {
                   explanation:"The shared circuit is the common denominator. Dynamic harness stress reproduces the reference collapse even though static voltage is perfect.", rootCause:"Chafed shared 5 V reference shorting to ground", correctRepair:"Repair/reroute the damaged branch and validate dynamically", takeaways:["Unrelated sensor codes can share one power/reference fault.","A good static reading does not clear an intermittent circuit."])
         ]
 
-        playableCases = originals + Self.additionalCases(using: tools) + ClassicCases.load()
+        let originalCatalog = originals + Self.additionalCases(using: tools) + ClassicCases.load()
+        playableCases = originalCatalog.map { $0.withLegacyDiagnosticDiversion(availableTools: tools) }
         playableCases += ProCatalog.load(brands: brands, tools: tools)
 
         func q(_ id:String,_ area:String,_ question:String,_ correct:String,_ a:String,_ b:String,_ cText:String,_ d:String,_ explanation:String) -> ASEQuestion {

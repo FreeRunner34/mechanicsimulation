@@ -163,6 +163,7 @@ struct CaseSessionView: View {
     @State private var repairID:String?
     @State private var showRO = true
     @State private var result:CaseResult?
+    @State private var activeInstrument: Inspection?
 
     var body: some View {
         ScrollView {
@@ -184,7 +185,7 @@ struct CaseSessionView: View {
                         VStack(alignment:.leading,spacing:8) {
                             HStack { Text(item.label).font(.headline).foregroundStyle(.white); Spacer(); if revealed.contains(item.id) { Image(systemName:item.productive ? "checkmark.seal.fill":"minus.circle.fill").foregroundStyle(item.productive ? accent:Color.secondary) } }
                             if revealed.contains(item.id) { Text(item.finding).font(.subheadline).foregroundStyle(.white.opacity(0.78)).multilineTextAlignment(.leading) }
-                            else { Text(toolID == item.toolID ? "Run test":"Select \(toolName(item.toolID))").font(.caption).foregroundStyle(toolID == item.toolID ? accent:Color.secondary) }
+                            else { Text(toolID == item.toolID ? (item.interactive != nil ? "Open interactive instrument" : "Run test") : "Select \(toolName(item.toolID))").font(.caption).foregroundStyle(toolID == item.toolID ? accent:Color.secondary) }
                         }.padding(14).background(panel).clipShape(RoundedRectangle(cornerRadius:15))
                     }.buttonStyle(.plain)
                 }
@@ -203,9 +204,28 @@ struct CaseSessionView: View {
                 }
             }
             .sheet(isPresented:$showRO){RepairOrderView(order:diagnosticCase.repairOrder)}
+            .sheet(item: $activeInstrument) { item in
+                if let instrument = item.interactive {
+                    InteractiveInstrumentView(inspection: item, instrument: instrument) {
+                        completeInspection(item)
+                    }
+                }
+            }
             .fullScreenCover(item:$result){ value in ResultView(result:value,diagnosticCase:diagnosticCase,revealed:revealed,isReplay:isReplay,next:onNext){dismiss()} }
     }
-    private func run(_ item:Inspection){ guard toolID == item.toolID else{return}; _ = revealed.insert(item.id); UIImpactFeedbackGenerator(style:.light).impactOccurred() }
+    private func run(_ item: Inspection) {
+        guard toolID == item.toolID, !revealed.contains(item.id) else { return }
+        if item.interactive != nil {
+            activeInstrument = item
+        } else {
+            completeInspection(item)
+        }
+    }
+
+    private func completeInspection(_ item: Inspection) {
+        guard revealed.insert(item.id).inserted else { return }
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+    }
     private func submit() {
         let cause = diagnosticCase.causes.first { $0.id == causeID }?.correct == true
         let repair = diagnosticCase.repairs.first { $0.id == repairID }?.correct == true
@@ -226,6 +246,192 @@ struct CaseSessionView: View {
     private var selectedToolName:String { diagnosticCase.tools.first{$0.id==toolID}?.name.uppercased() ?? "SELECT A TOOL" }
     private func toolName(_ id:String)->String{diagnosticCase.tools.first{$0.id==id}?.name ?? id}
     private func short(_ v:BayView)->String{switch v{case .underHood:"HOOD";case .underCar:"LIFT";case .cockpit:"CAB";case .exterior:"EXT"}}
+}
+
+// MARK: - Simulated interactive diagnostic tools
+
+struct InteractiveInstrumentView: View {
+    @Environment(\.dismiss) private var dismiss
+    let inspection: Inspection
+    let instrument: InteractiveDiagnostic
+    let onComplete: () -> Void
+    @State private var selected = 0
+    @State private var capture = InteractiveCapture()
+    @State private var zoomed = false
+
+    private let displayGreen = Color(red: 0.64, green: 0.96, blue: 0.50)
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    Label(instrument.kind.title, systemImage: instrument.kind.symbol)
+                        .font(.title2.bold())
+                    Text(inspection.label)
+                        .font(.headline)
+                    Text("Switch between the simulated test conditions or channels. Capture each reading, then save the inspection to the repair order.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+
+                    if instrument.readings.indices.contains(selected) {
+                        readingDisplay(instrument.readings[selected])
+                    }
+
+                    VStack(alignment: .leading, spacing: 9) {
+                        SectionHeader("TEST CONDITIONS", "\(capture.captured.count) / \(instrument.readings.count) CAPTURED")
+                        ForEach(instrument.readings.indices, id: \.self) { index in
+                            let reading = instrument.readings[index]
+                            Button {
+                                selected = index
+                            } label: {
+                                HStack(spacing: 10) {
+                                    Image(systemName: capture.captured.contains(index) ? "checkmark.circle.fill" : "circle")
+                                        .foregroundStyle(capture.captured.contains(index) ? displayGreen : Color.secondary)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(reading.label).font(.subheadline.bold())
+                                        if capture.captured.contains(index) {
+                                            Text(reading.value).font(.caption.monospaced()).foregroundStyle(.secondary)
+                                        }
+                                    }
+                                    Spacer()
+                                    if selected == index {
+                                        Image(systemName: "chevron.right.circle.fill").foregroundStyle(accent)
+                                    }
+                                }
+                                .padding(12)
+                                .foregroundStyle(Color.white)
+                                .background(selected == index ? accent.opacity(0.16) : panel)
+                                .clipShape(RoundedRectangle(cornerRadius: 12))
+                                .overlay(RoundedRectangle(cornerRadius: 12).stroke(selected == index ? accent : Color.clear))
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(selected == index ? .isSelected : [])
+                        }
+                    }
+
+                    Button(capture.captured.contains(selected) ? "Reading captured" : "Capture reading") {
+                        guard !capture.captured.contains(selected) else { return }
+                        capture.record(index: selected, in: instrument)
+                        UISelectionFeedbackGenerator().selectionChanged()
+                        if let next = instrument.readings.indices.first(where: { !capture.captured.contains($0) }) {
+                            selected = next
+                        }
+                    }
+                    .buttonStyle(PrimaryButtonStyle())
+                    .disabled(capture.captured.contains(selected) || !instrument.readings.indices.contains(selected))
+                    .opacity(capture.captured.contains(selected) ? 0.55 : 1)
+
+                    Button("Save inspection results") {
+                        guard capture.isComplete(for: instrument) else { return }
+                        onComplete()
+                        dismiss()
+                    }
+                    .buttonStyle(PrimaryButtonStyle())
+                    .disabled(!capture.isComplete(for: instrument))
+                    .opacity(capture.isComplete(for: instrument) ? 1 : 0.45)
+
+                    Text("Training simulation only. Readings are specific to this fictional repair order, not service specifications for a real vehicle.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                .padding()
+            }
+            .background(Color.black.ignoresSafeArea())
+            .navigationTitle("Diagnostic instrument")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Cancel") { dismiss() }.foregroundStyle(.secondary)
+                }
+            }
+        }
+        .preferredColorScheme(.dark)
+    }
+
+    private func readingDisplay(_ reading: InteractiveDiagnostic.Reading) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Image(systemName: instrument.kind.symbol)
+                Text(instrument.kind.title.uppercased())
+                    .font(.caption.bold().monospaced())
+                Spacer()
+                Text("SIM")
+                    .font(.caption2.bold().monospaced())
+            }
+            .foregroundStyle(displayGreen)
+            Text(reading.label)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            Text(reading.value)
+                .font(.system(size: instrument.kind == .meter ? 42 : 30, weight: .bold, design: .monospaced))
+                .foregroundStyle(displayGreen)
+                .minimumScaleFactor(0.6)
+                .lineLimit(2)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if instrument.kind == .scope, let samples = reading.samples {
+                ScopeTrace(samples: samples, zoomed: zoomed, traceColor: displayGreen)
+                    .frame(height: 145)
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                    .accessibilityLabel("Illustrative relative waveform for \(reading.label): \(reading.value)")
+                HStack {
+                    Text("Illustrative relative trace")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Button(zoomed ? "1× view" : "2× zoom") { zoomed.toggle() }
+                        .font(.caption.bold())
+                        .tint(displayGreen)
+                }
+            }
+            Text(reading.reference)
+                .font(.subheadline)
+                .foregroundStyle(.white.opacity(0.8))
+        }
+        .padding(16)
+        .background(Color(red: 0.06, green: 0.12, blue: 0.09))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(displayGreen.opacity(0.4)))
+    }
+}
+
+private struct ScopeTrace: View {
+    let samples: [Double]
+    let zoomed: Bool
+    let traceColor: Color
+
+    var body: some View {
+        GeometryReader { geometry in
+            let width = geometry.size.width
+            let height = geometry.size.height
+            let displayed = zoomed && samples.count > 6 ? Array(samples.prefix((samples.count + 1) / 2)) : samples
+            ZStack {
+                Color.black.opacity(0.75)
+                Path { path in
+                    for column in 0...10 {
+                        let x = width * CGFloat(column) / 10
+                        path.move(to: CGPoint(x: x, y: 0))
+                        path.addLine(to: CGPoint(x: x, y: height))
+                    }
+                    for row in 0...6 {
+                        let y = height * CGFloat(row) / 6
+                        path.move(to: CGPoint(x: 0, y: y))
+                        path.addLine(to: CGPoint(x: width, y: y))
+                    }
+                }
+                .stroke(traceColor.opacity(0.20), lineWidth: 0.7)
+                Path { path in
+                    guard displayed.count > 1 else { return }
+                    for (index, sample) in displayed.enumerated() {
+                        let x = width * CGFloat(index) / CGFloat(displayed.count - 1)
+                        let y = height * (1 - CGFloat(min(1, max(0, sample))))
+                        let point = CGPoint(x: x, y: y)
+                        if index == 0 { path.move(to: point) } else { path.addLine(to: point) }
+                    }
+                }
+                .stroke(traceColor, style: StrokeStyle(lineWidth: 2, lineJoin: .round))
+            }
+        }
+    }
 }
 
 struct CaseResult:Identifiable{let id=UUID();let score:Int;let solved:Bool;let correctCause:Bool;let correctRepair:Bool;let tests:Int;let wastedTests:Int;let xp:Int}

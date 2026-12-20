@@ -24,7 +24,52 @@
         "label": "CAN edges",
         "toolID": "scope",
         "productive": true,
-        "finding": "Secondary steps cross the receiver threshold after each edge."
+        "finding": "Secondary steps cross the receiver threshold after each edge.",
+        "interactive": {
+          "kind": "scope",
+          "readings": [
+            {
+              "label": "Observed edge",
+              "value": "Secondary steps",
+              "reference": "Illustrative reflection across threshold",
+              "samples": [
+                0.1,
+                0.1,
+                0.9,
+                0.42,
+                0.68,
+                0.43,
+                0.85,
+                0.78,
+                0.8,
+                0.8,
+                0.8,
+                0.1,
+                0.1
+              ]
+            },
+            {
+              "label": "Clean edge reference",
+              "value": "Single transition",
+              "reference": "Illustrative correctly terminated trace",
+              "samples": [
+                0.1,
+                0.1,
+                0.8,
+                0.8,
+                0.8,
+                0.8,
+                0.8,
+                0.8,
+                0.8,
+                0.8,
+                0.8,
+                0.1,
+                0.1
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "3",
@@ -32,7 +77,22 @@
         "label": "Isolated bus resistance",
         "toolID": "multimeter",
         "productive": true,
-        "finding": "120 Ω across the sleeping, de-energized network. Spec is 60 Ω."
+        "finding": "120 Ω across the sleeping, de-energized network. Spec is 60 Ω.",
+        "interactive": {
+          "kind": "meter",
+          "readings": [
+            {
+              "label": "Network resistance",
+              "value": "120 Ω",
+              "reference": "Sleeping de-energized network"
+            },
+            {
+              "label": "Expected",
+              "value": "60 Ω",
+              "reference": "Specified termination resistance"
+            }
+          ]
+        }
       },
       {
         "id": "4",
@@ -49,6 +109,38 @@
         "toolID": "multimeter",
         "productive": false,
         "finding": "12.6 V at rest."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
+      },
+      {
+        "id": "extra-hvacquiet",
+        "view": "Driver Seat",
+        "label": "Climate request with system off",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "System-off request is accepted; no fault condition is reproduced."
       }
     ],
     "correct": {
@@ -104,7 +196,50 @@
         "label": "Edge timing",
         "toolID": "scope",
         "productive": true,
-        "finding": "Repeated echoes trail dominant edges by about 80 ns."
+        "finding": "Repeated echoes trail dominant edges by about 80 ns.",
+        "interactive": {
+          "kind": "scope",
+          "readings": [
+            {
+              "label": "Observed edge",
+              "value": "≈80 ns echo",
+              "reference": "Echo trails transition",
+              "samples": [
+                0.1,
+                0.1,
+                0.8,
+                0.8,
+                0.55,
+                0.95,
+                0.7,
+                0.8,
+                0.8,
+                0.8,
+                0.8,
+                0.1
+              ]
+            },
+            {
+              "label": "Clean reference",
+              "value": "No trailing echo",
+              "reference": "Illustrative comparison",
+              "samples": [
+                0.1,
+                0.1,
+                0.8,
+                0.8,
+                0.8,
+                0.8,
+                0.8,
+                0.8,
+                0.8,
+                0.8,
+                0.8,
+                0.1
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "4",
@@ -121,6 +256,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "No water marks in the distribution box."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-temp",
+        "view": "Driver Seat",
+        "label": "Ambient temperature plausibility",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Ambient reading agrees with shop temperature."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
       }
     ],
     "correct": {
@@ -193,6 +360,38 @@
         "toolID": "infrared",
         "productive": false,
         "finding": "Housing matches ambient temperature."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
       }
     ],
     "correct": {
@@ -240,7 +439,64 @@
         "label": "Master data pin",
         "toolID": "scope",
         "productive": true,
-        "finding": "Line holds at 0.3 V through expected header intervals."
+        "finding": "Line holds at 0.3 V through expected header intervals.",
+        "interactive": {
+          "kind": "scope",
+          "readings": [
+            {
+              "label": "Warm module",
+              "value": "0.3 V",
+              "reference": "Expected header intervals are flat",
+              "samples": [
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05
+              ]
+            },
+            {
+              "label": "Header reference",
+              "value": "Frame activity",
+              "reference": "Illustrative normal activity",
+              "samples": [
+                0,
+                0,
+                0.8,
+                0.8,
+                0.8,
+                0,
+                0,
+                0,
+                0.8,
+                0.8,
+                0.8,
+                0,
+                0,
+                0,
+                0.8,
+                0.8,
+                0.8,
+                0,
+                0
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "3",
@@ -265,6 +521,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "All fuse blades are clean."
+      },
+      {
+        "id": "extra-dash",
+        "view": "Driver Seat",
+        "label": "Cluster self-check",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Display self-check completes without adding fault information."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
       }
     ],
     "correct": {
@@ -337,6 +625,38 @@
         "toolID": "multimeter",
         "productive": false,
         "finding": "Motor relay supply is 13.8 V."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
+      },
+      {
+        "id": "extra-networkquiet",
+        "view": "Driver Seat",
+        "label": "Stationary scan session",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "No new changes are recorded during this short stationary snapshot."
+      },
+      {
+        "id": "extra-hvacquiet",
+        "view": "Driver Seat",
+        "label": "Climate request with system off",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "System-off request is accepted; no fault condition is reproduced."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
       }
     ],
     "correct": {
@@ -409,6 +729,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Lens is clean."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
+      },
+      {
+        "id": "extra-battcase",
+        "view": "Under Hood",
+        "label": "Auxiliary battery case inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The auxiliary battery enclosure is secure and has no visible swelling."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
       }
     ],
     "correct": {
@@ -481,6 +833,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Bracket is square."
+      },
+      {
+        "id": "extra-dash",
+        "view": "Driver Seat",
+        "label": "Cluster self-check",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Display self-check completes without adding fault information."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-staticpid",
+        "view": "Driver Seat",
+        "label": "Accessory switch status at rest",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Unrelated accessory switch status remains unchanged during this stationary check."
       }
     ],
     "correct": {
@@ -553,6 +937,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "No debris near sensors."
+      },
+      {
+        "id": "extra-lens",
+        "view": "Exterior",
+        "label": "Adjacent lamp lens survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lens is clean with no visible impact damage."
+      },
+      {
+        "id": "extra-lampseal",
+        "view": "Exterior",
+        "label": "Lamp housing moisture check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Housing has no visible condensation at the time of inspection."
+      },
+      {
+        "id": "extra-tank",
+        "view": "Exterior",
+        "label": "Filler seal visual check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The accessible filler seal looks intact."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
       }
     ],
     "correct": {
@@ -625,6 +1041,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Drain is clear."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
       }
     ],
     "correct": {
@@ -664,7 +1112,22 @@
         "label": "Bus load report",
         "toolID": "scan_tool",
         "productive": true,
-        "finding": "Chassis utilization climbs from 28% to 98% during map refresh."
+        "finding": "Chassis utilization climbs from 28% to 98% during map refresh.",
+        "interactive": {
+          "kind": "scan",
+          "readings": [
+            {
+              "label": "Before map refresh",
+              "value": "28% bus load",
+              "reference": "Chassis utilization"
+            },
+            {
+              "label": "During refresh",
+              "value": "98% bus load",
+              "reference": "Same bus utilization"
+            }
+          ]
+        }
       },
       {
         "id": "2",
@@ -697,6 +1160,38 @@
         "toolID": "multimeter",
         "productive": false,
         "finding": "No supply variation."
+      },
+      {
+        "id": "extra-hvacquiet",
+        "view": "Driver Seat",
+        "label": "Climate request with system off",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "System-off request is accepted; no fault condition is reproduced."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
       }
     ],
     "correct": {
@@ -752,7 +1247,62 @@
         "label": "Output current trace",
         "toolID": "scope",
         "productive": true,
-        "finding": "One deep notch repeats every six pulses as demand climbs."
+        "finding": "One deep notch repeats every six pulses as demand climbs.",
+        "interactive": {
+          "kind": "scope",
+          "readings": [
+            {
+              "label": "Observed ripple",
+              "value": "Repeating deep notch",
+              "reference": "Relative amplitude under demand",
+              "samples": [
+                0.45,
+                0.75,
+                0.45,
+                0.75,
+                0.45,
+                0.75,
+                0.45,
+                0.75,
+                0.45,
+                0.75,
+                0.45,
+                0.05,
+                0.45,
+                0.75,
+                0.45,
+                0.75,
+                0.45,
+                0.75
+              ]
+            },
+            {
+              "label": "Reference ripple",
+              "value": "Even peaks",
+              "reference": "Illustrative normal comparison",
+              "samples": [
+                0.45,
+                0.75,
+                0.45,
+                0.75,
+                0.45,
+                0.75,
+                0.45,
+                0.75,
+                0.45,
+                0.75,
+                0.45,
+                0.75,
+                0.45,
+                0.75,
+                0.45,
+                0.75,
+                0.45,
+                0.75
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "4",
@@ -769,6 +1319,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Shield connector is seated."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
+      },
+      {
+        "id": "extra-evtrim",
+        "view": "Exterior",
+        "label": "Traction warning display check",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The recorded warning state is unchanged; no further fault measurements are obtained."
+      },
+      {
+        "id": "extra-reservoir",
+        "view": "Under Hood",
+        "label": "Reservoir cap condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Accessible non-affected reservoir cap is seated; no fresh residue is observed."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
       }
     ],
     "correct": {
@@ -824,7 +1406,44 @@
         "label": "Coil control waveform",
         "toolID": "scope",
         "productive": true,
-        "finding": "Release produces a 76 V spike at the driver where the specified clamp holds below 16 V."
+        "finding": "Release produces a 76 V spike at the driver where the specified clamp holds below 16 V.",
+        "interactive": {
+          "kind": "scope",
+          "readings": [
+            {
+              "label": "Release observed",
+              "value": "76 V peak",
+              "reference": "Driver voltage at relay release",
+              "samples": [
+                0.15,
+                0.15,
+                0.15,
+                0.95,
+                0.5,
+                0.2,
+                0.15,
+                0.15,
+                0.15
+              ]
+            },
+            {
+              "label": "Specified clamp",
+              "value": "<16 V",
+              "reference": "Maximum specified release transient",
+              "samples": [
+                0.15,
+                0.15,
+                0.15,
+                0.2,
+                0.17,
+                0.15,
+                0.15,
+                0.15,
+                0.15
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "4",
@@ -841,6 +1460,38 @@
         "toolID": "infrared",
         "productive": false,
         "finding": "Temperature is uniform."
+      },
+      {
+        "id": "extra-intakeboot",
+        "view": "Under Hood",
+        "label": "Air inlet visual survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The accessible air inlet appears seated; no new observation from the visual survey."
+      },
+      {
+        "id": "extra-enginebay",
+        "view": "Under Hood",
+        "label": "Engine bay foreign-object check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No loose external objects are found around the engine compartment."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
+      },
+      {
+        "id": "extra-mount",
+        "view": "Under Vehicle",
+        "label": "Powertrain mount visual survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No torn mount rubber or separated brackets are visible at rest."
       }
     ],
     "correct": {
@@ -888,7 +1539,56 @@
         "label": "Low reference trace",
         "toolID": "scope",
         "productive": true,
-        "finding": "Low reference rises 420 mV above controller ground in time with injector pulses."
+        "finding": "Low reference rises 420 mV above controller ground in time with injector pulses.",
+        "interactive": {
+          "kind": "scope",
+          "readings": [
+            {
+              "label": "Low reference",
+              "value": "420 mV rise",
+              "reference": "Relative voltage follows injector pulses",
+              "samples": [
+                0.05,
+                0.05,
+                0.73,
+                0.73,
+                0.05,
+                0.05,
+                0.05,
+                0.73,
+                0.73,
+                0.05,
+                0.05
+              ]
+            },
+            {
+              "label": "Controller ground",
+              "value": "Reference baseline",
+              "reference": "Illustrative stable comparison",
+              "samples": [
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "3",
@@ -913,6 +1613,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Boot shows no splits."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
+      },
+      {
+        "id": "extra-exhaust",
+        "view": "Under Vehicle",
+        "label": "Exhaust hanger condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible hangers are intact and there is no obvious contact with the body."
+      },
+      {
+        "id": "extra-fluid",
+        "view": "Under Vehicle",
+        "label": "Transmission exterior inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Transmission case is dry externally, with no new leakage evident."
+      },
+      {
+        "id": "extra-enginebay",
+        "view": "Under Hood",
+        "label": "Engine bay foreign-object check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No loose external objects are found around the engine compartment."
       }
     ],
     "correct": {
@@ -985,6 +1717,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Fuse element is intact."
+      },
+      {
+        "id": "extra-trim",
+        "view": "Driver Seat",
+        "label": "Control panel fit",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The control panel bezel is seated with no loose trim."
+      },
+      {
+        "id": "extra-networkquiet",
+        "view": "Driver Seat",
+        "label": "Stationary scan session",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "No new changes are recorded during this short stationary snapshot."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
+      },
+      {
+        "id": "extra-mount",
+        "view": "Under Vehicle",
+        "label": "Powertrain mount visual survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No torn mount rubber or separated brackets are visible at rest."
       }
     ],
     "correct": {
@@ -1057,6 +1821,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Switch detent feels normal."
+      },
+      {
+        "id": "extra-lampmount",
+        "view": "Exterior",
+        "label": "Lamp mounting tabs",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lamp mounting tabs are seated and undamaged."
+      },
+      {
+        "id": "extra-lens",
+        "view": "Exterior",
+        "label": "Adjacent lamp lens survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lens is clean with no visible impact damage."
+      },
+      {
+        "id": "extra-lampseal",
+        "view": "Exterior",
+        "label": "Lamp housing moisture check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Housing has no visible condensation at the time of inspection."
+      },
+      {
+        "id": "extra-filter",
+        "view": "Driver Seat",
+        "label": "Cabin filter condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Filter is seated and visibly clear of debris."
       }
     ],
     "correct": {
@@ -1129,6 +1925,38 @@
         "toolID": "infrared",
         "productive": false,
         "finding": "Seat matches cabin temperature."
+      },
+      {
+        "id": "extra-dash",
+        "view": "Driver Seat",
+        "label": "Cluster self-check",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Display self-check completes without adding fault information."
+      },
+      {
+        "id": "extra-rearvent",
+        "view": "Driver Seat",
+        "label": "Rear manual outlet position",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Rear manual grilles are open; their position adds no new symptom information."
+      },
+      {
+        "id": "extra-trim",
+        "view": "Driver Seat",
+        "label": "Control panel fit",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The control panel bezel is seated with no loose trim."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
       }
     ],
     "correct": {
@@ -1176,7 +2004,44 @@
         "label": "12 V source trace",
         "toolID": "scope",
         "productive": true,
-        "finding": "Converter output holds 14.0 V, shared branch falls to 9.8 V on fan ramp."
+        "finding": "Converter output holds 14.0 V, shared branch falls to 9.8 V on fan ramp.",
+        "interactive": {
+          "kind": "scope",
+          "readings": [
+            {
+              "label": "Converter",
+              "value": "14.0 V",
+              "reference": "During fan ramp",
+              "samples": [
+                0.8,
+                0.8,
+                0.8,
+                0.8,
+                0.8,
+                0.8,
+                0.8,
+                0.8,
+                0.8
+              ]
+            },
+            {
+              "label": "Shared branch",
+              "value": "9.8 V",
+              "reference": "During the same ramp",
+              "samples": [
+                0.8,
+                0.8,
+                0.8,
+                0.76,
+                0.67,
+                0.58,
+                0.56,
+                0.56,
+                0.56
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "3",
@@ -1201,6 +2066,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Media is clean."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-evtrim",
+        "view": "Exterior",
+        "label": "Traction warning display check",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The recorded warning state is unchanged; no further fault measurements are obtained."
       }
     ],
     "correct": {
@@ -1256,7 +2153,22 @@
         "label": "Latch resistance",
         "toolID": "multimeter",
         "productive": true,
-        "finding": "Detached closed latch reads 4.7 kΩ. This trim requires 1 kΩ."
+        "finding": "Detached closed latch reads 4.7 kΩ. This trim requires 1 kΩ.",
+        "interactive": {
+          "kind": "meter",
+          "readings": [
+            {
+              "label": "Closed latch",
+              "value": "4.7 kΩ",
+              "reference": "Detached latch"
+            },
+            {
+              "label": "Specified trim",
+              "value": "1 kΩ",
+              "reference": "Expected resistance"
+            }
+          ]
+        }
       },
       {
         "id": "4",
@@ -1273,6 +2185,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Switch plunger moves freely."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-hose",
+        "view": "Under Hood",
+        "label": "Coolant hose condition at rest",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Accessible coolant hoses have no visible splits or loose clamps."
+      },
+      {
+        "id": "extra-grille",
+        "view": "Exterior",
+        "label": "Condenser grille survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible exterior grille openings are unobstructed."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
       }
     ],
     "correct": {
@@ -1345,6 +2289,38 @@
         "toolID": "pressure_gauge",
         "productive": false,
         "finding": "Rail supply holds specification."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
       }
     ],
     "correct": {
@@ -1417,6 +2393,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "No impact marks."
+      },
+      {
+        "id": "extra-lampseal",
+        "view": "Exterior",
+        "label": "Lamp housing moisture check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Housing has no visible condensation at the time of inspection."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
+      },
+      {
+        "id": "extra-rearvent",
+        "view": "Driver Seat",
+        "label": "Rear manual outlet position",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Rear manual grilles are open; their position adds no new symptom information."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
       }
     ],
     "correct": {
@@ -1489,6 +2497,38 @@
         "toolID": "multimeter",
         "productive": false,
         "finding": "Cranking voltage is 11.3 V."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-mount",
+        "view": "Under Vehicle",
+        "label": "Powertrain mount visual survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No torn mount rubber or separated brackets are visible at rest."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
       }
     ],
     "correct": {
@@ -1561,6 +2601,38 @@
         "toolID": "multimeter",
         "productive": false,
         "finding": "Steady at 14.1 V."
+      },
+      {
+        "id": "extra-temp",
+        "view": "Driver Seat",
+        "label": "Ambient temperature plausibility",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Ambient reading agrees with shop temperature."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
+      },
+      {
+        "id": "extra-linkage",
+        "view": "Under Vehicle",
+        "label": "Unloaded shift linkage check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible linkage moves freely without loose external fasteners."
       }
     ],
     "correct": {
@@ -1633,6 +2705,38 @@
         "toolID": "pressure_gauge",
         "productive": false,
         "finding": "Pressure remains on target."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-reservoir",
+        "view": "Under Hood",
+        "label": "Reservoir cap condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Accessible non-affected reservoir cap is seated; no fresh residue is observed."
+      },
+      {
+        "id": "extra-intakeboot",
+        "view": "Under Hood",
+        "label": "Air inlet visual survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The accessible air inlet appears seated; no new observation from the visual survey."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
       }
     ],
     "correct": {
@@ -1680,7 +2784,48 @@
         "label": "Primary current ramps",
         "toolID": "scope",
         "productive": true,
-        "finding": "At 12.5 V bank two stops at 4 A while bank one reaches 7 A."
+        "finding": "At 12.5 V bank two stops at 4 A while bank one reaches 7 A.",
+        "interactive": {
+          "kind": "scope",
+          "readings": [
+            {
+              "label": "Bank 1",
+              "value": "7 A peak",
+              "reference": "Relative current ramp",
+              "samples": [
+                0,
+                0,
+                0.12,
+                0.25,
+                0.4,
+                0.55,
+                0.7,
+                0.85,
+                0.95,
+                0,
+                0
+              ]
+            },
+            {
+              "label": "Bank 2",
+              "value": "4 A peak",
+              "reference": "Same 12.5 V supply",
+              "samples": [
+                0,
+                0,
+                0.08,
+                0.16,
+                0.24,
+                0.32,
+                0.4,
+                0.48,
+                0.55,
+                0,
+                0
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "3",
@@ -1705,6 +2850,38 @@
         "toolID": "infrared",
         "productive": false,
         "finding": "No local overheating."
+      },
+      {
+        "id": "extra-lens",
+        "view": "Exterior",
+        "label": "Adjacent lamp lens survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lens is clean with no visible impact damage."
+      },
+      {
+        "id": "extra-lampseal",
+        "view": "Exterior",
+        "label": "Lamp housing moisture check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Housing has no visible condensation at the time of inspection."
+      },
+      {
+        "id": "extra-lampmount",
+        "view": "Exterior",
+        "label": "Lamp mounting tabs",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lamp mounting tabs are seated and undamaged."
+      },
+      {
+        "id": "extra-intakeboot",
+        "view": "Under Hood",
+        "label": "Air inlet visual survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The accessible air inlet appears seated; no new observation from the visual survey."
       }
     ],
     "correct": {
@@ -1752,7 +2929,42 @@
         "label": "Injector voltage trace",
         "toolID": "scope",
         "productive": true,
-        "finding": "Cylinder two turn-off peaks at 15 V versus 62 V on others."
+        "finding": "Cylinder two turn-off peaks at 15 V versus 62 V on others.",
+        "interactive": {
+          "kind": "scope",
+          "readings": [
+            {
+              "label": "Cylinder 2",
+              "value": "15 V peak",
+              "reference": "Relative turn-off transient",
+              "samples": [
+                0.15,
+                0.15,
+                0.15,
+                0.26,
+                0.19,
+                0.15,
+                0.15,
+                0.15
+              ]
+            },
+            {
+              "label": "Other cylinders",
+              "value": "62 V peak",
+              "reference": "Relative comparison",
+              "samples": [
+                0.15,
+                0.15,
+                0.15,
+                0.9,
+                0.3,
+                0.15,
+                0.15,
+                0.15
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "3",
@@ -1777,6 +2989,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Element is clean."
+      },
+      {
+        "id": "extra-lampseal",
+        "view": "Exterior",
+        "label": "Lamp housing moisture check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Housing has no visible condensation at the time of inspection."
+      },
+      {
+        "id": "extra-lampmount",
+        "view": "Exterior",
+        "label": "Lamp mounting tabs",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lamp mounting tabs are seated and undamaged."
+      },
+      {
+        "id": "extra-lens",
+        "view": "Exterior",
+        "label": "Adjacent lamp lens survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lens is clean with no visible impact damage."
+      },
+      {
+        "id": "extra-temp",
+        "view": "Driver Seat",
+        "label": "Ambient temperature plausibility",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Ambient reading agrees with shop temperature."
       }
     ],
     "correct": {
@@ -1849,6 +3093,38 @@
         "toolID": "pressure_gauge",
         "productive": false,
         "finding": "Shared pressure tracks target."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
+      },
+      {
+        "id": "extra-splash",
+        "view": "Under Vehicle",
+        "label": "Splash shield inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Shield is secured and not touching adjacent components."
+      },
+      {
+        "id": "extra-enginebay",
+        "view": "Under Hood",
+        "label": "Engine bay foreign-object check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No loose external objects are found around the engine compartment."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
       }
     ],
     "correct": {
@@ -1921,6 +3197,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Outlet is free of debris."
+      },
+      {
+        "id": "extra-splash",
+        "view": "Under Vehicle",
+        "label": "Splash shield inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Shield is secured and not touching adjacent components."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
+      },
+      {
+        "id": "extra-exhaust",
+        "view": "Under Vehicle",
+        "label": "Exhaust hanger condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible hangers are intact and there is no obvious contact with the body."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
       }
     ],
     "correct": {
@@ -1993,6 +3301,38 @@
         "toolID": "multimeter",
         "productive": false,
         "finding": "Below 0.05 V."
+      },
+      {
+        "id": "extra-linkage",
+        "view": "Under Vehicle",
+        "label": "Unloaded shift linkage check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible linkage moves freely without loose external fasteners."
+      },
+      {
+        "id": "extra-enginebay",
+        "view": "Under Hood",
+        "label": "Engine bay foreign-object check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No loose external objects are found around the engine compartment."
+      },
+      {
+        "id": "extra-exhaust",
+        "view": "Under Vehicle",
+        "label": "Exhaust hanger condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible hangers are intact and there is no obvious contact with the body."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
       }
     ],
     "correct": {
@@ -2065,6 +3405,38 @@
         "toolID": "multimeter",
         "productive": false,
         "finding": "Sensor voltage matches battery."
+      },
+      {
+        "id": "extra-linkage",
+        "view": "Under Vehicle",
+        "label": "Unloaded shift linkage check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible linkage moves freely without loose external fasteners."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
+      },
+      {
+        "id": "extra-grille",
+        "view": "Exterior",
+        "label": "Condenser grille survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible exterior grille openings are unobstructed."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
       }
     ],
     "correct": {
@@ -2137,6 +3509,38 @@
         "toolID": "smoke_machine",
         "productive": false,
         "finding": "No smoke loss."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
+      },
+      {
+        "id": "extra-splash",
+        "view": "Under Vehicle",
+        "label": "Splash shield inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Shield is secured and not touching adjacent components."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
+      },
+      {
+        "id": "extra-staticpid",
+        "view": "Driver Seat",
+        "label": "Accessory switch status at rest",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Unrelated accessory switch status remains unchanged during this stationary check."
       }
     ],
     "correct": {
@@ -2209,6 +3613,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "All sizes match."
+      },
+      {
+        "id": "extra-exhaust",
+        "view": "Under Vehicle",
+        "label": "Exhaust hanger condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible hangers are intact and there is no obvious contact with the body."
+      },
+      {
+        "id": "extra-wheelvisual",
+        "view": "Under Vehicle",
+        "label": "Adjacent suspension attachment check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible fasteners on an unaffected suspension corner are seated."
+      },
+      {
+        "id": "extra-mount",
+        "view": "Under Vehicle",
+        "label": "Powertrain mount visual survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No torn mount rubber or separated brackets are visible at rest."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
       }
     ],
     "correct": {
@@ -2281,6 +3717,38 @@
         "toolID": "multimeter",
         "productive": false,
         "finding": "13.7 V in gear."
+      },
+      {
+        "id": "extra-rotor",
+        "view": "Under Vehicle",
+        "label": "Brake disc surface survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible disc faces show no unusual scoring."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-wheelvisual",
+        "view": "Under Vehicle",
+        "label": "Adjacent suspension attachment check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible fasteners on an unaffected suspension corner are seated."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
       }
     ],
     "correct": {
@@ -2353,6 +3821,38 @@
         "toolID": "pressure_gauge",
         "productive": false,
         "finding": "Fuel supply is steady."
+      },
+      {
+        "id": "extra-drivevisual",
+        "view": "Under Vehicle",
+        "label": "Adjacent underbody cover check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "An adjacent underbody cover is seated; visual survey adds no new fault evidence."
+      },
+      {
+        "id": "extra-rackboot",
+        "view": "Under Vehicle",
+        "label": "Steering rack dust-boot survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Boots are intact and dry externally."
+      },
+      {
+        "id": "extra-splash",
+        "view": "Under Vehicle",
+        "label": "Splash shield inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Shield is secured and not touching adjacent components."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
       }
     ],
     "correct": {
@@ -2425,6 +3925,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Cap seal intact."
+      },
+      {
+        "id": "extra-temp",
+        "view": "Driver Seat",
+        "label": "Ambient temperature plausibility",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Ambient reading agrees with shop temperature."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-drivevisual",
+        "view": "Under Vehicle",
+        "label": "Adjacent underbody cover check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "An adjacent underbody cover is seated; visual survey adds no new fault evidence."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
       }
     ],
     "correct": {
@@ -2497,6 +4029,38 @@
         "toolID": "multimeter",
         "productive": false,
         "finding": "13.9 V steady."
+      },
+      {
+        "id": "extra-exhaust",
+        "view": "Under Vehicle",
+        "label": "Exhaust hanger condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible hangers are intact and there is no obvious contact with the body."
+      },
+      {
+        "id": "extra-rotor",
+        "view": "Under Vehicle",
+        "label": "Brake disc surface survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible disc faces show no unusual scoring."
+      },
+      {
+        "id": "extra-drivevisual",
+        "view": "Under Vehicle",
+        "label": "Adjacent underbody cover check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "An adjacent underbody cover is seated; visual survey adds no new fault evidence."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
       }
     ],
     "correct": {
@@ -2569,6 +4133,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Rubber seal is intact."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-wheelvisual",
+        "view": "Under Vehicle",
+        "label": "Adjacent suspension attachment check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible fasteners on an unaffected suspension corner are seated."
+      },
+      {
+        "id": "extra-drivevisual",
+        "view": "Under Vehicle",
+        "label": "Adjacent underbody cover check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "An adjacent underbody cover is seated; visual survey adds no new fault evidence."
+      },
+      {
+        "id": "extra-hvacquiet",
+        "view": "Driver Seat",
+        "label": "Climate request with system off",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "System-off request is accepted; no fault condition is reproduced."
       }
     ],
     "correct": {
@@ -2641,6 +4237,38 @@
         "toolID": "infrared",
         "productive": false,
         "finding": "Relay case remains cool."
+      },
+      {
+        "id": "extra-grille",
+        "view": "Exterior",
+        "label": "Condenser grille survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible exterior grille openings are unobstructed."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-filter",
+        "view": "Driver Seat",
+        "label": "Cabin filter condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Filter is seated and visibly clear of debris."
       }
     ],
     "correct": {
@@ -2713,6 +4341,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "No visible impact damage."
+      },
+      {
+        "id": "extra-drivevisual",
+        "view": "Under Vehicle",
+        "label": "Adjacent underbody cover check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "An adjacent underbody cover is seated; visual survey adds no new fault evidence."
+      },
+      {
+        "id": "extra-splash",
+        "view": "Under Vehicle",
+        "label": "Splash shield inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Shield is secured and not touching adjacent components."
+      },
+      {
+        "id": "extra-fluid",
+        "view": "Under Vehicle",
+        "label": "Transmission exterior inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Transmission case is dry externally, with no new leakage evident."
+      },
+      {
+        "id": "extra-filter",
+        "view": "Driver Seat",
+        "label": "Cabin filter condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Filter is seated and visibly clear of debris."
       }
     ],
     "correct": {
@@ -2785,6 +4445,38 @@
         "toolID": "infrared",
         "productive": false,
         "finding": "Both hoses are warm."
+      },
+      {
+        "id": "extra-lampseal",
+        "view": "Exterior",
+        "label": "Lamp housing moisture check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Housing has no visible condensation at the time of inspection."
+      },
+      {
+        "id": "extra-lens",
+        "view": "Exterior",
+        "label": "Adjacent lamp lens survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lens is clean with no visible impact damage."
+      },
+      {
+        "id": "extra-battcase",
+        "view": "Under Hood",
+        "label": "Auxiliary battery case inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The auxiliary battery enclosure is secure and has no visible swelling."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
       }
     ],
     "correct": {
@@ -2857,6 +4549,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Fan plugs seat firmly."
+      },
+      {
+        "id": "extra-hvacinlet",
+        "view": "Driver Seat",
+        "label": "Temperature control display",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The selected temperature appears correctly on the display; no additional operating data is obtained."
+      },
+      {
+        "id": "extra-reservoir",
+        "view": "Under Hood",
+        "label": "Reservoir cap condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Accessible non-affected reservoir cap is seated; no fresh residue is observed."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-battcase",
+        "view": "Under Hood",
+        "label": "Auxiliary battery case inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The auxiliary battery enclosure is secure and has no visible swelling."
       }
     ],
     "correct": {
@@ -2929,6 +4653,38 @@
         "toolID": "infrared",
         "productive": false,
         "finding": "Outlet is at ambient temperature."
+      },
+      {
+        "id": "extra-evtrim",
+        "view": "Exterior",
+        "label": "Traction warning display check",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The recorded warning state is unchanged; no further fault measurements are obtained."
+      },
+      {
+        "id": "extra-splash",
+        "view": "Under Vehicle",
+        "label": "Splash shield inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Shield is secured and not touching adjacent components."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
       }
     ],
     "correct": {
@@ -3001,6 +4757,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "No delayed schedule selected."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
       }
     ],
     "correct": {
@@ -3073,6 +4861,38 @@
         "toolID": "infrared",
         "productive": false,
         "finding": "Tank is near ambient."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
       }
     ],
     "correct": {
@@ -3145,6 +4965,38 @@
         "toolID": "infrared",
         "productive": false,
         "finding": "All hubs remain cool."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
       }
     ],
     "correct": {
@@ -3217,6 +5069,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Door clears the plug."
+      },
+      {
+        "id": "extra-evtrim",
+        "view": "Exterior",
+        "label": "Traction warning display check",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The recorded warning state is unchanged; no further fault measurements are obtained."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-splash",
+        "view": "Under Vehicle",
+        "label": "Splash shield inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Shield is secured and not touching adjacent components."
       }
     ],
     "correct": {
@@ -3289,6 +5173,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Reservoir at cold mark."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
+      },
+      {
+        "id": "extra-splash",
+        "view": "Under Vehicle",
+        "label": "Splash shield inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Shield is secured and not touching adjacent components."
       }
     ],
     "correct": {
@@ -3361,6 +5277,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Outlet unobstructed."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-hvacinlet",
+        "view": "Driver Seat",
+        "label": "Temperature control display",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The selected temperature appears correctly on the display; no additional operating data is obtained."
+      },
+      {
+        "id": "extra-hose",
+        "view": "Under Hood",
+        "label": "Coolant hose condition at rest",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Accessible coolant hoses have no visible splits or loose clamps."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
       }
     ],
     "correct": {
@@ -3433,6 +5381,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Insulation intact."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-fuelcap",
+        "view": "Exterior",
+        "label": "Fuel door latch inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Fuel door latch moves freely; this does not assess the sealed fuel system."
+      },
+      {
+        "id": "extra-linkage",
+        "view": "Under Vehicle",
+        "label": "Unloaded shift linkage check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible linkage moves freely without loose external fasteners."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
       }
     ],
     "correct": {
@@ -3505,6 +5485,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Latches secure."
+      },
+      {
+        "id": "extra-linkage",
+        "view": "Under Vehicle",
+        "label": "Unloaded shift linkage check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible linkage moves freely without loose external fasteners."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
+      },
+      {
+        "id": "extra-idle",
+        "view": "Driver Seat",
+        "label": "Idle-speed snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, engine idle is steady with no additional change in the recorded symptom."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
       }
     ],
     "correct": {
@@ -3577,6 +5589,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "No wet joints."
+      },
+      {
+        "id": "extra-lampmount",
+        "view": "Exterior",
+        "label": "Lamp mounting tabs",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lamp mounting tabs are seated and undamaged."
+      },
+      {
+        "id": "extra-lens",
+        "view": "Exterior",
+        "label": "Adjacent lamp lens survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lens is clean with no visible impact damage."
+      },
+      {
+        "id": "extra-lampseal",
+        "view": "Exterior",
+        "label": "Lamp housing moisture check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Housing has no visible condensation at the time of inspection."
+      },
+      {
+        "id": "extra-filter",
+        "view": "Driver Seat",
+        "label": "Cabin filter condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Filter is seated and visibly clear of debris."
       }
     ],
     "correct": {
@@ -3649,6 +5693,38 @@
         "toolID": "scope",
         "productive": true,
         "finding": "Only the classic-only tracker produces errors on the reference FD bus."
+      },
+      {
+        "id": "extra-battcase",
+        "view": "Under Hood",
+        "label": "Auxiliary battery case inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The auxiliary battery enclosure is secure and has no visible swelling."
+      },
+      {
+        "id": "extra-temp",
+        "view": "Driver Seat",
+        "label": "Ambient temperature plausibility",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Ambient reading agrees with shop temperature."
+      },
+      {
+        "id": "extra-hvacquiet",
+        "view": "Driver Seat",
+        "label": "Climate request with system off",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "System-off request is accepted; no fault condition is reproduced."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
       }
     ],
     "correct": {
@@ -3721,6 +5797,38 @@
         "toolID": "multimeter",
         "productive": true,
         "finding": "Both conductors reach the opposite numbered cavities after the splice."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-networkquiet",
+        "view": "Driver Seat",
+        "label": "Stationary scan session",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "No new changes are recorded during this short stationary snapshot."
+      },
+      {
+        "id": "extra-trim",
+        "view": "Driver Seat",
+        "label": "Control panel fit",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The control panel bezel is seated with no loose trim."
+      },
+      {
+        "id": "extra-hvacquiet",
+        "view": "Driver Seat",
+        "label": "Climate request with system off",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "System-off request is accepted; no fault condition is reproduced."
       }
     ],
     "correct": {
@@ -3793,6 +5901,38 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "End resistor jumper enabled. Branch setting restores 2.0 V under load."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
+      },
+      {
+        "id": "extra-hvacquiet",
+        "view": "Driver Seat",
+        "label": "Climate request with system off",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "System-off request is accepted; no fault condition is reproduced."
       }
     ],
     "correct": {
@@ -3865,6 +6005,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "No internal fogging."
+      },
+      {
+        "id": "extra-networkquiet",
+        "view": "Driver Seat",
+        "label": "Stationary scan session",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "No new changes are recorded during this short stationary snapshot."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
       }
     ],
     "correct": {
@@ -3937,6 +6109,38 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Ferrite ring is split through its center. Replacing only the filter clears the errors."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
+      },
+      {
+        "id": "extra-grille",
+        "view": "Exterior",
+        "label": "Condenser grille survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible exterior grille openings are unobstructed."
+      },
+      {
+        "id": "extra-evtrim",
+        "view": "Exterior",
+        "label": "Traction warning display check",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The recorded warning state is unchanged; no further fault measurements are obtained."
+      },
+      {
+        "id": "extra-reservoir",
+        "view": "Under Hood",
+        "label": "Reservoir cap condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Accessible non-affected reservoir cap is seated; no fresh residue is observed."
       }
     ],
     "correct": {
@@ -4009,6 +6213,38 @@
         "toolID": "scope",
         "productive": true,
         "finding": "Display clock drops from 16 to 15.31 MHz hot. Reference oscillator holds 16 MHz and restores replies."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-networkquiet",
+        "view": "Driver Seat",
+        "label": "Stationary scan session",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "No new changes are recorded during this short stationary snapshot."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
       }
     ],
     "correct": {
@@ -4081,6 +6317,38 @@
         "toolID": "scan_tool",
         "productive": true,
         "finding": "Original branch and controller join normally on the substitute star."
+      },
+      {
+        "id": "extra-lampmount",
+        "view": "Exterior",
+        "label": "Lamp mounting tabs",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lamp mounting tabs are seated and undamaged."
+      },
+      {
+        "id": "extra-lens",
+        "view": "Exterior",
+        "label": "Adjacent lamp lens survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lens is clean with no visible impact damage."
+      },
+      {
+        "id": "extra-lampseal",
+        "view": "Exterior",
+        "label": "Lamp housing moisture check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Housing has no visible condensation at the time of inspection."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
       }
     ],
     "correct": {
@@ -4153,6 +6421,38 @@
         "toolID": "scan_tool",
         "productive": true,
         "finding": "At 19.2 kbps all three original nodes respond at their assigned addresses."
+      },
+      {
+        "id": "extra-temp",
+        "view": "Driver Seat",
+        "label": "Ambient temperature plausibility",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Ambient reading agrees with shop temperature."
+      },
+      {
+        "id": "extra-networkquiet",
+        "view": "Driver Seat",
+        "label": "Stationary scan session",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "No new changes are recorded during this short stationary snapshot."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
       }
     ],
     "correct": {
@@ -4225,6 +6525,38 @@
         "toolID": "multimeter",
         "productive": true,
         "finding": "Isolated master bias resistor reads open against 1 kΩ specified."
+      },
+      {
+        "id": "extra-networkquiet",
+        "view": "Driver Seat",
+        "label": "Stationary scan session",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "No new changes are recorded during this short stationary snapshot."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
       }
     ],
     "correct": {
@@ -4297,6 +6629,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Lamp self-test passes."
+      },
+      {
+        "id": "extra-staticpid",
+        "view": "Driver Seat",
+        "label": "Accessory switch status at rest",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Unrelated accessory switch status remains unchanged during this stationary check."
+      },
+      {
+        "id": "extra-trim",
+        "view": "Driver Seat",
+        "label": "Control panel fit",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The control panel bezel is seated with no loose trim."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
+      },
+      {
+        "id": "extra-temp",
+        "view": "Driver Seat",
+        "label": "Ambient temperature plausibility",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Ambient reading agrees with shop temperature."
       }
     ],
     "correct": {
@@ -4369,6 +6733,38 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Service label requires slave mode on the cluster. Correct role restores map and link stability."
+      },
+      {
+        "id": "extra-networkquiet",
+        "view": "Driver Seat",
+        "label": "Stationary scan session",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "No new changes are recorded during this short stationary snapshot."
+      },
+      {
+        "id": "extra-hvacquiet",
+        "view": "Driver Seat",
+        "label": "Climate request with system off",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "System-off request is accepted; no fault condition is reproduced."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
       }
     ],
     "correct": {
@@ -4441,6 +6837,38 @@
         "toolID": "scope",
         "productive": true,
         "finding": "That slot drives the bass channel until the eight-channel assignment is loaded."
+      },
+      {
+        "id": "extra-lampctl",
+        "view": "Driver Seat",
+        "label": "Exterior lamp switch display",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The switch position display changes normally; no additional fault event is captured."
+      },
+      {
+        "id": "extra-lampseal",
+        "view": "Exterior",
+        "label": "Lamp housing moisture check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Housing has no visible condensation at the time of inspection."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-battcase",
+        "view": "Under Hood",
+        "label": "Auxiliary battery case inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The auxiliary battery enclosure is secure and has no visible swelling."
       }
     ],
     "correct": {
@@ -4513,6 +6941,38 @@
         "toolID": "scan_tool",
         "productive": true,
         "finding": "Both strands and receiver pass individually. Correct ferrule order restores ring lock."
+      },
+      {
+        "id": "extra-temp",
+        "view": "Driver Seat",
+        "label": "Ambient temperature plausibility",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Ambient reading agrees with shop temperature."
+      },
+      {
+        "id": "extra-enginebay",
+        "view": "Under Hood",
+        "label": "Engine bay foreign-object check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No loose external objects are found around the engine compartment."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
       }
     ],
     "correct": {
@@ -4585,6 +7045,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "No pinched wiring visible."
+      },
+      {
+        "id": "extra-dash",
+        "view": "Driver Seat",
+        "label": "Cluster self-check",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Display self-check completes without adding fault information."
+      },
+      {
+        "id": "extra-rearvent",
+        "view": "Driver Seat",
+        "label": "Rear manual outlet position",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Rear manual grilles are open; their position adds no new symptom information."
+      },
+      {
+        "id": "extra-filter",
+        "view": "Driver Seat",
+        "label": "Cabin filter condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Filter is seated and visibly clear of debris."
+      },
+      {
+        "id": "extra-networkquiet",
+        "view": "Driver Seat",
+        "label": "Stationary scan session",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "No new changes are recorded during this short stationary snapshot."
       }
     ],
     "correct": {
@@ -4657,6 +7149,38 @@
         "toolID": "scan_tool",
         "productive": true,
         "finding": "Active profile registers once. Current remains below 25 mA for two hours."
+      },
+      {
+        "id": "extra-spring",
+        "view": "Under Vehicle",
+        "label": "Spring seating at rest",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible springs sit squarely in their seats while stationary."
+      },
+      {
+        "id": "extra-fluid",
+        "view": "Under Vehicle",
+        "label": "Transmission exterior inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Transmission case is dry externally, with no new leakage evident."
+      },
+      {
+        "id": "extra-temp",
+        "view": "Driver Seat",
+        "label": "Ambient temperature plausibility",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Ambient reading agrees with shop temperature."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
       }
     ],
     "correct": {
@@ -4729,6 +7253,38 @@
         "toolID": "scan_tool",
         "productive": true,
         "finding": "Restoring the documented membership delivers updates to both screens."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
+      },
+      {
+        "id": "extra-battcase",
+        "view": "Under Hood",
+        "label": "Auxiliary battery case inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The auxiliary battery enclosure is secure and has no visible swelling."
       }
     ],
     "correct": {
@@ -4801,6 +7357,38 @@
         "toolID": "scope",
         "productive": true,
         "finding": "Installed choke loses inductance at 150 mA against 400 mA specified. Correct network holds lock."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
       }
     ],
     "correct": {
@@ -4873,6 +7461,38 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "The labeled left and right branches cross at the support panel."
+      },
+      {
+        "id": "extra-splash",
+        "view": "Under Vehicle",
+        "label": "Splash shield inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Shield is secured and not touching adjacent components."
+      },
+      {
+        "id": "extra-drivevisual",
+        "view": "Under Vehicle",
+        "label": "Adjacent underbody cover check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "An adjacent underbody cover is seated; visual survey adds no new fault evidence."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
       }
     ],
     "correct": {
@@ -4945,6 +7565,38 @@
         "toolID": "scan_tool",
         "productive": true,
         "finding": "An isolated diagnostic interface restores normal key-off status with logging active."
+      },
+      {
+        "id": "extra-lampmount",
+        "view": "Exterior",
+        "label": "Lamp mounting tabs",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lamp mounting tabs are seated and undamaged."
+      },
+      {
+        "id": "extra-lampseal",
+        "view": "Exterior",
+        "label": "Lamp housing moisture check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Housing has no visible condensation at the time of inspection."
+      },
+      {
+        "id": "extra-lens",
+        "view": "Exterior",
+        "label": "Adjacent lamp lens survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lens is clean with no visible impact damage."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
       }
     ],
     "correct": {
@@ -5017,6 +7669,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "Element intact."
+      },
+      {
+        "id": "extra-trim",
+        "view": "Driver Seat",
+        "label": "Control panel fit",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The control panel bezel is seated with no loose trim."
+      },
+      {
+        "id": "extra-tank",
+        "view": "Exterior",
+        "label": "Filler seal visual check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The accessible filler seal looks intact."
+      },
+      {
+        "id": "extra-dash",
+        "view": "Driver Seat",
+        "label": "Cluster self-check",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Display self-check completes without adding fault information."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
       }
     ],
     "correct": {
@@ -5089,6 +7773,38 @@
         "toolID": "scope",
         "productive": true,
         "finding": "Detached module drives 6.1 V back onto a simulated reference when powered."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-splash",
+        "view": "Under Vehicle",
+        "label": "Splash shield inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Shield is secured and not touching adjacent components."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
       }
     ],
     "correct": {
@@ -5161,6 +7877,38 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "A copper link joins supply pins for a different harness. Factory connection restores distinct voltages."
+      },
+      {
+        "id": "extra-mount",
+        "view": "Under Vehicle",
+        "label": "Powertrain mount visual survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No torn mount rubber or separated brackets are visible at rest."
+      },
+      {
+        "id": "extra-noise",
+        "view": "Under Vehicle",
+        "label": "Adjacent visual contact survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "An adjacent bracket shows no fresh contact marks; this does not reproduce the reported noise."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
+      },
+      {
+        "id": "extra-staticpid",
+        "view": "Driver Seat",
+        "label": "Accessory switch status at rest",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Unrelated accessory switch status remains unchanged during this stationary check."
       }
     ],
     "correct": {
@@ -5233,6 +7981,38 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Return bridge is absent from its keyed position. Correct service link restores stable readings."
+      },
+      {
+        "id": "extra-noise",
+        "view": "Under Vehicle",
+        "label": "Adjacent visual contact survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "An adjacent bracket shows no fresh contact marks; this does not reproduce the reported noise."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-exhaust",
+        "view": "Under Vehicle",
+        "label": "Exhaust hanger condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible hangers are intact and there is no obvious contact with the body."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
       }
     ],
     "correct": {
@@ -5305,6 +8085,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "No visible splits."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
+      },
+      {
+        "id": "extra-enginebay",
+        "view": "Under Hood",
+        "label": "Engine bay foreign-object check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No loose external objects are found around the engine compartment."
+      },
+      {
+        "id": "extra-intakeboot",
+        "view": "Under Hood",
+        "label": "Air inlet visual survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The accessible air inlet appears seated; no new observation from the visual survey."
+      },
+      {
+        "id": "extra-grille",
+        "view": "Exterior",
+        "label": "Condenser grille survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible exterior grille openings are unobstructed."
       }
     ],
     "correct": {
@@ -5377,6 +8189,38 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Universal shell lacks trim cavity contacts. Matched assembly reports 1.00."
+      },
+      {
+        "id": "extra-battcase",
+        "view": "Under Hood",
+        "label": "Auxiliary battery case inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "The auxiliary battery enclosure is secure and has no visible swelling."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-mount",
+        "view": "Under Vehicle",
+        "label": "Powertrain mount visual survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No torn mount rubber or separated brackets are visible at rest."
+      },
+      {
+        "id": "extra-enginebay",
+        "view": "Under Hood",
+        "label": "Engine bay foreign-object check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No loose external objects are found around the engine compartment."
       }
     ],
     "correct": {
@@ -5449,6 +8293,38 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Installed electronics specify 3.2 kHz at that flow for a smaller housing."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-splash",
+        "view": "Under Vehicle",
+        "label": "Splash shield inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Shield is secured and not touching adjacent components."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-enginebay",
+        "view": "Under Hood",
+        "label": "Engine bay foreign-object check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No loose external objects are found around the engine compartment."
       }
     ],
     "correct": {
@@ -5521,6 +8397,38 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Installed sensor sends temperature first. Decoding in that order recovers 150 kPa and 25 °C."
+      },
+      {
+        "id": "extra-fluid",
+        "view": "Under Vehicle",
+        "label": "Transmission exterior inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Transmission case is dry externally, with no new leakage evident."
+      },
+      {
+        "id": "extra-fuelcap",
+        "view": "Exterior",
+        "label": "Fuel door latch inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Fuel door latch moves freely; this does not assess the sealed fuel system."
+      },
+      {
+        "id": "extra-splash",
+        "view": "Under Vehicle",
+        "label": "Splash shield inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Shield is secured and not touching adjacent components."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
       }
     ],
     "correct": {
@@ -5593,6 +8501,38 @@
         "toolID": "multimeter",
         "productive": true,
         "finding": "Board resistor measures 61 kΩ instead of 4.7 kΩ."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
+      },
+      {
+        "id": "extra-networkquiet",
+        "view": "Driver Seat",
+        "label": "Stationary scan session",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "No new changes are recorded during this short stationary snapshot."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
       }
     ],
     "correct": {
@@ -5665,6 +8605,38 @@
         "toolID": "multimeter",
         "productive": true,
         "finding": "The isolated 1 μF reference capacitor reads below 1 nF. Reference board eliminates ripple."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
       }
     ],
     "correct": {
@@ -5737,6 +8709,38 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Fitted table is for another sensor family. Correct calibration resumes scheduled heating."
+      },
+      {
+        "id": "extra-linkage",
+        "view": "Under Vehicle",
+        "label": "Unloaded shift linkage check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible linkage moves freely without loose external fasteners."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
+      },
+      {
+        "id": "extra-enginebay",
+        "view": "Under Hood",
+        "label": "Engine bay foreign-object check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "No loose external objects are found around the engine compartment."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
       }
     ],
     "correct": {
@@ -5809,6 +8813,38 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "The sense terminal occupies the defroster feed instead of the battery junction shown."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
+      },
+      {
+        "id": "extra-hvacquiet",
+        "view": "Driver Seat",
+        "label": "Climate request with system off",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "System-off request is accepted; no fault condition is reproduced."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
       }
     ],
     "correct": {
@@ -5881,6 +8917,38 @@
         "toolID": "test_drive",
         "productive": true,
         "finding": "After gain learning the phase residual and launch pulses disappear."
+      },
+      {
+        "id": "extra-grille",
+        "view": "Exterior",
+        "label": "Condenser grille survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible exterior grille openings are unobstructed."
+      },
+      {
+        "id": "extra-evtrim",
+        "view": "Exterior",
+        "label": "Traction warning display check",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The recorded warning state is unchanged; no further fault measurements are obtained."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
       }
     ],
     "correct": {
@@ -5953,6 +9021,38 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Rotor reference learn incomplete. Completing it restores the specified torque per ampere."
+      },
+      {
+        "id": "extra-staticpid",
+        "view": "Driver Seat",
+        "label": "Accessory switch status at rest",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Unrelated accessory switch status remains unchanged during this stationary check."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
+      },
+      {
+        "id": "extra-evtrim",
+        "view": "Exterior",
+        "label": "Traction warning display check",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The recorded warning state is unchanged; no further fault measurements are obtained."
       }
     ],
     "correct": {
@@ -6025,6 +9125,38 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Independent analyzer confirms the group readings at uniform temperature. Current channels agree."
+      },
+      {
+        "id": "extra-grille",
+        "view": "Exterior",
+        "label": "Condenser grille survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible exterior grille openings are unobstructed."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-evtrim",
+        "view": "Exterior",
+        "label": "Traction warning display check",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The recorded warning state is unchanged; no further fault measurements are obtained."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
       }
     ],
     "correct": {
@@ -6097,6 +9229,38 @@
         "toolID": "flashlight",
         "productive": false,
         "finding": "All lenses intact."
+      },
+      {
+        "id": "extra-lampseal",
+        "view": "Exterior",
+        "label": "Lamp housing moisture check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Housing has no visible condensation at the time of inspection."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
+      },
+      {
+        "id": "extra-splash",
+        "view": "Under Vehicle",
+        "label": "Splash shield inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Shield is secured and not touching adjacent components."
       }
     ],
     "correct": {
@@ -6169,6 +9333,38 @@
         "toolID": "multimeter",
         "productive": true,
         "finding": "The two-wire reversible pump receives −12.4 V across the specified positive and return pins during forward command."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
+      },
+      {
+        "id": "extra-hvacquiet",
+        "view": "Driver Seat",
+        "label": "Climate request with system off",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "System-off request is accepted; no fault condition is reproduced."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
       }
     ],
     "correct": {
@@ -6241,6 +9437,38 @@
         "toolID": "scan_tool",
         "productive": true,
         "finding": "Stored contact pressure 2.6 bar. Relearn finds 1.8 bar and repeat handoffs are smooth."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-reservoir",
+        "view": "Under Hood",
+        "label": "Reservoir cap condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Accessible non-affected reservoir cap is seated; no fresh residue is observed."
       }
     ],
     "correct": {
@@ -6313,6 +9541,38 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Recovered sample fails the specified dielectric test. Approved reference oil passes."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
       }
     ],
     "correct": {
@@ -6385,6 +9645,38 @@
         "toolID": "scan_tool",
         "productive": true,
         "finding": "Matching the machine profile restores agreement between both speeds."
+      },
+      {
+        "id": "extra-lampseal",
+        "view": "Exterior",
+        "label": "Lamp housing moisture check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Housing has no visible condensation at the time of inspection."
+      },
+      {
+        "id": "extra-lampmount",
+        "view": "Exterior",
+        "label": "Lamp mounting tabs",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lamp mounting tabs are seated and undamaged."
+      },
+      {
+        "id": "extra-lens",
+        "view": "Exterior",
+        "label": "Adjacent lamp lens survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Adjacent lens is clean with no visible impact damage."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
       }
     ],
     "correct": {
@@ -6457,6 +9749,38 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Isolated resistor measures 103 Ω. Spec is 47–53 Ω and relay contact resistance is normal."
+      },
+      {
+        "id": "extra-grille",
+        "view": "Exterior",
+        "label": "Condenser grille survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible exterior grille openings are unobstructed."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-evtrim",
+        "view": "Exterior",
+        "label": "Traction warning display check",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The recorded warning state is unchanged; no further fault measurements are obtained."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
       }
     ],
     "correct": {
@@ -6529,6 +9853,38 @@
         "toolID": "scan_tool",
         "productive": true,
         "finding": "With a rated 32 A cable, the same station delivers 31.8 A."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
+      },
+      {
+        "id": "extra-evtrim",
+        "view": "Exterior",
+        "label": "Traction warning display check",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The recorded warning state is unchanged; no further fault measurements are obtained."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
       }
     ],
     "correct": {
@@ -6601,6 +9957,38 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Signal transformer winding tests open against a specified low resistance."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
+      },
+      {
+        "id": "extra-grille",
+        "view": "Exterior",
+        "label": "Condenser grille survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible exterior grille openings are unobstructed."
       }
     ],
     "correct": {
@@ -6673,6 +10061,38 @@
         "toolID": "scan_tool",
         "productive": true,
         "finding": "A second handle maintains charging at the same cable angle."
+      },
+      {
+        "id": "extra-evtrim",
+        "view": "Exterior",
+        "label": "Traction warning display check",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The recorded warning state is unchanged; no further fault measurements are obtained."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-reservoir",
+        "view": "Under Hood",
+        "label": "Reservoir cap condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Accessible non-affected reservoir cap is seated; no fresh residue is observed."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
       }
     ],
     "correct": {
@@ -6745,6 +10165,38 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Only the ceramic element fails insulation testing during a certified thermal cycle."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-staticpid",
+        "view": "Driver Seat",
+        "label": "Accessory switch status at rest",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Unrelated accessory switch status remains unchanged during this stationary check."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
       }
     ],
     "correct": {
@@ -6817,6 +10269,38 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Parallel flutes cross both bearing races. Ground brush is below minimum length with no shaft contact."
+      },
+      {
+        "id": "extra-reservoir",
+        "view": "Under Hood",
+        "label": "Reservoir cap condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Accessible non-affected reservoir cap is seated; no fresh residue is observed."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
+      },
+      {
+        "id": "extra-evtrim",
+        "view": "Exterior",
+        "label": "Traction warning display check",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The recorded warning state is unchanged; no further fault measurements are obtained."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
       }
     ],
     "correct": {
@@ -6889,6 +10373,38 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Magnet carrier has slid 2.8 mm off its witness mark. Fork is straight."
+      },
+      {
+        "id": "extra-reservoir",
+        "view": "Under Hood",
+        "label": "Reservoir cap condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Accessible non-affected reservoir cap is seated; no fresh residue is observed."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
+      },
+      {
+        "id": "extra-grille",
+        "view": "Exterior",
+        "label": "Condenser grille survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible exterior grille openings are unobstructed."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
       }
     ],
     "correct": {
@@ -6961,6 +10477,38 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Correct hardware maintains loop continuity throughout the approved vibration test."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
+      },
+      {
+        "id": "extra-reservoir",
+        "view": "Under Hood",
+        "label": "Reservoir cap condition",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Accessible non-affected reservoir cap is seated; no fresh residue is observed."
+      },
+      {
+        "id": "extra-grille",
+        "view": "Exterior",
+        "label": "Condenser grille survey",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible exterior grille openings are unobstructed."
       }
     ],
     "correct": {
@@ -7033,6 +10581,38 @@
         "toolID": "scan_tool",
         "productive": true,
         "finding": "Homing shifts the end stop by 190 steps. Coolant temperature drop returns to 6 °C under equal load."
+      },
+      {
+        "id": "extra-evtrim",
+        "view": "Exterior",
+        "label": "Traction warning display check",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The recorded warning state is unchanged; no further fault measurements are obtained."
+      },
+      {
+        "id": "extra-freezeframe",
+        "view": "Driver Seat",
+        "label": "Static event history review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "At rest, the saved event list has not changed since the RO was written."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-wiringcover",
+        "view": "Under Hood",
+        "label": "Harness support check",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Visible outer harness supports in an adjacent, unaffected area are secure."
       }
     ],
     "correct": {
@@ -7105,6 +10685,38 @@
         "toolID": "flashlight",
         "productive": true,
         "finding": "Installed element matches at 22 °C but at 60 °C gives the specified 110 °C resistance. Part suffix is for a different motor."
+      },
+      {
+        "id": "extra-calibration",
+        "view": "Driver Seat",
+        "label": "Scan tool profile confirmation",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The scan-tool vehicle profile matches the simulated RO. No additional readings result."
+      },
+      {
+        "id": "extra-engineoff",
+        "view": "Driver Seat",
+        "label": "Key-on stationary data snapshot",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "A stationary snapshot adds no symptom-specific information beyond the RO."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
       }
     ],
     "correct": {
@@ -7177,6 +10789,38 @@
         "toolID": "scan_tool",
         "productive": true,
         "finding": "At equal pressure the noise disappears just above and below the specified band. Installed software dwells inside it."
+      },
+      {
+        "id": "extra-evtrim",
+        "view": "Exterior",
+        "label": "Traction warning display check",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "The recorded warning state is unchanged; no further fault measurements are obtained."
+      },
+      {
+        "id": "extra-freeze",
+        "view": "Driver Seat",
+        "label": "Previous freeze-frame review",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Existing freeze-frame history adds no observations beyond those already noted on the RO."
+      },
+      {
+        "id": "extra-fusecover",
+        "view": "Under Hood",
+        "label": "Fuse-box enclosure inspection",
+        "toolID": "flashlight",
+        "productive": false,
+        "finding": "Enclosure cover is latched and dry; this does not test circuit operation."
+      },
+      {
+        "id": "extra-monitor",
+        "view": "Driver Seat",
+        "label": "Unrelated monitor status",
+        "toolID": "scan_tool",
+        "productive": false,
+        "finding": "Monitors outside the affected system show no new pending faults."
       }
     ],
     "correct": {
