@@ -32,6 +32,9 @@ assert project.count("Orders in Resources") == 2 and project.count("ProCatalog.s
 minimum_evidence = {"entry": 2, "apprentice": 2, "technician": 3, "senior": 3, "master": 3, "diagnostic": 4}
 tools = set(re.findall(r'\.init\(id:"(\w+)", name:".+?", symbol:".+?", hint:', (root / "MasterMechanic" / "AppData.swift").read_text()))
 unique = {field: set() for field in ("id", "complaint", "cause", "repair", "explanation")}
+minimum_nonproductive = {"entry": 2, "apprentice": 2, "technician": 3, "senior": 3, "master": 4, "diagnostic": 5}
+interactive_counts = {level: 0 for level in minimum_evidence}
+instrument_tools = {"meter": "multimeter", "scan": "scan_tool", "scope": "scope"}
 for level, minimum in minimum_evidence.items():
     orders = json.loads((root / "MasterMechanic" / "Orders" / f"{level}.json").read_text())
     assert len(orders) >= 100, f"{level} only has {len(orders)} Pro orders"
@@ -54,13 +57,27 @@ for level, minimum in minimum_evidence.items():
         assert len(set(test["id"] for test in tests)) == len(tests), key
         assert len(set(test["label"] for test in tests)) == len(tests), key
         assert sum(test["productive"] for test in tests) >= minimum, key
-        assert any(not test["productive"] for test in tests), key
+        assert sum(not test["productive"] for test in tests) >= minimum_nonproductive[level], key
         assert len(set(test["view"] for test in tests)) >= 2, key
         assert len(set(test["toolID"] for test in tests)) >= 2, key
         for test in tests:
             assert test["toolID"] in tools and test["label"].strip() and test["finding"].strip(), key
             assert test["view"] in {"Under Hood", "Under Vehicle", "Driver Seat", "Exterior"}, key
+            instrument = test.get("interactive")
+            if instrument is not None:
+                interactive_counts[level] += 1
+                kind, readings = instrument["kind"], instrument["readings"]
+                assert test["productive"] and instrument_tools[kind] == test["toolID"], key
+                assert len(readings) >= 2 and len({r["label"] for r in readings}) == len(readings), key
+                for reading in readings:
+                    assert reading["label"].strip() and reading["value"].strip() and reading["reference"].strip(), key
+                    if kind == "scope":
+                        assert len(reading["samples"]) >= 3 and all(0 <= s <= 1 for s in reading["samples"]), key
     print(f"Validated {len(orders)} Pro orders in {level}")
+for level in ("technician", "senior", "master", "diagnostic"):
+    assert interactive_counts[level] >= 5, (level, interactive_counts[level])
+assert sum(interactive_counts.values()) >= 32, interactive_counts
+print(f"Validated {sum(interactive_counts.values())} interactive instrument tests")
 
 assert "example.com" not in models, "Placeholder production URL remains in Models.swift"
 assert "ImportedCaseHook.swift" not in (root / "MasterMechanic.xcodeproj" / "project.pbxproj").read_text()

@@ -12,7 +12,7 @@ MasterMechanic is a SwiftUI diagnostic simulator for iPhone. Repair orders, tool
 - Preserved the six-level progression model from Entry Level through Diagnostic Specialist.
 - Added **Dealer Mode** for the five fictional manufacturers, with brand-locked case rotation across the full difficulty ladder.
 - Added an **RO Library** with search, difficulty filters, attempt counts, best scores, and replay.
-- Added **career stats and achievements** including XP, accuracy, streaks, comebacks, difficulty performance, recent ROs, and the achievement catalog.
+- Added **career stats and achievements** including XP, accuracy, streaks, comebacks, difficulty performance, recent ROs, and permanently earned achievement badges.
 - Replays are tracked but do not inflate career XP, completed-case counts, accuracy, or streaks.
 - Expanded ASE-style practice to **60+ questions in every A1–A8 area**. Each attempt builds a randomized 20-question test, rotates answer order, avoids repeating the same concept family within one test, and shows immediate answer feedback with explanations.
 - Vehicle brands are fictional to avoid presenting the simulator as an official OEM product.
@@ -35,7 +35,9 @@ The RO Library groups the 107 original tickets by repair and keeps alternate exa
 - Free access includes the original Entry Level and Apprentice sets. Pro unlocks the four advanced levels and 100 additional repairs at each of the six levels.
 - Each dealer offers all 100 new repairs per level on compatible fictional models, plus applicable original cases. The same fault keeps its ID when the vehicle changes, so switching dealers preserves progress. Mixed mode distributes the new cases evenly across the five manufacturers.
 - Career play draws unplayed repair groups first, then the least recently closed group. The library offers direct replay with search, dealer and difficulty filters. Career rotation and per-order records survive the 250-attempt recent history limit.
-- Every new order includes a complaint, service notes, case-specific evidence, an unproductive test, four possible diagnoses, four repair choices and an explanation. Choice and inspection order shuffle on launch.
+- Every new order includes a complaint, service notes, case-specific evidence, multiple non-productive checks, four possible diagnoses, four repair choices and an explanation. Choice and inspection order shuffle on launch. All 107 original orders are also supplemented where needed. Non-productive test minimums by difficulty are 2, 2, 3, 3, 4 and 5.
+- 32 selected productive inspections across Technician, Senior, Master and Diagnostic Specialist include interactive scan-tool readings, digital multimeter comparisons and illustrative oscilloscope traces. Capture each simulated reading before saving the inspection; canceling leaves it incomplete. Scope traces depict relative amplitude, not OEM service waveforms.
+- Achievement unlocks and lifetime qualifying counters are persisted locally. Older saves recover unlocks supported by available counters and retained history; explicit progress reset clears achievements.
 - Add new cases to the corresponding file in `MasterMechanic/Orders/`. Keep IDs stable and unique across all levels. The minimum productive test counts in ascending difficulty order are 2, 2, 3, 3, 3 and 4. Run `python3 scripts/validate_project.py` and the simulator test target after editing.
 
 ## Local development
@@ -104,6 +106,10 @@ The remaining distribution phase is primarily developer/account owned:
 - `MasterMechanic.storekit` — local StoreKit configuration
 - `PrivacyInfo.xcprivacy` — Apple privacy manifest / required-reason API declaration
 - `MasterMechanicTests` — native unit and local StoreKit tests
+
+## Development changelog
+
+Maintain [CHANGELOG.md](CHANGELOG.md) for every user-visible change or fix starting December 19, 2026. It is the source for App Store update descriptions and patch notes; do not assign a release version until the release is prepared.
 
 ## Product direction
 
