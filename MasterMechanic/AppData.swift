@@ -49,6 +49,8 @@ final class ProgressStore: ObservableObject {
     @Published private(set) var lastScore: Int
     @Published private(set) var history: [CaseHistoryEntry]
     @Published private(set) var earnedAchievementIDs: Set<String> = []
+    @Published private(set) var specialtyRecords: [String: SpecialtyRecord] = [:]
+    @Published private(set) var verifiedRepairIDs: Set<String> = []
     private var careerFlawless = 0
     private var careerWastedTests = 0
 
@@ -92,6 +94,16 @@ final class ProgressStore: ObservableObject {
             }
         }
         let career = history.filter { !$0.replay }
+        if let data = defaults.data(forKey: "progress.specialtyRecords"),
+           let decoded = try? decoder.decode([String: SpecialtyRecord].self, from: data) {
+            specialtyRecords = decoded
+        } else if !career.isEmpty {
+            let catalog = Dictionary(uniqueKeysWithValues: AppData.shared.playableCases.map { ($0.id, $0) })
+            for entry in career.reversed() {
+                if let item = catalog[entry.caseID] { indexSpecialty(item, score: entry.score, solved: entry.solved) }
+            }
+        }
+        verifiedRepairIDs = Set(defaults.stringArray(forKey: "progress.verifiedRepairs") ?? [])
         careerFlawless = defaults.object(forKey: "progress.careerFlawless") == nil
             ? career.filter { $0.solved && $0.wastedTests == 0 && $0.score >= 90 }.count
             : defaults.integer(forKey: "progress.careerFlawless")
@@ -161,6 +173,23 @@ final class ProgressStore: ObservableObject {
         record.attempts += 1
         record.best = max(score, record.best)
         records[id] = record
+    }
+
+    private func indexSpecialty(_ item: DiagnosticCase, score: Int, solved: Bool) {
+        let key = item.specialty.rawValue
+        var record = specialtyRecords[key] ?? SpecialtyRecord()
+        record.add(score: score, solved: solved, rotationID: item.rotationID)
+        specialtyRecords[key] = record
+    }
+
+    func specialtyRecord(_ specialty: DiagnosticSpecialty) -> SpecialtyRecord {
+        specialtyRecords[specialty.rawValue] ?? SpecialtyRecord()
+    }
+
+    func recordVerification(case item: DiagnosticCase, solved: Bool, replay: Bool) {
+        guard solved, !replay else { return }
+        verifiedRepairIDs.insert(item.rotationID)
+        persist()
     }
 
     private func markPlayed(_ key: String) {
@@ -235,6 +264,7 @@ final class ProgressStore: ObservableObject {
         indexAttempt(id: diagnosticCase.id, score: score)
         if !replay {
             markPlayed(diagnosticCase.rotationID)
+            indexSpecialty(diagnosticCase, score: score, solved: solved)
             completedCases += 1
             correctCases += solved ? 1 : 0
             streak = solved ? streak + 1 : 0
@@ -285,6 +315,8 @@ final class ProgressStore: ObservableObject {
         records = [:]
         played = []
         earnedAchievementIDs = []
+        specialtyRecords = [:]
+        verifiedRepairIDs = []
         careerFlawless = 0
         careerWastedTests = 0
         persist()
@@ -292,6 +324,8 @@ final class ProgressStore: ObservableObject {
 
     private func persist() {
         defaults.set(played, forKey: "progress.played")
+        if let data = try? encoder.encode(specialtyRecords) { defaults.set(data, forKey: "progress.specialtyRecords") }
+        defaults.set(verifiedRepairIDs.sorted(), forKey: "progress.verifiedRepairs")
         defaults.set(earnedAchievementIDs.sorted(), forKey: "progress.earnedAchievements")
         defaults.set(careerFlawless, forKey: "progress.careerFlawless")
         defaults.set(careerWastedTests, forKey: "progress.careerWastedTests")

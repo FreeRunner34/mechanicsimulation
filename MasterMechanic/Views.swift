@@ -636,6 +636,9 @@ struct WiringLabView: View {
 
 struct CaseResult:Identifiable{let id=UUID();let score:Int;let solved:Bool;let correctCause:Bool;let correctRepair:Bool;let tests:Int;let wastedTests:Int;let xp:Int}
 struct ResultView: View {
+    @EnvironmentObject var progress: ProgressStore
+    @State private var showVerification = false
+    @State private var verificationDone = false
     let result:CaseResult
     let diagnosticCase:DiagnosticCase
     let revealed: Set<String>
@@ -651,9 +654,22 @@ struct ResultView: View {
         if diagnosticCase.proVehicle != nil {
             evidenceReview
         }
+        Button {
+            showVerification = true
+        } label: {
+            Label(verificationDone ? "Review completed verification" : "Verify repair (optional)", systemImage: verificationDone ? "checkmark.shield.fill" : "checkmark.shield")
+                .font(.headline).foregroundStyle(accent).frame(maxWidth: .infinity).padding(14).background(panel).clipShape(RoundedRectangle(cornerRadius: 14))
+        }.buttonStyle(.plain)
         Button("Next repair order",action:next).buttonStyle(PrimaryButtonStyle())
         Button("Return to garage",action:done).font(.headline).foregroundStyle(.secondary).padding(.vertical,8)
-    }.padding() } } }
+    }.padding() } }
+        .sheet(isPresented: $showVerification) {
+            RepairVerificationView(item: diagnosticCase, solved: result.solved, alreadyComplete: verificationDone) {
+                verificationDone = true
+                progress.recordVerification(case: diagnosticCase, solved: result.solved, replay: isReplay)
+            }
+        }
+    }
 
     private var evidenceReview: some View {
         let evidence = diagnosticCase.inspections.filter(\.productive)
@@ -674,9 +690,69 @@ struct ResultView: View {
     }
 }
 
-struct RepairOrderView:View{
-    @Environment(\.dismiss) private var dismiss; let order:RepairOrder
-    var body:some View{NavigationStack{ScrollView{VStack(alignment:.leading,spacing:0){Text("REPAIR ORDER").font(.caption.weight(.black)).tracking(3).foregroundStyle(.black.opacity(0.5));Text(order.vehicle).font(.title.bold()).foregroundStyle(.black).padding(.top,7);Text("\(order.mileage.formatted()) miles").foregroundStyle(.black.opacity(0.6));ROField(title:"CUSTOMER STATES",text:order.complaint);ROField(title:"SERVICE WRITER NOTES",text:order.notes);Text("Verify the concern, gather evidence, identify the root cause, and choose the repair that fixes it.").font(.footnote).foregroundStyle(.black.opacity(0.55)).padding(.top,20)}.padding(25).background(Color(red:0.95,green:0.92,blue:0.82)).clipShape(RoundedRectangle(cornerRadius:22)).padding()}.background(Color.black).navigationTitle("Work Order").navigationBarTitleDisplayMode(.inline).toolbar{ToolbarItem(placement:.topBarTrailing){Button("Start"){dismiss()}.fontWeight(.bold).tint(accent)}}}}
+struct RepairVerificationView: View {
+    @Environment(\.dismiss) private var dismiss
+    let item: DiagnosticCase
+    let solved: Bool
+    let alreadyComplete: Bool
+    let onComplete: () -> Void
+    @State private var captured: Set<String> = []
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text("Post-repair verification").font(.title.bold())
+                    Text("Repeat the evidence and confirm the concern. These are simulated outcomes; verification does not change your score or XP.").font(.subheadline).foregroundStyle(.secondary)
+                    let plan = RepairVerificationPlan(item: item, solved: solved)
+                    ForEach(plan.steps) { step in
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(step.title).font(.headline)
+                            Text(step.instruction).font(.subheadline).foregroundStyle(.secondary)
+                            if alreadyComplete || captured.contains(step.id) {
+                                Label(step.outcome, systemImage: solved ? "checkmark.circle.fill" : "xmark.circle.fill")
+                                    .font(.subheadline).foregroundStyle(solved ? accent : Color.red)
+                            } else {
+                                Button("Run simulated check") { captured.insert(step.id) }.font(.subheadline.bold()).foregroundStyle(accent)
+                            }
+                        }.frame(maxWidth: .infinity, alignment: .leading).card()
+                    }
+                    Button(alreadyComplete ? "Done" : "Save verification") {
+                        if !alreadyComplete { onComplete() }
+                        dismiss()
+                    }.buttonStyle(PrimaryButtonStyle())
+                        .disabled(!alreadyComplete && captured.count != plan.steps.count)
+                        .opacity(alreadyComplete || captured.count == plan.steps.count ? 1 : 0.5)
+                }.padding()
+            }.background(Color.black.ignoresSafeArea()).navigationTitle("Verification").navigationBarTitleDisplayMode(.inline)
+                .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Close") { dismiss() }.tint(accent) } }
+        }
+    }
+}
+
+struct RepairOrderView: View {
+    @Environment(\.dismiss) private var dismiss
+    let order: RepairOrder
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                let intake = RepairOrderIntake(order: order)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("REPAIR ORDER").font(.caption.weight(.black)).tracking(3).foregroundStyle(.black.opacity(0.5))
+                    Text(order.vehicle).font(.title.bold()).foregroundStyle(.black).padding(.top, 7)
+                    Text("\(order.mileage.formatted()) miles").foregroundStyle(.black.opacity(0.6))
+                    ROField(title: "CUSTOMER STATES", text: order.complaint)
+                    ROField(title: "PRIOR SERVICE", text: intake.priorService)
+                    ROField(title: "ADVISOR OBSERVATIONS", text: intake.advisorNotes)
+                    ROField(title: "INTAKE DTCs", text: intake.intakeCodes.isEmpty ? "No specific trouble codes documented at intake." : intake.intakeCodes.joined(separator: ", "))
+                    ROField(title: "ORIGINAL SERVICE WRITER NOTES", text: order.notes)
+                    Text("Verify the concern, gather evidence, identify the root cause, and choose the repair that fixes it.").font(.footnote).foregroundStyle(.black.opacity(0.55)).padding(.top, 20)
+                }.padding(25).background(Color(red: 0.95, green: 0.92, blue: 0.82)).clipShape(RoundedRectangle(cornerRadius: 22)).padding()
+            }.background(Color.black).navigationTitle("Work Order").navigationBarTitleDisplayMode(.inline)
+                .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Start") { dismiss() }.fontWeight(.bold).tint(accent) } }
+        }
+    }
 }
 
 struct TrainingView:View{
@@ -762,13 +838,23 @@ struct LibraryView: View {
     @State private var replayed: [String] = []
     @EnvironmentObject var progress: ProgressStore
     @State private var difficultyFilter: Difficulty?
+    @State private var specialtyFilter: DiagnosticSpecialty?
     @State private var query = ""
     @State private var selectedCase: DiagnosticCase?
     @State private var pendingNextDifficulty: Difficulty?
     private let data = AppData.shared
 
+    init(initialSpecialty: DiagnosticSpecialty? = nil) {
+        _specialtyFilter = State(initialValue: initialSpecialty)
+    }
+
+    private func specialtyGroups(_ groups: [RepairGroup]) -> [RepairGroup] {
+        guard let specialtyFilter else { return groups }
+        return groups.filter { $0.primary.specialty == specialtyFilter }
+    }
+
     private var filteredGroups: [RepairGroup] {
-        data.libraryCases(isPro: purchases.isPro, dealerBrand: dealerBrand, difficulty: difficultyFilter, search: query)
+        specialtyGroups(data.libraryCases(isPro: purchases.isPro, dealerBrand: dealerBrand, difficulty: difficultyFilter, search: query))
             .sorted { lhs, rhs in
                 let left = lhs.primary
                 let right = rhs.primary
@@ -835,7 +921,16 @@ struct LibraryView: View {
                         }
                     }
                 }
+                Picker("Specialty", selection: $specialtyFilter) {
+                    Text("All specialties").tag(nil as DiagnosticSpecialty?)
+                    ForEach(DiagnosticSpecialty.allCases) { specialty in
+                        Text(specialty.rawValue).tag(Optional(specialty))
+                    }
+                }.pickerStyle(.menu).tint(accent)
                 let orders = filteredGroups
+                if orders.isEmpty {
+                    Text("No repair orders match these filters. Try another specialty, dealer or difficulty.").font(.subheadline).foregroundStyle(.secondary).card()
+                }
                 HStack {
                     Text("\(orders.count) unique repairs").font(.caption.bold()).foregroundStyle(accent)
                     Spacer()
@@ -858,8 +953,8 @@ struct LibraryView: View {
             guard let difficulty = pendingNextDifficulty else { return }
             pendingNextDifficulty = nil
             DispatchQueue.main.asyncAfter(deadline:.now()+0.15) {
-                let matches = data.libraryCases(isPro: purchases.isPro, dealerBrand: dealerBrand,
-                                                difficulty: difficulty, search: query)
+                let matches = specialtyGroups(data.libraryCases(isPro: purchases.isPro, dealerBrand: dealerBrand,
+                                                difficulty: difficulty, search: query))
                 selectedCase = AppData.draw(from: matches.map(\.primary), played: replayed, lastID: replayed.last)
             }
         }) { value in
@@ -872,6 +967,53 @@ struct LibraryView: View {
                 })
             }
         }
+    }
+}
+
+struct SpecialtyStatsSection: View {
+    @EnvironmentObject var progress: ProgressStore
+
+    var body: some View {
+        let certified = DiagnosticSpecialty.allCases.filter { progress.specialtyRecord($0).certified }.count
+        VStack(alignment: .leading, spacing: 10) {
+            SectionHeader("DIAGNOSTIC SPECIALTIES", "\(certified) / \(DiagnosticSpecialty.allCases.count) CERTIFIED")
+            Text("Earn an in-game specialty certification by solving five distinct career repairs in that specialty with a score of 85 or higher. Library replays are practice only.").font(.caption).foregroundStyle(.secondary)
+            if certified >= 5 {
+                Label("Multi-Specialty Master", systemImage: "rosette").font(.headline).foregroundStyle(accent).card()
+            }
+            Label("\(progress.verifiedRepairIDs.count) distinct career repairs verified", systemImage: "checkmark.shield").font(.subheadline).foregroundStyle(.secondary)
+            ForEach(DiagnosticSpecialty.allCases) { specialty in
+                NavigationLink {
+                    LibraryView(initialSpecialty: specialty)
+                } label: {
+                    SpecialtyStatRow(specialty: specialty, record: progress.specialtyRecord(specialty))
+                }.buttonStyle(.plain)
+            }
+        }
+    }
+}
+
+private struct SpecialtyStatRow: View {
+    let specialty: DiagnosticSpecialty
+    let record: SpecialtyRecord
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Label(specialty.rawValue, systemImage: specialty.symbol).font(.headline).foregroundStyle(.white)
+                Spacer()
+                Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.secondary)
+            }
+            Text(record.attempts == 0 ? "No career jobs yet" : "\(record.attempts) jobs · \(record.accuracy ?? 0)% accuracy · Avg \(record.averageScore ?? 0)")
+                .font(.caption).foregroundStyle(.secondary)
+            ProgressView(value: Double(min(5, record.masteredRepairs.count)), total: 5).tint(accent)
+            HStack {
+                Label(record.certified ? "CERTIFIED" : "\(min(5, record.masteredRepairs.count))/5 qualifying repairs", systemImage: record.certified ? "rosette" : "lock")
+                    .foregroundStyle(record.certified ? accent : Color.secondary)
+                Spacer()
+                Text("Practice").foregroundStyle(accent)
+            }.font(.caption.bold())
+        }.padding(14).background(panel).clipShape(RoundedRectangle(cornerRadius: 16))
     }
 }
 
@@ -911,6 +1053,7 @@ struct StatsAchievementsView: View {
                     }
                 }
 
+                SpecialtyStatsSection()
                 SectionHeader("ACHIEVEMENTS","\(progress.earnedAchievementIDs.count) / \(data.achievements.count)")
                 LazyVGrid(columns:columns,spacing:10) {
                     ForEach(data.achievements) { achievement in

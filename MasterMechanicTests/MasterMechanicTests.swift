@@ -464,6 +464,68 @@ final class MasterMechanicTests: XCTestCase {
         XCTAssertNil(lab.reading(condition: "Cylinder 2 • hot", mode: .resistance, red: 0, black: 0))
     }
 
+    @MainActor
+    func testSpecialtyCertificationAndVerificationPersistWithoutReplayProgress() throws {
+        let suite = UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let groups = AppData.shared.libraryCases(isPro: true)
+        let electrical = groups.map(\.primary).filter { $0.specialty == .electrical }
+        XCTAssertGreaterThanOrEqual(electrical.count, 5)
+        let item = try XCTUnwrap(electrical.first)
+        let store = ProgressStore(defaults: defaults)
+        store.record(case: item, score: 100, solved: true, tests: 2, wastedTests: 0, replay: true)
+        store.recordVerification(case: item, solved: true, replay: true)
+        XCTAssertEqual(store.specialtyRecord(.electrical).attempts, 0)
+        XCTAssertTrue(store.verifiedRepairIDs.isEmpty)
+        store.record(case: item, score: 100, solved: true, tests: 2, wastedTests: 0)
+        store.record(case: item, score: 90, solved: true, tests: 2, wastedTests: 0)
+        XCTAssertEqual(store.specialtyRecord(.electrical).masteredRepairs.count, 1)
+        for other in electrical.dropFirst().prefix(4) {
+            store.record(case: other, score: 85, solved: true, tests: 2, wastedTests: 0)
+        }
+        XCTAssertTrue(store.specialtyRecord(.electrical).certified)
+        store.recordVerification(case: item, solved: false, replay: false)
+        XCTAssertTrue(store.verifiedRepairIDs.isEmpty)
+        let xp = store.points
+        store.recordVerification(case: item, solved: true, replay: false)
+        XCTAssertEqual(store.points, xp)
+        let restored = ProgressStore(defaults: defaults)
+        XCTAssertTrue(restored.specialtyRecord(.electrical).certified)
+        XCTAssertEqual(restored.verifiedRepairIDs, Set([item.rotationID]))
+        restored.record(case: item, score: 0, solved: false, tests: 1, wastedTests: 1)
+        XCTAssertTrue(restored.specialtyRecord(.electrical).certified)
+        restored.reset()
+        XCTAssertFalse(restored.specialtyRecord(.electrical).certified)
+        XCTAssertTrue(restored.verifiedRepairIDs.isEmpty)
+    }
+
+    func testSpecialtyThresholdAndIntakeNeverUsesHiddenEvidence() {
+        var record = SpecialtyRecord()
+        record.add(score: 84, solved: true, rotationID: "a")
+        record.add(score: 100, solved: false, rotationID: "b")
+        XCTAssertEqual(record.attempts, 2)
+        XCTAssertEqual(record.accuracy, 50)
+        XCTAssertEqual(record.averageScore, 92)
+        XCTAssertFalse(record.certified)
+        XCTAssertTrue(record.masteredRepairs.isEmpty)
+        let order = RepairOrder(vehicle: "Test", mileage: 100, complaint: "Lamp on, P0301.", notes: "Spark plugs replaced last week. Only happens cold.")
+        let intake = RepairOrderIntake(order: order)
+        XCTAssertEqual(intake.intakeCodes, ["P0301"])
+        XCTAssertTrue(intake.priorService.contains("Spark plugs replaced"))
+        XCTAssertTrue(intake.advisorNotes.contains("Only happens cold"))
+    }
+
+    func testSimulatedVerificationOutcomesFollowActualResult() throws {
+        let item = try XCTUnwrap(AppData.shared.playableCases.first)
+        let pass = RepairVerificationPlan(item: item, solved: true)
+        let fail = RepairVerificationPlan(item: item, solved: false)
+        XCTAssertEqual(Set(pass.steps.map(\.id)), Set(fail.steps.map(\.id)))
+        XCTAssertTrue(pass.steps.contains { $0.id == "complaint" })
+        XCTAssertTrue(pass.steps.contains { $0.id == "repeat" })
+        XCTAssertTrue(zip(pass.steps, fail.steps).allSatisfy { pair in pair.0.outcome != pair.1.outcome })
+    }
+
     private func localStoreKitURL() -> URL {
         URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()

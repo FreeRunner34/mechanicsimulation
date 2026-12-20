@@ -7,6 +7,130 @@ struct RepairOrder: Hashable, Codable {
     let notes: String
 }
 
+// MARK: - Specialty progress and repair verification
+
+enum DiagnosticSpecialty: String, CaseIterable, Codable, Identifiable {
+    case engineMechanical = "Engine Mechanical"
+    case performance = "Engine Performance"
+    case drivetrain = "Transmission & Drivetrain"
+    case brakes = "Brakes"
+    case chassis = "Steering & Suspension"
+    case electrical = "Electrical"
+    case hvac = "Heating & Air Conditioning"
+    case network = "Network & Modules"
+    case hybrid = "Hybrid & EV"
+    case body = "Body & Accessories"
+    case general = "General Diagnostics"
+
+    var id: String { rawValue }
+    var symbol: String {
+        switch self {
+        case .engineMechanical: "engine.combustion"
+        case .performance: "gauge.with.dots.needle.33percent"
+        case .drivetrain: "gearshape.2"
+        case .brakes: "circle.dashed"
+        case .chassis: "steeringwheel"
+        case .electrical: "bolt"
+        case .hvac: "fan"
+        case .network: "point.3.connected.trianglepath.dotted"
+        case .hybrid: "ev.charger"
+        case .body: "car.side"
+        case .general: "wrench.and.screwdriver"
+        }
+    }
+
+    static func classify(_ item: DiagnosticCase) -> Self {
+        let subject = (item.rootCause + " " + item.correctRepair).lowercased()
+        let context = (item.repairOrder.complaint + " " + item.repairOrder.notes).lowercased()
+        let rules: [(Self, String)] = [
+            (.hybrid, "traction battery|high.voltage|inverter|charge.port|onboard charger|electric drive|hybrid|battery pack|resolver|ccs|interlock|dc.dc|regenerative"),
+            (.network, "\\bcan\\b|\\blin\\b|ethernet|network|gateway|transceiver|communication bus|optical ring|clock sync|bus termination"),
+            (.brakes, "brake|caliper|rotor|drum shoe|wheel cylinder|abs |pad knockback|parking spindle"),
+            (.hvac, "refrigerant|evaporator|condenser|climate|cabin heat|blower|blend door|heater core|air conditioning|compressor clutch|heat pump"),
+            (.drivetrain, "transmission|gearbox|synchronizer|torque converter|clutch|driveshaft|propeller shaft|differential|transfer case|pinion|axle|universal joint|cv joint|flexplate"),
+            (.chassis, "steering|suspension|tie rod|wheel bearing|wheel hub|shock absorber|strut|alignment|tire|tyre|damper|spring|ball joint|toe link|rack|yaw sensor|sway bar"),
+            (.engineMechanical, "head gasket|piston|connecting rod|rod bearing|valve spring|camshaft|crankshaft|timing chain|timing belt|valve stem|valve seat|oil pressure|oil pump|engine mount|coolant|radiator|water pump|cylinder compression|exhaust valve"),
+            (.performance, "fuel|injector|ignition|spark plug|misfire|boost|turbo|throttle|intake|airflow|oxygen sensor|egr|evap|catalyst|particulate|glow plug|nox|reductant|air injection|combustion|engine performance"),
+            (.body, "door|window|wiper|washer|seat|mirror|roof|liftgate|tailgate|trunk|latch|trim|radio|audio|speaker|antenna|visor|cargo|fob"),
+            (.electrical, "voltage|resistance|ground|battery|relay|fuse|circuit|wiring|connector|terminal|winding|alternator|starter|lamp|bulb|sensor|switch|electrical|power supply|controller|module")
+        ]
+        func match(_ text: String) -> Self? {
+            rules.first { text.range(of: $0.1, options: .regularExpression) != nil }?.0
+        }
+        return match(subject) ?? match(context) ?? .general
+    }
+}
+
+struct SpecialtyRecord: Codable, Equatable {
+    var attempts = 0
+    var solved = 0
+    var scoreTotal = 0
+    var masteredRepairs: Set<String> = []
+    var averageScore: Int? { attempts == 0 ? nil : Int((Double(scoreTotal) / Double(attempts)).rounded()) }
+    var accuracy: Int? { attempts == 0 ? nil : Int((100 * Double(solved) / Double(attempts)).rounded()) }
+    var certified: Bool { masteredRepairs.count >= 5 }
+
+    mutating func add(score: Int, solved: Bool, rotationID: String) {
+        attempts += 1
+        scoreTotal += max(0, min(100, score))
+        if solved {
+            self.solved += 1
+            if score >= 85 { masteredRepairs.insert(rotationID) }
+        }
+    }
+}
+
+struct RepairOrderIntake {
+    let priorService: String
+    let advisorNotes: String
+    let intakeCodes: [String]
+
+    init(order: RepairOrder) {
+        // Only intake information is used; hidden evidence is never exposed here.
+        let pieces = order.notes.components(separatedBy: ". ").map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+        let servicePattern = "replac|repair|servic|install|changed|fitted|recently|previous|last month|last week|tune.up|overhaul"
+        let prior = pieces.filter { $0.range(of: servicePattern, options: [.regularExpression, .caseInsensitive]) != nil }
+        let other = pieces.filter { !prior.contains($0) }
+        priorService = prior.isEmpty ? "No previous work documented at intake." : prior.joined(separator: ". ")
+        advisorNotes = other.isEmpty ? "No additional intake observations documented." : other.joined(separator: ". ")
+        let intake = order.complaint + " " + order.notes
+        if let regex = try? NSRegularExpression(pattern: "\\b[PCBU][0-9A-F]{4}\\b", options: .caseInsensitive) {
+            let matches = regex.matches(in: intake, range: NSRange(intake.startIndex..., in: intake))
+            intakeCodes = Array(Set(matches.compactMap { Range($0.range, in: intake).map { String(intake[$0]).uppercased() } })).sorted()
+        } else { intakeCodes = [] }
+    }
+}
+
+struct RepairVerificationPlan {
+    struct Step: Identifiable {
+        let id: String
+        let title: String
+        let instruction: String
+        let outcome: String
+    }
+    let steps: [Step]
+
+    init(item: DiagnosticCase, solved: Bool) {
+        let evidence = item.inspections.filter(\.productive).sorted { $0.id < $1.id }.first
+        var result: [Step] = []
+        if !RepairOrderIntake(order: item.repairOrder).intakeCodes.isEmpty {
+            result.append(.init(id: "fault-memory", title: "Simulated fault memory",
+                                instruction: "Clear the recorded fault memory and recheck the original concern.",
+                                outcome: solved ? "Original simulated fault does not return after confirmation." : "Original simulated fault remains or returns."))
+        }
+        result.append(.init(id: "repeat", title: evidence.map { "Repeat: \($0.label)" } ?? "Repeat diagnostic test",
+                            instruction: evidence.map { "Before repair: \($0.finding)" } ?? "Repeat the original simulated inspection.",
+                            outcome: solved ? "After repair: the fault-related abnormality is no longer present in this simulation." : "After repair: the fault-related abnormality remains in this simulation."))
+        result.append(.init(id: "complaint", title: "Confirm customer concern", instruction: item.repairOrder.complaint,
+                            outcome: solved ? "The original concern is resolved in this simulated case." : "The original concern is still present in this simulated case."))
+        steps = result
+    }
+}
+
+extension DiagnosticCase {
+    var specialty: DiagnosticSpecialty { DiagnosticSpecialty.classify(self) }
+}
+
 enum Difficulty: String, CaseIterable, Identifiable, Codable {
     case entry = "Entry Level"
     case apprentice = "Apprentice"
