@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import json
+import plistlib
 import re
 from pathlib import Path
 
@@ -28,6 +29,10 @@ for number, row in enumerate(rows, 1):
 assert len(ids) == len(set(ids)), "Classic RO IDs are not unique"
 
 project = (root / "MasterMechanic.xcodeproj" / "project.pbxproj").read_text()
+with (root / "MasterMechanic" / "Info.plist").open("rb") as plist_file:
+    info = plistlib.load(plist_file)
+assert info["CFBundleShortVersionString"] == "$(MARKETING_VERSION)", "App version must follow Xcode marketing version"
+assert info["CFBundleVersion"] == "$(CURRENT_PROJECT_VERSION)", "App build must follow Xcode current project version"
 assert project.count("Orders in Resources") == 2 and project.count("ProCatalog.swift in Sources") == 2
 minimum_evidence = {"entry": 2, "apprentice": 2, "technician": 3, "senior": 3, "master": 3, "diagnostic": 4}
 tools = set(re.findall(r'\.init\(id:"(\w+)", name:".+?", symbol:".+?", hint:', (root / "MasterMechanic" / "AppData.swift").read_text()))
