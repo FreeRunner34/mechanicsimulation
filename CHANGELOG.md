@@ -54,3 +54,6 @@ This is the running record of changes from December 19, 2026 onward, for future 
 
 #### Fixed
 - Fixed archive version metadata: Info.plist now resolves marketing version and build number from Xcode target settings instead of hard-coded 1.0 (1). Set release candidate to version 1.1, build 3 in Debug and Release. Added preflight checks to prevent regression. Native CI and fresh archive verification pending.
+
+#### Release preparation
+- Owner selected version 2.0, build 3 for this release; updated all Xcode configurations to match. No gameplay, purchase, or saved-progress changes.
