@@ -48,4 +48,4 @@ This is the running record of changes from December 19, 2026 onward, for future 
 
 - Autosaving: added tests for exact state restoration, independent career/replay slots, entitlement checks, discard/reset, completion, stale callbacks, recovery after scoring, and duplicate prevention. Local project preflight, native iOS Debug/Release simulator builds, unit and local StoreKit tests passed on [PR #5 CI](https://github.com/FreeRunner34/mechanicsimulation/actions/runs/50576554924); merged into main. Physical device verification remains.
 
-- Locked difficulty purchase entry and StoreKit launch scheme: added difficulty-selection routing tests. Native CI and physical device verification pending.
+- Locked difficulty purchase entry and StoreKit launch scheme: added difficulty-selection routing tests. Project validation, native Debug/Release simulator builds, unit and local StoreKit tests passed on [PR #6 CI](https://github.com/FreeRunner34/mechanicsimulation/actions/runs/50583071851); merged into main. Physical device verification remains.
