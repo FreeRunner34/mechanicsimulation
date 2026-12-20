@@ -383,12 +383,17 @@ final class MasterMechanicTests: XCTestCase {
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let item = try XCTUnwrap(AppData.shared.playableCases.first)
-        let oldHistory = (0..<9).reversed().map { index in
-            CaseHistoryEntry(id: UUID(), caseID: item.id, vehicle: item.repairOrder.vehicle,
-                             difficulty: item.difficulty, brand: item.brand,
-                             score: index < 8 ? 95 : 0, xp: index < 8 ? 475 : 0,
-                             solved: index < 8, tests: 2, wastedTests: 0,
-                             replay: false, date: Date(timeIntervalSince1970: Double(index)))
+        var oldHistory: [CaseHistoryEntry] = []
+        for index in (0..<9).reversed() {
+            let solved = index < 8
+            let score = solved ? 95 : 0
+            let xp = solved ? 475 : 0
+            let date = Date(timeIntervalSince1970: Double(index))
+            let entry = CaseHistoryEntry(id: UUID(), caseID: item.id, vehicle: item.repairOrder.vehicle,
+                                         difficulty: item.difficulty, brand: item.brand,
+                                         score: score, xp: xp, solved: solved, tests: 2,
+                                         wastedTests: 0, replay: false, date: date)
+            oldHistory.append(entry)
         }
         defaults.set(try JSONEncoder().encode(oldHistory), forKey: "progress.history")
         defaults.set(9, forKey: "progress.completed")
