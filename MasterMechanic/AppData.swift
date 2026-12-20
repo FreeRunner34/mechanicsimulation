@@ -51,6 +51,8 @@ final class ProgressStore: ObservableObject {
     @Published private(set) var earnedAchievementIDs: Set<String> = []
     @Published private(set) var specialtyRecords: [String: SpecialtyRecord] = [:]
     @Published private(set) var verifiedRepairIDs: Set<String> = []
+    @Published private(set) var careerDraft: RepairDraft?
+    @Published private(set) var replayDraft: RepairDraft?
     private var careerFlawless = 0
     private var careerWastedTests = 0
 
@@ -117,6 +119,17 @@ final class ProgressStore: ObservableObject {
             recoverHistoricalAchievements(from: Array(career.reversed()))
         }
         earnedAchievementIDs.formUnion(eligibleAchievementIDs)
+        if let data = defaults.data(forKey: "progress.careerDraft"),
+           let draft = try? decoder.decode(RepairDraft.self, from: data),
+           !draft.isReplay, !history.contains(where: { $0.id == draft.id }) {
+            careerDraft = draft
+        }
+        if let data = defaults.data(forKey: "progress.replayDraft"),
+           let draft = try? decoder.decode(RepairDraft.self, from: data),
+           draft.isReplay, !history.contains(where: { $0.id == draft.id }) {
+            replayDraft = draft
+        }
+        persistDrafts()
         persist()
     }
 
@@ -257,8 +270,63 @@ final class ProgressStore: ObservableObject {
         return ids
     }
 
+    func startDraft(item: DiagnosticCase, replay: Bool, isPro: Bool,
+                    dealerFilter: String? = nil, specialtyFilter: DiagnosticSpecialty? = nil,
+                    search: String = "", replayed: [String] = []) -> RepairDraft? {
+        guard (replay ? replayDraft : careerDraft) == nil else { return nil }
+        let draft = RepairDraft(item: item, replay: replay, dealerFilter: dealerFilter,
+                                specialtyFilter: specialtyFilter, search: search, replayed: replayed)
+        guard draft.canResume(isPro: isPro, catalog: AppData.shared.playableCases) else { return nil }
+        if replay { replayDraft = draft } else { careerDraft = draft }
+        persistDrafts()
+        return draft
+    }
+
+    func saveDraft(_ draft: RepairDraft) {
+        guard (draft.isReplay ? replayDraft : careerDraft)?.id == draft.id else { return }
+        var saved = draft
+        saved.savedAt = Date()
+        if draft.isReplay { replayDraft = saved } else { careerDraft = saved }
+        persistDrafts()
+    }
+
+    func discardDraft(_ draft: RepairDraft) {
+        guard (draft.isReplay ? replayDraft : careerDraft)?.id == draft.id else { return }
+        if draft.isReplay { replayDraft = nil } else { careerDraft = nil }
+        persistDrafts()
+    }
+
+    private func persistDrafts() {
+        if let draft = careerDraft, let data = try? encoder.encode(draft) {
+            defaults.set(data, forKey: "progress.careerDraft")
+        } else { defaults.removeObject(forKey: "progress.careerDraft") }
+        if let draft = replayDraft, let data = try? encoder.encode(draft) {
+            defaults.set(data, forKey: "progress.replayDraft")
+        } else { defaults.removeObject(forKey: "progress.replayDraft") }
+    }
+
+    func finishDraft(_ draft: RepairDraft, isPro: Bool) -> CaseResult? {
+        guard (draft.isReplay ? replayDraft : careerDraft)?.id == draft.id,
+              draft.readyToSubmit, draft.canResume(isPro: isPro, catalog: AppData.shared.playableCases),
+              !history.contains(where: { $0.id == draft.id }) else { return nil }
+        let item = draft.diagnosticCase
+        let cause = item.causes.first { $0.id == draft.causeID }?.correct == true
+        let repair = item.repairs.first { $0.id == draft.repairID }?.correct == true
+        let revealed = draft.revealed.intersection(Set(item.inspections.map(\.id)))
+        let productive = item.inspections.filter { revealed.contains($0.id) && $0.productive }.count
+        let total = max(item.inspections.filter(\.productive).count, 1)
+        let wasted = item.inspections.filter { revealed.contains($0.id) && !$0.productive }.count
+        let score = max(0, min(100, (cause ? 45 : 0) + (repair ? 35 : 0) + Int(20 * Double(productive) / Double(total)) - wasted * 2))
+        let xp = record(case: item, score: score, solved: cause && repair, tests: revealed.count,
+                        wastedTests: wasted, replay: draft.isReplay, sessionID: draft.id)
+        discardDraft(draft)
+        return CaseResult(score: score, solved: cause && repair, correctCause: cause, correctRepair: repair,
+                          tests: revealed.count, wastedTests: wasted, xp: xp)
+    }
+
     @discardableResult
-    func record(case diagnosticCase: DiagnosticCase, score: Int, solved: Bool, tests: Int, wastedTests: Int, replay: Bool = false) -> Int {
+    func record(case diagnosticCase: DiagnosticCase, score: Int, solved: Bool, tests: Int, wastedTests: Int, replay: Bool = false, sessionID: UUID? = nil) -> Int {
+        if let sessionID, let prior = history.first(where: { $0.id == sessionID }) { return prior.xp }
         let xp = replay ? 0 : Int((Double(max(0, score)) * diagnosticCase.difficulty.multiplier * 5).rounded())
 
         indexAttempt(id: diagnosticCase.id, score: score)
@@ -276,7 +344,7 @@ final class ProgressStore: ObservableObject {
 
         history.insert(
             CaseHistoryEntry(
-                id: UUID(),
+                id: sessionID ?? UUID(),
                 caseID: diagnosticCase.id,
                 vehicle: diagnosticCase.repairOrder.vehicle,
                 difficulty: diagnosticCase.difficulty,
@@ -317,6 +385,9 @@ final class ProgressStore: ObservableObject {
         earnedAchievementIDs = []
         specialtyRecords = [:]
         verifiedRepairIDs = []
+        careerDraft = nil
+        replayDraft = nil
+        persistDrafts()
         careerFlawless = 0
         careerWastedTests = 0
         persist()

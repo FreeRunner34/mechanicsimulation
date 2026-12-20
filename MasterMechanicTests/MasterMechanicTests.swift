@@ -540,6 +540,92 @@ final class MasterMechanicTests: XCTestCase {
         XCTAssertTrue(zip(pass.steps, fail.steps).allSatisfy { pair in pair.0.outcome != pair.1.outcome })
     }
 
+    @MainActor
+    func testRepairAutosaveRestoresExactSessionAndKeepsModesSeparate() throws {
+        let suite = UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let item = try XCTUnwrap(AppData.shared.playableCases.first { $0.proVehicle != nil })
+        let dealer = try XCTUnwrap(AppData.shared.brands.last)
+        let session = item.atDealer(dealer).forSession()
+        let store = ProgressStore(defaults: defaults)
+        XCTAssertNil(store.startDraft(item: session, replay: false, isPro: false))
+        var career = try XCTUnwrap(store.startDraft(item: session, replay: false, isPro: true, dealerFilter: dealer.id))
+        career.revealed = Set(session.inspections.prefix(2).map(\.id))
+        career.causeID = session.causes.last?.id
+        career.repairID = session.repairs.last?.id
+        career.bay = .cockpit
+        career.toolID = session.tools.first?.id
+        career.intakeRead = true
+        store.saveDraft(career)
+        XCTAssertNil(store.startDraft(item: session, replay: false, isPro: true))
+        let practice = try XCTUnwrap(store.startDraft(item: session, replay: true, isPro: true,
+                                                        dealerFilter: dealer.id, specialtyFilter: item.specialty,
+                                                        search: "test", replayed: ["previous"]))
+        let restored = ProgressStore(defaults: defaults)
+        let saved = try XCTUnwrap(restored.careerDraft)
+        XCTAssertEqual(saved.id, career.id)
+        XCTAssertEqual(saved.diagnosticCase, career.diagnosticCase)
+        XCTAssertEqual(saved.revealed, career.revealed)
+        XCTAssertEqual(saved.causeID, career.causeID)
+        XCTAssertEqual(saved.repairID, career.repairID)
+        XCTAssertEqual(saved.bay, career.bay)
+        XCTAssertEqual(saved.toolID, career.toolID)
+        XCTAssertTrue(saved.intakeRead)
+        XCTAssertEqual(saved.dealerFilter, dealer.id)
+        XCTAssertFalse(saved.canResume(isPro: false, catalog: AppData.shared.playableCases))
+        XCTAssertEqual(restored.replayDraft?.id, practice.id)
+        XCTAssertEqual(restored.replayDraft?.specialtyFilter, item.specialty)
+        XCTAssertEqual(restored.replayDraft?.search, "test")
+        XCTAssertEqual(restored.replayDraft?.replayed, ["previous"])
+        XCTAssertEqual(restored.points, 0)
+        XCTAssertEqual(restored.completedCases, 0)
+        restored.discardDraft(saved)
+        restored.saveDraft(saved) // stale session callbacks must not recreate discarded saves
+        XCTAssertNil(restored.careerDraft)
+        XCTAssertNotNil(restored.replayDraft)
+        restored.reset()
+        XCTAssertNil(ProgressStore(defaults: defaults).replayDraft)
+    }
+
+    @MainActor
+    func testFinishAutosavedRepairAwardsCreditOnlyOnceAndClearsSavedOrder() throws {
+        let suite = UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let item = try XCTUnwrap(AppData.shared.playableCases.first { !$0.requiresPro })
+        let store = ProgressStore(defaults: defaults)
+        var draft = try XCTUnwrap(store.startDraft(item: item.forSession(), replay: false, isPro: false))
+        XCTAssertNil(store.finishDraft(draft, isPro: false))
+        draft.revealed = Set(item.inspections.filter(\.productive).map(\.id))
+        draft.causeID = item.causes.first(where: \.correct)?.id
+        draft.repairID = item.repairs.first(where: \.correct)?.id
+        store.saveDraft(draft)
+        let result = try XCTUnwrap(store.finishDraft(draft, isPro: false))
+        XCTAssertEqual(result.score, 100)
+        XCTAssertTrue(result.solved)
+        XCTAssertEqual(store.completedCases, 1)
+        XCTAssertEqual(store.attempts(for: item.id), 1)
+        XCTAssertNil(store.careerDraft)
+        XCTAssertNil(store.finishDraft(draft, isPro: false))
+        let xp = store.points
+        // Simulate interruption after recording result but before removing the draft.
+        defaults.set(try JSONEncoder().encode(draft), forKey: "progress.careerDraft")
+        let restored = ProgressStore(defaults: defaults)
+        XCTAssertNil(restored.careerDraft)
+        XCTAssertEqual(restored.points, xp)
+        XCTAssertEqual(restored.completedCases, 1)
+        var practice = try XCTUnwrap(restored.startDraft(item: item, replay: true, isPro: false))
+        practice.causeID = draft.causeID
+        practice.repairID = draft.repairID
+        practice.revealed = draft.revealed
+        restored.saveDraft(practice)
+        XCTAssertEqual(restored.finishDraft(practice, isPro: false)?.xp, 0)
+        XCTAssertEqual(restored.points, xp)
+        XCTAssertEqual(restored.completedCases, 1)
+        XCTAssertNil(ProgressStore(defaults: defaults).replayDraft)
+    }
+
     private func localStoreKitURL() -> URL {
         URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()

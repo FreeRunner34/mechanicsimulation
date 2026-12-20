@@ -42,9 +42,9 @@ struct DashboardView: View {
                         Image(systemName:"car.rear.and.tire.marks").font(.system(size:96,weight:.thin)).foregroundStyle(.white.opacity(0.12)).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.topTrailing).padding()
                         VStack(alignment:.leading,spacing:7) {
                             Text("OPEN BAY").font(.caption.weight(.black)).tracking(2).foregroundStyle(accent)
-                            Text("Diagnose the next vehicle").font(.title2.bold()).foregroundStyle(.white)
+                            Text(progress.careerDraft == nil ? "Diagnose the next vehicle" : "Resume your repair order").font(.title2.bold()).foregroundStyle(.white)
                             Text("Read the RO. Pick tests. Prove the fault. Make the repair call.").font(.subheadline).foregroundStyle(.white.opacity(0.72))
-                            Label("Start diagnostic case",systemImage:"arrow.right.circle.fill").font(.headline).foregroundStyle(.white).padding(.top,8)
+                            Label(progress.careerDraft == nil ? "Start diagnostic case" : "Open saved repair order",systemImage:"arrow.right.circle.fill").font(.headline).foregroundStyle(.white).padding(.top,8)
                         }.padding(22)
                     }.frame(minHeight:230).clipShape(RoundedRectangle(cornerRadius:26))
                 }.buttonStyle(.plain)
@@ -71,7 +71,8 @@ struct DashboardView: View {
 struct SimulatorView: View {
     @EnvironmentObject var purchases: PurchaseManager
     @EnvironmentObject var progress: ProgressStore
-    @State private var selectedCase: DiagnosticCase?
+    @State private var selectedCase: RepairDraft?
+    @State private var confirmDiscard = false
     @State private var pendingNextDifficulty: Difficulty?
     @State private var lastLaunchedCaseID: String?
     @State private var selectedDealerBrand: String?
@@ -82,6 +83,11 @@ struct SimulatorView: View {
             VStack(alignment:.leading,spacing:12) {
                 Text("Pick a difficulty").font(.title.bold())
                 Text(purchases.isPro ? "Pro • 100 additional repairs at every level. Unplayed faults come first." : "Start free with Entry Level and Apprentice. Pro adds 100 repairs at each level and unlocks four advanced levels.").foregroundStyle(.secondary).padding(.bottom,4)
+
+                if let draft = progress.careerDraft {
+                    SavedRepairCard(draft: draft, canResume: draft.canResume(isPro: purchases.isPro, catalog: data.playableCases),
+                                    resume: { resume(draft) }, discard: { confirmDiscard = true })
+                }
 
                 VStack(alignment:.leading,spacing:10) {
                     SectionHeader("DEALER MODE", selectedDealerBrand == nil ? "MIXED BRAND" : "LOCKED TO BRAND")
@@ -104,7 +110,7 @@ struct SimulatorView: View {
                     let levelCases = catalog.filter { $0.difficulty == level && (locked || purchases.isPro || !$0.requiresPro) }
                     let closed = levelCases.filter { played.contains($0.rotationID) }.count
                     Button {
-                        if !locked { beginCase(level) }
+                        if !locked && progress.careerDraft == nil { beginCase(level) }
                     } label: {
                         HStack(spacing:14) {
                             Circle().fill(locked ? Color.white.opacity(0.07):accent.opacity(0.14)).frame(width:48,height:48).overlay(Image(systemName:locked ? "lock.fill":"wrench.adjustable.fill").foregroundStyle(locked ? Color.secondary:accent))
@@ -117,13 +123,18 @@ struct SimulatorView: View {
                             }
                             Spacer(); Text(locked ? "PRO":"OPEN").font(.caption2.bold()).foregroundStyle(locked ? accent:Color.secondary)
                         }.padding(15).background(panel).clipShape(RoundedRectangle(cornerRadius:18))
-                    }.buttonStyle(.plain).disabled(levelCases.isEmpty)
+                    }.buttonStyle(.plain).disabled(levelCases.isEmpty || progress.careerDraft != nil)
                 }
                 if !purchases.isPro { NavigationLink("Unlock advanced levels") { ProView() }.buttonStyle(PrimaryButtonStyle()).padding(.top,6) }
             }.padding()
         }
         .background(Color.black.ignoresSafeArea())
         .navigationTitle("Simulator")
+        .confirmationDialog("Discard unfinished career repair?", isPresented: $confirmDiscard, titleVisibility: .visible) {
+            Button("Discard repair order", role: .destructive) {
+                if let draft = progress.careerDraft { progress.discardDraft(draft) }
+            }
+        } message: { Text("Completed career jobs and XP will not be affected.") }
         .fullScreenCover(item:$selectedCase, onDismiss: {
             guard let level = pendingNextDifficulty else { return }
             pendingNextDifficulty = nil
@@ -132,9 +143,9 @@ struct SimulatorView: View {
             }
         }) { value in
             NavigationStack {
-                CaseSessionView(diagnosticCase:value, onNext: {
-                    pendingNextDifficulty = value.difficulty
-                    lastLaunchedCaseID = value.rotationID
+                CaseSessionView(draft: value, onNext: {
+                    pendingNextDifficulty = value.diagnosticCase.difficulty
+                    lastLaunchedCaseID = value.diagnosticCase.rotationID
                     selectedCase = nil
                 })
             }
@@ -142,26 +153,65 @@ struct SimulatorView: View {
     }
 
     private func beginCase(_ level: Difficulty) {
-        selectedCase = data.nextCase(difficulty: level, isPro: purchases.isPro, dealerBrand: selectedDealerBrand,
-                                     played: progress.played, lastID: lastLaunchedCaseID)
-        lastLaunchedCaseID = selectedCase?.rotationID
+        guard progress.careerDraft == nil,
+              let item = data.nextCase(difficulty: level, isPro: purchases.isPro, dealerBrand: selectedDealerBrand,
+                                       played: progress.played, lastID: lastLaunchedCaseID) else { return }
+        selectedCase = progress.startDraft(item: item, replay: false, isPro: purchases.isPro, dealerFilter: selectedDealerBrand)
+        lastLaunchedCaseID = selectedCase?.diagnosticCase.rotationID
+    }
+
+    private func resume(_ draft: RepairDraft) {
+        guard draft.canResume(isPro: purchases.isPro, catalog: data.playableCases) else { return }
+        selectedDealerBrand = draft.dealerFilter
+        lastLaunchedCaseID = draft.diagnosticCase.rotationID
+        selectedCase = draft
     }
 
     private func description(_ d:Difficulty)->String { switch d { case .entry:"Single-system faults and obvious evidence."; case .apprentice:"Scan data and basic electrical proof."; case .technician:"Multi-symptom system diagnosis."; case .senior:"Intermittent network and circuit faults."; case .master:"Symptoms that imitate another system."; case .diagnostic:"Shared circuits and dynamic proof tests." } }
 }
 
+private struct SavedRepairCard: View {
+    let draft: RepairDraft
+    let canResume: Bool
+    let resume: () -> Void
+    let discard: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionHeader("UNFINISHED REPAIR", draft.diagnosticCase.difficulty.shortLabel)
+            Text(draft.diagnosticCase.repairOrder.vehicle).font(.headline)
+            Text("\(draft.revealed.count) tests saved · \(draft.savedAt.formatted(date: .abbreviated, time: .shortened))")
+                .font(.caption).foregroundStyle(.secondary)
+            if canResume {
+                Button("Resume repair order", action: resume).buttonStyle(PrimaryButtonStyle())
+            } else {
+                Text("This saved repair is unavailable with the current catalog or Pro access. Restore access or discard it.").font(.caption).foregroundStyle(.secondary)
+            }
+            Button("Discard unfinished repair", role: .destructive, action: discard).font(.caption)
+        }.card()
+    }
+}
+
 struct CaseSessionView: View {
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject var progress: ProgressStore
-    let diagnosticCase: DiagnosticCase
-    var isReplay: Bool = false
+    @EnvironmentObject var purchases: PurchaseManager
+    @State private var draft: RepairDraft
     let onNext: () -> Void
-    @State private var bay: BayView = .underHood
-    @State private var toolID:String?
-    @State private var revealed:Set<String> = []
-    @State private var causeID:String?
-    @State private var repairID:String?
-    @State private var showRO = true
+    private var diagnosticCase: DiagnosticCase { draft.diagnosticCase }
+    private var isReplay: Bool { draft.isReplay }
+    private var bay: BayView { draft.bay }
+    private var toolID: String? { draft.toolID }
+    private var revealed: Set<String> { draft.revealed }
+    private var causeID: String? { draft.causeID }
+    private var repairID: String? { draft.repairID }
+    @State private var showRO: Bool
+    @State private var submitError = false
+    init(draft: RepairDraft, onNext: @escaping () -> Void) {
+        _draft = State(initialValue: draft)
+        _showRO = State(initialValue: !draft.intakeRead)
+        self.onNext = onNext
+    }
     @State private var result:CaseResult?
     @State private var activeInstrument: Inspection?
     @State private var activeWiring: Inspection?
@@ -175,9 +225,9 @@ struct CaseSessionView: View {
                     Text(diagnosticCase.repairOrder.complaint).font(.subheadline).foregroundStyle(.secondary)
                 }.card()
                 SectionHeader("BAY VIEW",bay.rawValue.uppercased())
-                HStack(spacing:7) { ForEach(BayView.allCases) { view in Button { bay=view } label: { VStack(spacing:5) { Image(systemName:view.symbol); Text(short(view)).font(.caption2.bold()) }.frame(maxWidth:.infinity).padding(.vertical,10).foregroundStyle(bay == view ? .black:.white).background(bay == view ? accent:panel).clipShape(RoundedRectangle(cornerRadius:12)) }.buttonStyle(.plain) } }
+                HStack(spacing:7) { ForEach(BayView.allCases) { view in Button { draft.bay = view; progress.saveDraft(draft) } label: { VStack(spacing:5) { Image(systemName:view.symbol); Text(short(view)).font(.caption2.bold()) }.frame(maxWidth:.infinity).padding(.vertical,10).foregroundStyle(bay == view ? .black:.white).background(bay == view ? accent:panel).clipShape(RoundedRectangle(cornerRadius:12)) }.buttonStyle(.plain) } }
                 SectionHeader("TOOL CART",selectedToolName)
-                ScrollView(.horizontal,showsIndicators:false) { HStack { ForEach(diagnosticCase.tools) { tool in Button { toolID=tool.id } label: { Label(tool.name,systemImage:tool.symbol).font(.caption.bold()).padding(.horizontal,12).padding(.vertical,9).foregroundStyle(toolID == tool.id ? .black:.white).background(toolID == tool.id ? accent:panel).clipShape(Capsule()) }.buttonStyle(.plain) } } }
+                ScrollView(.horizontal,showsIndicators:false) { HStack { ForEach(diagnosticCase.tools) { tool in Button { draft.toolID = tool.id; progress.saveDraft(draft) } label: { Label(tool.name,systemImage:tool.symbol).font(.caption.bold()).padding(.horizontal,12).padding(.vertical,9).foregroundStyle(toolID == tool.id ? .black:.white).background(toolID == tool.id ? accent:panel).clipShape(Capsule()) }.buttonStyle(.plain) } } }
                 SectionHeader("INSPECTION","CHOOSE TESTS, NOT PARTS")
                 let visible = diagnosticCase.inspections.filter { $0.view == bay }
                 if visible.isEmpty { Text("No available tests from this view.").foregroundStyle(.secondary).frame(maxWidth:.infinity).padding(35).background(panel).clipShape(RoundedRectangle(cornerRadius:16)) }
@@ -199,19 +249,20 @@ struct CaseSessionView: View {
                 }
                 SectionHeader("FINAL CALL","DIAGNOSIS + REPAIR")
                 Text("Root cause").font(.caption.bold()).foregroundStyle(.secondary).frame(maxWidth:.infinity,alignment:.leading)
-                ForEach(diagnosticCase.causes) { option in ChoiceRow(text:option.text,selected:causeID == option.id) { causeID=option.id } }
+                ForEach(diagnosticCase.causes) { option in ChoiceRow(text:option.text,selected:causeID == option.id) { draft.causeID = option.id; progress.saveDraft(draft) } }
                 Text("Repair").font(.caption.bold()).foregroundStyle(.secondary).frame(maxWidth:.infinity,alignment:.leading).padding(.top,3)
-                ForEach(diagnosticCase.repairs) { option in ChoiceRow(text:option.text,selected:repairID == option.id) { repairID=option.id } }
+                ForEach(diagnosticCase.repairs) { option in ChoiceRow(text:option.text,selected:repairID == option.id) { draft.repairID = option.id; progress.saveDraft(draft) } }
                 Button("Submit repair order") { submit() }.buttonStyle(PrimaryButtonStyle()).disabled(causeID == nil || repairID == nil).opacity(causeID == nil || repairID == nil ? 0.45:1)
             }.padding()
         }.background(Color.black.ignoresSafeArea()).navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement:.topBarLeading){Button("Exit"){dismiss()}.foregroundStyle(.secondary)}; ToolbarItem(placement:.topBarTrailing){Button{showRO=true}label:{Image(systemName:"doc.text.fill")}.tint(accent)} }
-            .onAppear {
-                if !diagnosticCase.inspections.contains(where: { $0.view == bay }) {
-                    bay = diagnosticCase.inspections.first?.view ?? .underHood
-                }
-            }
-            .sheet(isPresented:$showRO){RepairOrderView(order:diagnosticCase.repairOrder)}
+            .toolbar { ToolbarItem(placement:.topBarLeading){Button("Save & Exit"){progress.saveDraft(draft); dismiss()}.foregroundStyle(.secondary)}; ToolbarItem(placement:.topBarTrailing){Button{showRO=true}label:{Image(systemName:"doc.text.fill")}.tint(accent)} }
+            .sheet(isPresented: $showRO, onDismiss: {
+                draft.intakeRead = true
+                progress.saveDraft(draft)
+            }) { RepairOrderView(order: diagnosticCase.repairOrder) }
+            .alert("Repair order unavailable", isPresented: $submitError) {
+                Button("OK", role: .cancel) {}
+            } message: { Text("The saved order or its access changed. Return to the garage or library to resume an available saved order.") }
             .sheet(item: $activeInstrument) { item in
                 if let instrument = item.interactive {
                     InteractiveInstrumentView(inspection: item, instrument: instrument) {
@@ -238,25 +289,17 @@ struct CaseSessionView: View {
     }
 
     private func completeInspection(_ item: Inspection) {
-        guard revealed.insert(item.id).inserted else { return }
+        guard draft.revealed.insert(item.id).inserted else { return }
+        progress.saveDraft(draft)
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
     }
     private func submit() {
-        let cause = diagnosticCase.causes.first { $0.id == causeID }?.correct == true
-        let repair = diagnosticCase.repairs.first { $0.id == repairID }?.correct == true
-        let productive = diagnosticCase.inspections.filter { revealed.contains($0.id) && $0.productive }.count
-        let total = max(diagnosticCase.inspections.filter { $0.productive }.count, 1)
-        let wasted = diagnosticCase.inspections.filter { revealed.contains($0.id) && $0.productive == false }.count
-        let score = max(0, min(100, (cause ? 45 : 0) + (repair ? 35 : 0) + Int(20 * Double(productive) / Double(total)) - wasted * 2))
-        let xp = progress.record(
-            case: diagnosticCase,
-            score: score,
-            solved: cause && repair,
-            tests: revealed.count,
-            wastedTests: wasted,
-            replay: isReplay
-        )
-        result = .init(score: score, solved: cause && repair, correctCause: cause, correctRepair: repair, tests: revealed.count, wastedTests: wasted, xp: xp)
+        guard result == nil else { return }
+        guard let completed = progress.finishDraft(draft, isPro: purchases.isPro) else {
+            submitError = true
+            return
+        }
+        result = completed
     }
     private var selectedToolName:String { diagnosticCase.tools.first{$0.id==toolID}?.name.uppercased() ?? "SELECT A TOOL" }
     private func toolName(_ id:String)->String{diagnosticCase.tools.first{$0.id==id}?.name ?? id}
@@ -840,7 +883,8 @@ struct LibraryView: View {
     @State private var difficultyFilter: Difficulty?
     @State private var specialtyFilter: DiagnosticSpecialty?
     @State private var query = ""
-    @State private var selectedCase: DiagnosticCase?
+    @State private var selectedCase: RepairDraft?
+    @State private var confirmDiscard = false
     @State private var pendingNextDifficulty: Difficulty?
     private let data = AppData.shared
 
@@ -862,8 +906,24 @@ struct LibraryView: View {
     }
 
     private func launch(_ item: DiagnosticCase) {
+        guard progress.replayDraft == nil else { return }
         replayed = []
-        selectedCase = item.forSession()
+        openReplay(item.forSession())
+    }
+
+    private func openReplay(_ item: DiagnosticCase) {
+        selectedCase = progress.startDraft(item: item, replay: true, isPro: purchases.isPro,
+                                           dealerFilter: dealerBrand, specialtyFilter: specialtyFilter,
+                                           search: query, replayed: replayed)
+    }
+
+    private func resumeReplay(_ draft: RepairDraft) {
+        guard draft.canResume(isPro: purchases.isPro, catalog: data.playableCases) else { return }
+        dealerBrand = draft.dealerFilter
+        specialtyFilter = draft.specialtyFilter
+        query = draft.search
+        replayed = draft.replayed
+        selectedCase = draft
     }
 
     private func libraryCard(_ group: RepairGroup) -> some View {
@@ -908,6 +968,10 @@ struct LibraryView: View {
             LazyVStack(alignment:.leading,spacing:11) {
                 Text("Repair Order Library").font(.title.bold())
                 Text("Replays save your best score without changing career XP or rotation.").font(.subheadline).foregroundStyle(.secondary)
+                if let draft = progress.replayDraft {
+                    SavedRepairCard(draft: draft, canResume: draft.canResume(isPro: purchases.isPro, catalog: data.playableCases),
+                                    resume: { resumeReplay(draft) }, discard: { confirmDiscard = true })
+                }
                 ScrollView(.horizontal,showsIndicators:false) {
                     HStack(spacing:8) {
                         Button { difficultyFilter = nil } label: { FilterChip(title:"All", selected:difficultyFilter == nil) }.buttonStyle(.plain)
@@ -937,27 +1001,34 @@ struct LibraryView: View {
                 if !purchases.isPro {
                     NavigationLink("Unlock the full Pro library") { ProView() }.foregroundStyle(accent)
                 }
-                ForEach(orders) { group in libraryCard(group) }
+                ForEach(orders) { group in libraryCard(group).disabled(progress.replayDraft != nil) }
             }.padding()
         }
         .background(Color.black.ignoresSafeArea())
         .navigationTitle("Library")
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text:$query,prompt:"Vehicle, brand, or complaint")
+        .confirmationDialog("Discard unfinished practice repair?", isPresented: $confirmDiscard, titleVisibility: .visible) {
+            Button("Discard practice order", role: .destructive) {
+                if let draft = progress.replayDraft { progress.discardDraft(draft) }
+            }
+        } message: { Text("Your completed practice scores will not be affected.") }
         .fullScreenCover(item:$selectedCase,onDismiss:{
             guard let difficulty = pendingNextDifficulty else { return }
             pendingNextDifficulty = nil
             DispatchQueue.main.asyncAfter(deadline:.now()+0.15) {
                 let matches = data.libraryCases(isPro: purchases.isPro, dealerBrand: dealerBrand,
                                                 difficulty: difficulty, search: query, specialty: specialtyFilter)
-                selectedCase = AppData.draw(from: matches.map(\.primary), played: replayed, lastID: replayed.last)
+                if let item = AppData.draw(from: matches.map(\.primary), played: replayed, lastID: replayed.last) {
+                    openReplay(item)
+                }
             }
         }) { value in
             NavigationStack {
-                CaseSessionView(diagnosticCase:value,isReplay:true,onNext:{
-                    replayed.removeAll { $0 == value.rotationID }
-                    replayed.append(value.rotationID)
-                    pendingNextDifficulty = value.difficulty
+                CaseSessionView(draft:value,onNext:{
+                    replayed.removeAll { $0 == value.diagnosticCase.rotationID }
+                    replayed.append(value.diagnosticCase.rotationID)
+                    pendingNextDifficulty = value.diagnosticCase.difficulty
                     selectedCase = nil
                 })
             }
